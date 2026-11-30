@@ -2075,6 +2075,16 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
    which only means anything if hidden actually hides. */
 .tfs-overlay[hidden] { display: none !important; }
 
+/* And the same again one element in. The close button is rendered with the
+   hidden attribute and revealed a few seconds later, which is the merchant's
+   hold-back -- but .op-close.tfs-close sets display:flex at two classes, so
+   the attribute's display:none lost and the button was visible from the
+   moment the popup opened. The hold-back was in the JS the whole time and
+   never had any effect on screen. Specific enough to beat the rule above it,
+   and it is why .tfs-overlay[hidden] needed !important for the same reason. */
+.tfs-close[hidden],
+.op-close.tfs-close[hidden] { display: none !important; }
+
 /* The intro picture when it links somewhere. The figure already clips and
    rounds, so the anchor only needs to fill it and take a focus ring. */
 .coll-intro-figure-link { display: block; line-height: 0; }
