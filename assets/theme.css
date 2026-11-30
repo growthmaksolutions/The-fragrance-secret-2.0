@@ -5482,7 +5482,48 @@ html body .jdgm-carousel-wrapper .jdgm-carousel-item {
    and these are short, so every card was a third empty under two lines of
    text. Stretch equalises them against the tallest instead, which is the same
    result when a long one turns up and no dead space when none does. */
+/* The containers between the wrapper and the track.
+
+   Only the track itself was ever restyled, and its ancestors were left to
+   Judge.me's own stylesheet -- which still ships even though their carousel
+   script does not. That CSS is written for a slider: the container clips, the
+   track is taken out of flow and moved by transform, and the slides float.
+   Laying the track out as a flex row underneath all that produced a window one
+   card wide with the other eleven clipped off beside it, which is what the
+   dark empty half of the band was.
+
+   Put back in flow, full width, nothing clipped, no transform -- so the row
+   the track draws is the row that shows.
+
+   min-width:0 on the slide because a flex item will not shrink below its
+   content, and a long review would otherwise push past its third of the row
+   and take the next card off screen. */
+html body .jdgm-carousel-wrapper .jdgm-carousel__item-container {
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  transform: none !important
+}
+
+/* The widget keeps its own position. The arrows are inside it and may be
+   placed against it, and making this static would re-anchor them to whatever
+   ancestor is positioned next -- moving the controls while fixing the track.
+   Only its width is forced. */
+html body .jdgm-carousel-wrapper .jdgm-carousel {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  overflow: visible !important
+}
+
+html body .jdgm-carousel-wrapper .jdgm-carousel-item { min-width: 0 }
+
 html body .jdgm-carousel-wrapper .jdgm-carousel__item-wrapper {
+  position: static !important;
+  width: 100% !important;
+  transform: none !important;
   height: auto !important;
   display: flex;
   align-items: stretch;
