@@ -32,6 +32,15 @@ is fine — each row uses whichever cell is filled.
 
 Nothing is written without --apply.
 
+Products already priced -- by hand, in admin, or by an app -- can get their
+offer-page chip tags without being priced again:
+
+    python3 scripts/set-offer-prices.py --retag uae-national-day-offer          # dry run
+    python3 scripts/set-offer-prices.py --retag uae-national-day-offer --apply
+
+That reads each product's live price and compare-at and writes only the
+disc-20 / disc-30 / disc-50 tags, adding and removing as depth requires.
+
 --tag adds a tag as well, which is how a product joins an automatic
 collection: Crazy Deals is tag EQUALS sale, so --tag sale puts the product on
 that page in the same pass that prices it.
@@ -126,7 +135,18 @@ def tier_tags_for(cut):
     /collections/<handle>/<tag>, Shopify's native tag route, which needs no
     Search & Discovery setup.
     """
+    cut = round(cut, 2)
     return ["disc-%d" % t for t in TIERS if cut >= t]
+
+
+def retier(tags, wanted):
+    """The product's tags with its disc-* tags replaced by `wanted`.
+
+    Stale depth tags come off as well as new ones going on: a product re-priced
+    from 50% to 30% must leave the "50% Off" chip, not stay listed under it.
+    Every other tag is left exactly where it was."""
+    tier_names = {"disc-%d" % t for t in TIERS}
+    return [t for t in tags if t not in tier_names] + list(wanted)
 
 
 def money(value):
@@ -264,7 +284,13 @@ def apply_changes(client, changes, tag, tier_tags):
             print("  %s%s: %s%s" % (RED, change["handle"],
                                     json.dumps(result["userErrors"]), RESET))
             continue
-        if tag and tag not in change["tags_before"]:
+        if tier_tags:
+            tags = retier(change["tags_before"], change["tier_tags"])
+            if tag and tag not in tags:
+                tags.append(tag)
+            if sorted(tags) != sorted(change["tags_before"]):
+                client.call(SET_TAGS, {"input": {"id": change["product_id"], "tags": tags}})
+        elif tag and tag not in change["tags_before"]:
             client.call(ADD_TAGS, {"id": change["product_id"], "tags": [tag]})
         done += 1
     return done
@@ -274,6 +300,16 @@ def revert(client, path, apply):
     with open(path, encoding="utf-8") as handle:
         saved = json.load(handle)
     changes = saved["changes"]
+    if saved.get("kind") == "retag":
+        print("Restoring tags on %d products from %s\n" % (len(changes), os.path.basename(path)))
+        for change in changes:
+            print("  %-44s %s" % (change["title"][:44], ", ".join(change["tier_tags"]) or "-"))
+            if apply:
+                client.call(SET_TAGS, {"input": {"id": change["product_id"],
+                                                 "tags": change["tags_before"]}})
+        print("\n%s%s%s" % ((GREEN, "Restored.", RESET) if apply
+                             else (YELLOW, "Dry run — nothing was written. Re-run with --apply.", RESET)))
+        return
     print("Restoring %d products from %s\n" % (len(changes), os.path.basename(path)))
     for change in changes:
         first = change["variants"][0]
@@ -294,6 +330,114 @@ def revert(client, path, apply):
         print("\n%sDry run — nothing was written. Re-run with --apply.%s" % (YELLOW, RESET))
 
 
+COLLECTION_PRODUCTS = """
+query($handle: String!, $after: String) {
+  collectionByHandle(handle: $handle) {
+    products(first: 100, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      nodes { id title handle tags
+              variants(first: 100) { nodes { price compareAtPrice } } }
+    }
+  }
+}
+"""
+
+
+def retag_collection(client, handle, apply):
+    """Tag every product in a collection by the depth it is ALREADY marked down.
+
+    --tier-tags works out depth from the price it is about to write, so it only
+    helps in the same run that does the pricing. Once prices have been set some
+    other way -- by hand, in bulk in admin, by an app -- this reads the live
+    price and compare-at instead and writes nothing but tags.
+
+    Same rule as a priced run: the shallowest size decides. A variant with no
+    markdown at all counts as 0%, so a product discounted in one size and full
+    price in another stays out of every chip rather than over-promising."""
+    products, after = [], None
+    while True:
+        data = client.call(COLLECTION_PRODUCTS, {"handle": handle, "after": after})
+        coll = data.get("collectionByHandle")
+        if not coll:
+            sys.exit("No collection with handle %r" % handle)
+        page = coll["products"]
+        products += page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        after = page["pageInfo"]["endCursor"]
+
+    changes, counts = [], {t: 0 for t in TIERS}
+    for p in products:
+        cuts = []
+        for v in p["variants"]["nodes"]:
+            price = float(v["price"] or 0)
+            was = float(v["compareAtPrice"] or 0)
+            cuts.append((was - price) / was * 100 if was > price > 0 else 0)
+        shallowest = min(cuts) if cuts else 0
+        wanted = tier_tags_for(shallowest)
+        for t in TIERS:
+            if "disc-%d" % t in wanted:
+                counts[t] += 1
+        new_tags = retier(p["tags"], wanted)
+        if sorted(new_tags) != sorted(p["tags"]):
+            changes.append({"product_id": p["id"], "title": p["title"], "handle": p["handle"],
+                            "tags_before": p["tags"], "tags_after": new_tags,
+                            "tier_tags": wanted, "cut": round(shallowest)})
+
+    print("%s — %d products, %s\n" % (handle, len(products),
+          (GREEN + "APPLY" + RESET) if apply else (YELLOW + "dry run" + RESET)))
+    for c in changes[:15]:
+        print("  %-48s -%2d%%  %s" % (c["title"][:48], c["cut"], ", ".join(c["tier_tags"]) or "(tier tags removed)"))
+    if len(changes) > 15:
+        print("  %s… and %d more%s" % (DIM, len(changes) - 15, RESET))
+    print()
+    for t in TIERS:
+        print("%4d products belong under disc-%d" % (counts[t], t))
+    print("%4d products need their tags changed" % len(changes))
+
+    if not apply:
+        print("\n%sDry run — nothing was written. Re-run with --apply.%s" % (YELLOW, RESET))
+        return
+    if not changes:
+        print("\nNothing to do.")
+        return
+
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    rollback = os.path.join(HERE, "offer-retag-rollback-%s.json" % stamp)
+    with open(rollback, "w", encoding="utf-8") as fh:
+        json.dump({"created": stamp, "kind": "retag", "collection": handle,
+                   "changes": changes}, fh, indent=1)
+    failed = 0
+    for c in changes:
+        res = client.call(SET_TAGS, {"input": {"id": c["product_id"], "tags": c["tags_after"]}})
+        errs = (res.get("productUpdate") or {}).get("userErrors") or []
+        if errs:
+            failed += 1
+            print("  %s%s: %s%s" % (RED, c["handle"], json.dumps(errs), RESET))
+    print("\n%sTagged %d products.%s" % (GREEN, len(changes) - failed, RESET))
+    print("Rollback written to %s" % rollback)
+    print("Undo with:\n  python3 scripts/set-offer-prices.py --revert %s --apply" % rollback)
+
+
+def mint_token(store, dotenv):
+    """A fresh Admin API token from the app's client credentials, or None."""
+    import urllib.request
+    cid = sct.credential(dotenv, "SHOPIFY_CLIENT_ID")
+    secret = sct.credential(dotenv, "SHOPIFY_CLIENT_SECRET")
+    if not cid or not secret:
+        return None
+    body = json.dumps({"client_id": cid, "client_secret": secret,
+                       "grant_type": "client_credentials"}).encode()
+    req = urllib.request.Request("https://%s/admin/oauth/access_token" % store, data=body,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30, context=sct.ssl_context()) as r:
+            return json.loads(r.read()).get("access_token")
+    except Exception as e:
+        print("%s(could not mint a fresh token: %s — falling back to .env)%s" % (DIM, e, RESET))
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Bulk offer pricing, with a rollback file so the offer can end.",
@@ -305,6 +449,9 @@ def main():
                         help="snap percentage results: 1 for whole dirhams, 0.99 for .99 endings")
     parser.add_argument("--tier-tags", action="store_true", dest="tier_tags",
                         help="also tag depth as disc-20/disc-30/disc-50 for the offer page chips")
+    parser.add_argument("--retag", metavar="COLLECTION",
+                        help="tag products already on offer in this collection by their "
+                             "current depth; writes tags only, never prices")
     parser.add_argument("--apply", action="store_true",
                         help="write the changes (default is a dry run)")
     parser.add_argument("--token", help="Admin API token (defaults to .env)")
@@ -312,14 +459,34 @@ def main():
 
     dotenv = sct.load_dotenv()
     store = sct.credential(dotenv, "SHOPIFY_STORE_DOMAIN")
-    token = args.token or sct.credential(dotenv, "SHOPIFY_ADMIN_ACCESS_TOKEN",
-                                         "SHOPIFY_ADMIN_TOKEN")
     version = sct.credential(dotenv, "SHOPIFY_API_VERSION") or "2024-10"
-    if not store or not token:
-        sys.exit("No credentials found. Add SHOPIFY_STORE_DOMAIN and "
-                 "SHOPIFY_ADMIN_ACCESS_TOKEN to .env")
+    if not store:
+        sys.exit("No SHOPIFY_STORE_DOMAIN in .env")
+
+    # The myshopify hostname has failed to resolve from this network more than
+    # once. Pin it to Shopify's edge only when the lookup actually fails --
+    # TLS still verifies the certificate against the real hostname.
+    try:
+        import socket
+        socket.getaddrinfo(store, 443)
+    except OSError:
+        sct.pin_host(store, "23.227.38.74")
+
+    # The stored access token expires after 24 hours and then fails as a 401
+    # that reads like a permissions problem. With the app's client id and
+    # secret in .env, a fresh one is minted for every run instead; the stored
+    # token is only the fallback.
+    token = args.token or mint_token(store, dotenv) or sct.credential(
+        dotenv, "SHOPIFY_ADMIN_ACCESS_TOKEN", "SHOPIFY_ADMIN_TOKEN")
+    if not token:
+        sys.exit("No credentials found. Add SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET, "
+                 "or SHOPIFY_ADMIN_ACCESS_TOKEN, to .env")
 
     client = sct.Shopify(store, token, version)
+
+    if args.retag:
+        retag_collection(client, args.retag, args.apply)
+        return
 
     if args.revert:
         revert(client, args.revert, args.apply)
