@@ -1,6 +1,28 @@
 {
   "type": "footer",
   "name": "Overlay group",
-  "sections": { "overlays": { "type": "overlays", "settings": {} } },
-  "order": ["overlays"]
+  "sections": {
+    "overlays": {
+      "type": "overlays",
+      "settings": {}
+    },
+    "offerpop": {
+      "type": "offer-popup",
+      "settings": {
+        "image": "offer-popup.webp",
+        "image_sm": "offer-popup-sm.webp",
+        "alt": "“We carry the UAE with us, like a fragrance that never fades.” Happy 55th Eid Al Etihad — up to 50% off. Shop the offer.",
+        "link": "/collections/uae-national-day-offer",
+        "open_after": 1.5,
+        "close_delay": 3,
+        "repeat_hours": 24,
+        "starts_at": "",
+        "ends_at": "2026-12-06T00:00:00+04:00"
+      }
+    }
+  },
+  "order": [
+    "overlays",
+    "offerpop"
+  ]
 }

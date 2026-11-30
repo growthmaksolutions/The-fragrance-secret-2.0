@@ -1,0 +1,185 @@
+{%- comment -%}
+  Campaign popup.
+
+  Carries its own live window like the rest of the campaign, so it appears and
+  stops appearing on the dates rather than on someone remembering.
+
+  Once per shopper per interval, not once per page view. A popup that returns
+  on every navigation is the thing people install blockers for, and it would
+  reappear between the collection page and the product page they clicked
+  through to from it.
+
+  The close button is held back for a few seconds because the merchant asked
+  for that. It is shown as a countdown rather than simply missing: a dialog
+  with no visible way out reads as broken, and a shopper's first move is the
+  back button. Escape and the backdrop are held back for the same few seconds
+  and work normally afterwards, so nobody is trapped -- just delayed.
+{%- endcomment -%}
+
+{%- liquid
+  assign pop_image = section.settings.image
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign pop_show = true
+  if section.settings.starts_at != blank
+    assign pop_from = section.settings.starts_at | date: '%s' | plus: 0
+    if now_ts < pop_from
+      assign pop_show = false
+    endif
+  endif
+  if section.settings.ends_at != blank
+    assign pop_to = section.settings.ends_at | date: '%s' | plus: 0
+    if now_ts >= pop_to
+      assign pop_show = false
+    endif
+  endif
+-%}
+
+{%- if pop_image != blank and pop_show -%}
+  <div class="tfs-overlay op-overlay" id="offerPop" hidden
+       role="dialog" aria-modal="true" aria-label="{{ section.settings.alt | escape }}">
+    <div class="tfs-modal op-modal">
+      {%- comment -%}
+        A real button, not a styled div, so it is reachable by keyboard and
+        announced as a button. Hidden until the delay is up.
+      {%- endcomment -%}
+      <button type="button" class="tfs-close op-close" id="offerPopClose" aria-label="Close" hidden>
+        <span class="mi" aria-hidden="true">close</span>
+      </button>
+      <span class="op-wait" id="offerPopWait" aria-hidden="true"></span>
+
+      {%- if section.settings.link != blank -%}
+        <a class="op-art" href="{{ section.settings.link }}" id="offerPopLink">
+      {%- else -%}
+        <span class="op-art">
+      {%- endif -%}
+        <picture>
+          {%- if section.settings.image_sm != blank -%}
+            <source media="(max-width: 700px)" srcset="{{ section.settings.image_sm | asset_url }}">
+          {%- endif -%}
+          <img src="{{ pop_image | asset_url }}" alt="{{ section.settings.alt | escape }}"
+               width="1672" height="941" decoding="async">
+        </picture>
+      {%- if section.settings.link != blank -%}
+        </a>
+      {%- else -%}
+        </span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY   = 'tfs:offerPop:v1';
+      var DELAY = {{ section.settings.close_delay | default: 3 | times: 1000 }};
+      var AFTER = {{ section.settings.open_after | default: 1.5 | times: 1000 }};
+      var AGAIN = {{ section.settings.repeat_hours | default: 24 | times: 3600000 }};
+
+      var pop = document.getElementById('offerPop');
+      if (!pop) return;
+
+      /* Private browsing and blocked site data both throw here. A popup that
+         cannot remember a dismissal should still open; it just forgets. */
+      function seen() {
+        try {
+          var t = parseInt(localStorage.getItem(KEY), 10);
+          return t && (Date.now() - t) < AGAIN;
+        } catch (e) { return false; }
+      }
+      function remember() {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      }
+
+      if (seen()) return;
+
+      var closeBtn = document.getElementById('offerPopClose');
+      var wait     = document.getElementById('offerPopWait');
+      var opened   = 0;
+      var armed    = false;
+      var lastFocus = null;
+
+      function canClose() { return armed; }
+
+      function close() {
+        if (!canClose()) return;
+        pop.hidden = true;
+        document.documentElement.style.overflow = '';
+        remember();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+        document.removeEventListener('keydown', onKey);
+      }
+
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+        if (e.key !== 'Tab') return;
+        /* Focus stays inside while it is open, which is what aria-modal
+           promises. Only two things in here can take focus. */
+        var items = [closeBtn, document.getElementById('offerPopLink')].filter(function (n) {
+          return n && !n.hidden;
+        });
+        if (!items.length) { e.preventDefault(); return; }
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+
+      function open() {
+        lastFocus = document.activeElement;
+        pop.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        opened = Date.now();
+        document.addEventListener('keydown', onKey);
+
+        /* The countdown, so the wait is visible rather than looking stuck. */
+        var left = Math.ceil(DELAY / 1000);
+        if (wait && left > 0) wait.textContent = left;
+        var tick = setInterval(function () {
+          left -= 1;
+          if (wait) wait.textContent = left > 0 ? left : '';
+        }, 1000);
+
+        setTimeout(function () {
+          clearInterval(tick);
+          armed = true;
+          if (wait) wait.hidden = true;
+          if (closeBtn) { closeBtn.hidden = false; closeBtn.focus(); }
+        }, DELAY);
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+      /* Clicking through to the offer counts as an answer, so it does not
+         come back tomorrow as though it had been ignored. */
+      var link = document.getElementById('offerPopLink');
+      if (link) link.addEventListener('click', remember);
+
+      setTimeout(open, AFTER);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Offer popup",
+  "settings": [
+    { "type": "text", "id": "image", "label": "Image (theme asset filename)" },
+    { "type": "text", "id": "image_sm", "label": "Phone image (theme asset filename)" },
+    { "type": "textarea", "id": "alt", "label": "Alt text",
+      "info": "The words shown in the artwork. The only place they exist for a screen reader or for search." },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "header", "content": "Behaviour" },
+    { "type": "range", "id": "open_after", "label": "Open after", "unit": "s",
+      "min": 0, "max": 10, "step": 0.5, "default": 1.5 },
+    { "type": "range", "id": "close_delay", "label": "Close available after", "unit": "s",
+      "min": 0, "max": 10, "step": 1, "default": 3,
+      "info": "A countdown shows while it is held back, so the dialog does not look stuck." },
+    { "type": "range", "id": "repeat_hours", "label": "Show again after", "unit": "h",
+      "min": 1, "max": 168, "step": 1, "default": 24 },
+    { "type": "header", "content": "Live window" },
+    { "type": "text", "id": "starts_at", "label": "Starts",
+      "info": "ISO with offset, e.g. 2026-12-01T00:00:00+04:00. Blank = always." },
+    { "type": "text", "id": "ends_at", "label": "Ends",
+      "info": "Exclusive, e.g. 2026-12-06T00:00:00+04:00." }
+  ],
+  "presets": [{ "name": "Offer popup" }]
+}
+{% endschema %}
