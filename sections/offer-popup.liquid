@@ -14,9 +14,10 @@
   from "not on the theme".
 
   Once per visit, not once per page view. The state lives in sessionStorage,
-  so it comes back on a new tab and on the next visit but does not reappear
-  between a collection page and the product clicked through from it -- which
-  is the behaviour that gets a site blocked rather than read.
+  so it comes back on a new tab and on the next visit, and a refresh clears
+  it outright -- but it does not reappear between a collection page and the
+  product clicked through from it, which is the behaviour that gets a site
+  blocked rather than read.
 
   It also comes back once a minute after being closed, within the same visit.
   Clicking the offer cancels that return: the shopper has gone where it was
@@ -105,6 +106,25 @@
       }
       function save(o) {
         try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+      }
+
+      /* A refresh counts as opening the site again, a click through to a
+         product does not -- and both are page loads, so the dismissal alone
+         cannot tell them apart. Navigation Timing can: type is "reload" for
+         F5 and the reload button, "navigate" for a link or a typed URL, and
+         "back_forward" for history, which is left alone so the back button
+         does not throw the popup at someone retreating from it.
+
+         performance.navigation is the old API, kept for browsers that have
+         not got the entry type. Neither existing just means no reset. */
+      var navType = '';
+      try {
+        var navs = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (navs && navs.length) navType = navs[0].type;
+        else if (performance.navigation && performance.navigation.type === 1) navType = 'reload';
+      } catch (e) {}
+      if (navType === 'reload') {
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
       }
 
       var st = state();
