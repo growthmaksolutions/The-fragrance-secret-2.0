@@ -13,9 +13,13 @@
   the element in the DOM, so one look in the console separates "not live yet"
   from "not on the theme".
 
-  Once per shopper per interval, not once per page view. A popup that returns
-  on every navigation is the thing people install blockers for, and it would
-  reappear between a collection page and the product clicked through from it.
+  It opens, and comes back once a minute after being closed -- the merchant
+  asked for the second showing. After that it is once per shopper per
+  interval: a popup that returns on every navigation is the thing people
+  install blockers for, and it would otherwise reappear between a collection
+  page and the product clicked through from it. Clicking the offer counts as
+  an answer and cancels the return, since the shopper has already gone where
+  it was sending them.
 
   The close button is held back for a few seconds because the merchant asked
   for that, and nothing stands in for it while it waits -- no countdown, no
@@ -31,7 +35,8 @@
        data-ends="{{ section.settings.ends_at | escape }}"
        data-open-after="{{ section.settings.open_after | default: 2 }}"
        data-close-after="{{ section.settings.close_delay | default: 3 }}"
-       data-repeat-hours="{{ section.settings.repeat_hours | default: 24 }}">
+       data-repeat-hours="{{ section.settings.repeat_hours | default: 24 }}"
+       data-reshow-mins="{{ section.settings.reshow_minutes | default: 1 }}">
     <div class="tfs-modal op-modal">
       <button type="button" class="tfs-close op-close" id="offerPopClose" aria-label="Close" hidden>
         <span class="mi" aria-hidden="true">close</span>
@@ -63,10 +68,14 @@
       if (!pop) return;
 
       var d       = pop.dataset;
-      var KEY     = 'tfs:offerPop:v1';
+      /* v2: v1 stored a bare timestamp, this stores an object. Reading the
+         old value as JSON would throw on every load for anyone who dismissed
+         the popup before today, so the key moves instead. */
+      var KEY     = 'tfs:offerPop:v2';
       var OPEN_IN = (parseFloat(d.openAfter)   || 0) * 1000;
       var ARM_IN  = (parseFloat(d.closeAfter)  || 0) * 1000;
       var AGAIN   = (parseFloat(d.repeatHours) || 24) * 3600000;
+      var RESHOW  = (parseFloat(d.reshowMins)  || 0) * 60000;
 
       /* The window, decided here rather than in Liquid. Date.parse understands
          the ISO offsets these are written with; anything it cannot read comes
@@ -78,16 +87,41 @@
       if (!isNaN(from) && now < from) return;
       if (!isNaN(to)   && now >= to)  return;
 
-      function seen() {
-        try {
-          var t = parseInt(localStorage.getItem(KEY), 10);
-          return t && (now - t) < AGAIN;
-        } catch (e) { return false; }
+      /* { c: when it was last closed, r: whether the one re-show has happened }
+         In localStorage rather than sessionStorage so the clock keeps running
+         across page loads: "a minute after closing" has to survive the
+         shopper clicking through to a product, which is most of what they do
+         with the minute. */
+      function state() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+        catch (e) { return {}; }
       }
-      function remember() {
-        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      function save(o) {
+        try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
       }
-      if (seen()) return;
+
+      var st = state();
+      var wait;
+      var isReshow = false;
+
+      if (!st.c) {
+        wait = OPEN_IN;                       // never been closed
+      } else if (!st.r && RESHOW > 0) {
+        /* Closed once and the single return is still owed. Scheduled from the
+           moment it was closed, so the minute counts across navigation and a
+           shopper who spent two minutes on a product gets it immediately. */
+        wait = Math.max(0, st.c + RESHOW - now);
+        isReshow = true;
+      } else if (now - st.c >= AGAIN) {
+        wait = OPEN_IN;                       // interval served, start over
+        st = {};
+      } else {
+        return;                               // answered, and not due again
+      }
+
+      function remember(done) {
+        save({ c: Date.now(), r: done || isReshow || !!st.r });
+      }
 
       var closeBtn = document.getElementById('offerPopClose');
       var link     = document.getElementById('offerPopLink');
@@ -114,7 +148,7 @@
         setTimeout(function () { pop.hidden = true; }, 320);
         document.body.style.overflow = '';
         document.removeEventListener('keydown', onKey);
-        remember();
+        remember(false);
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }
 
@@ -136,9 +170,9 @@
 
       if (closeBtn) closeBtn.addEventListener('click', close);
       pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
-      if (link) link.addEventListener('click', remember);
+      if (link) link.addEventListener('click', function () { remember(true); });
 
-      setTimeout(open, OPEN_IN);
+      setTimeout(open, wait);
     })();
   </script>
 {%- endif -%}
@@ -147,18 +181,90 @@
 {
   "name": "Offer popup",
   "settings": [
-    { "type": "text", "id": "image", "label": "Image (theme asset filename)" },
-    { "type": "text", "id": "image_sm", "label": "Phone image (theme asset filename)" },
-    { "type": "textarea", "id": "alt", "label": "Alt text" },
-    { "type": "url", "id": "link", "label": "Link" },
-    { "type": "header", "content": "Behaviour" },
-    { "type": "range", "id": "open_after", "label": "Open after", "unit": "s", "min": 0, "max": 10, "step": 1, "default": 2 },
-    { "type": "range", "id": "close_delay", "label": "Close available after", "unit": "s", "min": 0, "max": 10, "step": 1, "default": 3 },
-    { "type": "range", "id": "repeat_hours", "label": "Show again after", "unit": "h", "min": 1, "max": 72, "step": 1, "default": 24 },
-    { "type": "header", "content": "Live window" },
-    { "type": "text", "id": "starts_at", "label": "Starts" },
-    { "type": "text", "id": "ends_at", "label": "Ends" }
+    {
+      "type": "text",
+      "id": "image",
+      "label": "Image (theme asset filename)"
+    },
+    {
+      "type": "text",
+      "id": "image_sm",
+      "label": "Phone image (theme asset filename)"
+    },
+    {
+      "type": "textarea",
+      "id": "alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Behaviour"
+    },
+    {
+      "type": "range",
+      "id": "open_after",
+      "label": "Open after",
+      "unit": "s",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "close_delay",
+      "label": "Close available after",
+      "unit": "s",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "reshow_minutes",
+      "label": "Come back once after",
+      "unit": "min",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 1,
+      "info": "A single return visit this long after it is closed. 0 turns it off."
+    },
+    {
+      "type": "range",
+      "id": "repeat_hours",
+      "label": "Show again after",
+      "unit": "h",
+      "min": 1,
+      "max": 72,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Live window"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Starts"
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Ends"
+    }
   ],
-  "presets": [{ "name": "Offer popup" }]
+  "presets": [
+    {
+      "name": "Offer popup"
+    }
+  ]
 }
 {% endschema %}
