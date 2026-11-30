@@ -4903,8 +4903,14 @@
       align-items: center
     }
 
-    /* image variant gets a more even split than the rotator variant */
-    .coll-intro-grid.has-figure { grid-template-columns: 1.05fr .95fr }
+    /* Same split as the rotator variant, 1.25fr .75fr, which the base rule
+       already gives: an image in this column and the Why Choose Us card are
+       the same element of the page and sat at different widths, the image
+       47.5% against the card's 37.5%. The .has-figure class stays because the
+       phone rules below key off it; it just no longer changes the columns.
+
+       The artwork is cropped to the card's own 1.48:1, so matching the width
+       matches the height too. */
 
     /* Intro copy with nothing beside it — one column, and a readable measure
        rather than a full 1284px line. */
