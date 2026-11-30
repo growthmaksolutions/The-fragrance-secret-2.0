@@ -17,14 +17,20 @@
 {%- liquid
   assign cd_row = row_class | default: 'co-trow'
   assign cd_named = 0
-  for cd_d in cart.cart_level_discount_applications
-    assign cd_named = cd_named | plus: cd_d.total_allocated_amount
+  # Every discount by name, whole-order or per-product. A code limited to some
+  # products is a product discount and lives on the lines, so naming only the
+  # cart-level ones showed WELCOME10 as an anonymous "Item discounts" row.
+  for cd_d in cart.discount_applications
+    if cd_d.target_type != 'shipping_line'
+      assign cd_named = cd_named | plus: cd_d.total_allocated_amount
+    endif
   endfor
   assign cd_rest = cart.total_discount | minus: cd_named
 -%}
 
 {%- if cart.total_discount > 0 -%}
-  {%- for cd_d in cart.cart_level_discount_applications -%}
+  {%- for cd_d in cart.discount_applications -%}
+    {%- if cd_d.target_type == 'shipping_line' or cd_d.total_allocated_amount <= 0 -%}{%- continue -%}{%- endif -%}
     <div class="{{ cd_row }} is-disc">
       <span><span class="mi" aria-hidden="true">sell</span>{{ cd_d.title }}</span>
       <span>&minus;{{ cd_d.total_allocated_amount | money_with_currency }}</span>

@@ -45,10 +45,18 @@
 
   # What Shopify is actually honouring, upcased, so app.js can compare
   # against the attempted code without caring how the merchant typed it.
+  # Every code on the bag, whole-order or per-product. cart_level_discount_
+  # applications only holds whole-order ones, and a code limited to certain
+  # products is a product discount: it lives on the lines instead, and a test
+  # of the cart-level list alone reports it as not applied.
+  # Missing those told shoppers a product-limited code "wasn't accepted" while
+  # it sat on their order.
   assign cc_applied = ''
-  for cc_d in cart.cart_level_discount_applications
-    assign cc_title = cc_d.title | upcase
-    assign cc_applied = cc_applied | append: cc_title | append: ','
+  for cc_d in cart.discount_applications
+    if cc_d.type == 'discount_code'
+      assign cc_title = cc_d.title | upcase
+      assign cc_applied = cc_applied | append: cc_title | append: ','
+    endif
   endfor
 
   # Come back to this page, not the home page. request.path drops the query

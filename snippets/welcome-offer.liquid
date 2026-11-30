@@ -44,16 +44,45 @@
   assign wo_label = wo_label | strip
   assign wo_style = style | default: 'row'
 
-  # Cart-level applications carry the code as their title, so this is what
+  # A code application carries the code as its title, so this is what
   # "already on the bag" looks like from Liquid. Titles come back in whatever
   # case the merchant typed, hence the upcase on both sides.
+  # Every code on the bag, whole-order or per-product. cart_level_discount_
+  # applications only holds whole-order ones, and a code limited to certain
+  # products is a product discount: it lives on the lines instead, and a test
+  # of the cart-level list alone reports it as not applied.
   assign wo_applied = false
-  for wo_d in cart.cart_level_discount_applications
-    assign wo_title = wo_d.title | upcase
-    if wo_title == wo_code
-      assign wo_applied = true
+  for wo_d in cart.discount_applications
+    if wo_d.type == 'discount_code'
+      assign wo_title = wo_d.title | upcase
+      if wo_title == wo_code
+        assign wo_applied = true
+      endif
     endif
   endfor
+
+  # Products the code does not cover. Shopify cannot exclude a collection from
+  # a discount, so the code is limited to everything WITHOUT a marker tag
+  # (scripts/scope-welcome-offer.py) -- and its minimum then counts only the
+  # items it covers. The cart has to measure the same thing, or it says
+  # "applied" over a bag of excluded items that earns nothing.
+  assign wo_ex_tag = settings.welcome_offer_exclude_tag | default: '' | strip
+  assign wo_ex_label = settings.welcome_offer_exclude_label | default: '' | strip
+  assign wo_basis = cart.original_total_price
+  assign wo_ex_count = 0
+  if wo_ex_tag != blank
+    assign wo_basis = 0
+    for wo_item in cart.items
+      if wo_item.product.tags contains wo_ex_tag
+        assign wo_ex_count = wo_ex_count | plus: 1
+      else
+        assign wo_basis = wo_basis | plus: wo_item.original_line_price
+      endif
+    endfor
+  endif
+  if wo_ex_label == blank
+    assign wo_ex_label = 'offer items'
+  endif
 
   # One order is all it takes to spend a first-order discount. A guest is
   # eligible in the sense that joining is what claims it.
@@ -86,8 +115,8 @@
   # minimum is tested against — comparing the discounted total would let a bag
   # drop back under the floor the moment the discount came off it.
   assign wo_short = 0
-  if wo_min_cents > 0 and cart.original_total_price < wo_min_cents
-    assign wo_short = wo_min_cents | minus: cart.original_total_price
+  if wo_min_cents > 0 and wo_basis < wo_min_cents
+    assign wo_short = wo_min_cents | minus: wo_basis
   endif
 
   # Come back to the page the shopper was on. request.path drops the query
@@ -129,7 +158,7 @@
         {%- endcomment -%}
         <div class="wo-row is-wait">
           <span class="mi" aria-hidden="true">schedule</span>
-          <span><b>{{ wo_code }}</b> is on your bag — {{ wo_label }} comes off at {{ wo_min_cents | money_with_currency }}. Add <b>{{ wo_short | money_with_currency }}</b> more.</span>
+          <span><b>{{ wo_code }}</b> is on your bag — {{ wo_label }} comes off at {{ wo_min_cents | money_with_currency }}. Add <b>{{ wo_short | money_with_currency }}</b> more{% if wo_ex_count > 0 %} — {{ wo_ex_label }} don&rsquo;t count towards it{% endif %}.</span>
         </div>
       {%- else -%}
         <div class="wo-row is-on">
@@ -137,10 +166,19 @@
           <span>Welcome discount <b>{{ wo_code }}</b> applied — {{ wo_label }} off this order.{% if settings.welcome_offer_excludes_shipping %} Delivery is charged at the standard rate on this order.{% endif %}</span>
         </div>
       {%- endif -%}
+    {%- elsif wo_ex_tag != blank and cart.item_count > 0 and wo_basis == 0 -%}
+      {%- comment -%}
+        Everything in the bag is excluded. An "apply it" link here would put
+        the code on and take nothing off, so say what it is valid on instead.
+      {%- endcomment -%}
+      <div class="wo-row is-wait">
+        <span class="mi" aria-hidden="true">info</span>
+        <span>Your <b>{{ wo_label }}</b> welcome discount isn&rsquo;t valid on {{ wo_ex_label }}. Add other items{% if wo_min_cents > 0 %} worth {{ wo_min_cents | money_with_currency }}{% endif %} to use it.</span>
+      </div>
     {%- else -%}
       <a class="wo-row" href="{{ wo_apply_url | strip }}">
         <span class="mi" aria-hidden="true">redeem</span>
-        <span>You have <b>{{ wo_label }} off</b> your first order{% if wo_min_cents > 0 %} over {{ wo_min_cents | money_with_currency }}{% endif %} — apply it{% if settings.welcome_offer_excludes_shipping %} instead of free delivery{% endif %}</span>
+        <span>You have <b>{{ wo_label }} off</b> your first order{% if wo_min_cents > 0 %} over {{ wo_min_cents | money_with_currency }}{% endif %}{% if wo_ex_count > 0 %} (not on {{ wo_ex_label }}){% endif %} — apply it{% if settings.welcome_offer_excludes_shipping %} instead of free delivery{% endif %}</span>
         <span class="mi wo-go" aria-hidden="true">arrow_forward</span>
       </a>
     {%- endif -%}

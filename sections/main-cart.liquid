@@ -13,16 +13,24 @@
     carrying a code pays the standard rate however large it is.
 
     The bar has to say the same thing or it promises something checkout then
-    refuses. cart_level_discount_applications is the test because that is
-    exactly what the automatic discount refuses to sit alongside; a line-level
-    or product discount is not an order discount and does not block anything.
+    refuses. Any discount code is the test: every active code is set not to
+    combine with shipping discounts, product-limited ones included.
 
     Gated on the setting so a store that lets the two stack keeps the plain
     threshold behaviour.
   endcomment
+  # Any code at all. Every active code is set not to combine with shipping
+  # discounts, whole-order and per-product alike -- MARYAM20 and the scoped
+  # WELCOME10 are product discounts and still cancel free delivery at
+  # checkout. Testing only cart-level applications let a bag carrying one of
+  # them read "Free delivery unlocked" and then pay for delivery.
   assign fd_blocked = false
-  if settings.welcome_offer_excludes_shipping and cart.cart_level_discount_applications.size > 0
-    assign fd_blocked = true
+  if settings.welcome_offer_excludes_shipping
+    for fd_d in cart.discount_applications
+      if fd_d.type == 'discount_code'
+        assign fd_blocked = true
+      endif
+    endfor
   endif
 
   assign fd_met = false
@@ -128,6 +136,9 @@
           <div class="ship-nudge" id="shipNudge">
             {%- if fd_met -%}
               <p id="shipMsg"><span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> <b>Free delivery unlocked</b> — you're over {{ free_ship_threshold | money_with_currency }} <span class="mi" aria-hidden="true" style="font-size:15px;vertical-align:-3px;color:var(--gold-dk)">check_circle</span></p>
+            {%- elsif fd_blocked and cart.total_price >= free_ship_threshold -%}
+              {%- comment -%} Over the threshold with a code on: "AED -50 away" is what this used to print. {%- endcomment -%}
+              <p id="shipMsg"><span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> <b>Standard delivery applies</b> — free delivery can&rsquo;t be combined with a discount code.</p>
             {%- else -%}
               <p id="shipMsg"><span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> You’re <b>{{ remaining | money_with_currency }}</b> away from <b>free delivery</b></p>
             {%- endif -%}
@@ -211,6 +222,21 @@
   if (!lines) return;
 
   var FREE_SHIP = {{ free_ship_threshold | json }};
+  var CODE_BLOCKS_SHIP = {{ settings.welcome_offer_excludes_shipping | json }};
+
+  /* Mirrors fd_blocked in the Liquid above: any discount code, whole-order or
+     per-product, cancels free delivery at checkout. /cart.js keeps the two
+     kinds apart -- whole-order on the cart, per-product on each line. */
+  function codeOnBag(cart) {
+    var hit = (cart.cart_level_discount_applications || []).some(function (d) {
+      return d.type === 'discount_code';
+    });
+    return hit || (cart.items || []).some(function (i) {
+      return (i.line_level_discount_allocations || []).some(function (a) {
+        return a.discount_application && a.discount_application.type === 'discount_code';
+      });
+    });
+  }
   var busy = false;
 
   function esc(v) {
@@ -291,24 +317,43 @@
        discount for a bag that no longer exists. */
     var discBox = document.getElementById('cartDiscounts');
     if (discBox) {
-      var rows = '', named = 0;
+      var rows = '', named = 0, perLine = {}, order = [];
       (cart.cart_level_discount_applications || []).forEach(function (d) {
         named += d.total_allocated_amount;
         rows += discRow(d.title, d.total_allocated_amount);
+      });
+      /* Per-product discounts -- MARYAM20, the scoped WELCOME10 -- are split
+         across lines, so add them back up by name before showing them. */
+      (cart.items || []).forEach(function (i) {
+        (i.line_level_discount_allocations || []).forEach(function (a) {
+          var t = a.discount_application && a.discount_application.title;
+          if (!t) return;
+          if (!(t in perLine)) { perLine[t] = 0; order.push(t); }
+          perLine[t] += a.amount;
+        });
+      });
+      order.forEach(function (t) {
+        if (perLine[t] <= 0) return;
+        named += perLine[t];
+        rows += discRow(t, perLine[t]);
       });
       var rest = (cart.total_discount || 0) - named;
       if (rest > 0) rows += discRow('Item discounts', rest);
       discBox.innerHTML = rows;
     }
 
+    var blocked = CODE_BLOCKS_SHIP && codeOnBag(cart);
+    var freeShip = !blocked && cart.total_price >= FREE_SHIP;
     var ship = document.getElementById('cartShip');
-    if (ship) ship.textContent = cart.total_price >= FREE_SHIP ? 'Free' : 'Calculated at checkout';
+    if (ship) ship.textContent = freeShip ? 'Free' : 'Calculated at checkout';
 
     var bar = document.getElementById('shipBar');
     if (bar) bar.style.width = Math.min(100, Math.round(cart.total_price * 100 / FREE_SHIP)) + '%';
     var msg = document.getElementById('shipMsg');
     if (msg) {
-      msg.innerHTML = cart.total_price >= FREE_SHIP
+      msg.innerHTML = (blocked && cart.total_price >= FREE_SHIP)
+        ? '<span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> <b>Standard delivery applies</b> \u2014 free delivery can\u2019t be combined with a discount code.'
+        : freeShip
         ? '<span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> <b>Free delivery unlocked</b> \u2014 you\u2019re over ' + window.formatMoney(FREE_SHIP)
         : '<span class="mi" aria-hidden="true" style="vertical-align:-4px;color:var(--gold-dk)">local_shipping</span> You\u2019re <b>' + window.formatMoney(FREE_SHIP - cart.total_price) + '</b> away from <b>free delivery</b>';
     }

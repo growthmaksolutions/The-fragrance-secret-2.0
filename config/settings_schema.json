@@ -317,6 +317,18 @@
         "label": "Minimum order value",
         "default": "150",
         "info": "Digits only, in store currency. Must match the discount's minimum purchase amount in admin, or the storefront promises a discount that checkout refuses. Leave blank if the discount has no minimum."
+      },
+      {
+        "type": "text",
+        "id": "welcome_offer_exclude_tag",
+        "label": "Products it does not apply to (tag)",
+        "info": "Products with this tag do not count towards the minimum, and the cart says so. Must match the code's setup in admin: scripts/scope-welcome-offer.py limits the code to products without this tag. Blank when the code applies to everything."
+      },
+      {
+        "type": "text",
+        "id": "welcome_offer_exclude_label",
+        "label": "What to call those products",
+        "info": "Used in the cart, e.g. “not on National Day offer items”."
       }
     ]
   },

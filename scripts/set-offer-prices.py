@@ -41,6 +41,14 @@ offer-page chip tags without being priced again:
 That reads each product's live price and compare-at and writes only the
 disc-20 / disc-30 / disc-50 tags, adding and removing as depth requires.
 
+--mark TAG also puts TAG on every product in the collection. That is how the
+offer collection is kept out of WELCOME10: the code applies to an automated
+"tag is not uae-national-day-offer" collection. Re-run after adding products
+to the offer so they are marked too:
+
+    python3 scripts/set-offer-prices.py --retag uae-national-day-offer \
+        --mark uae-national-day-offer --apply
+
 --tag adds a tag as well, which is how a product joins an automatic
 collection: Crazy Deals is tag EQUALS sale, so --tag sale puts the product on
 that page in the same pass that prices it.
@@ -343,7 +351,7 @@ query($handle: String!, $after: String) {
 """
 
 
-def retag_collection(client, handle, apply):
+def retag_collection(client, handle, apply, mark=None):
     """Tag every product in a collection by the depth it is ALREADY marked down.
 
     --tier-tags works out depth from the price it is about to write, so it only
@@ -367,6 +375,7 @@ def retag_collection(client, handle, apply):
         after = page["pageInfo"]["endCursor"]
 
     changes, counts = [], {t: 0 for t in TIERS}
+    # counts also carries "mark" when --mark is given
     for p in products:
         cuts = []
         for v in p["variants"]["nodes"]:
@@ -378,7 +387,16 @@ def retag_collection(client, handle, apply):
         for t in TIERS:
             if "disc-%d" % t in wanted:
                 counts[t] += 1
+        if mark and mark not in p["tags"]:
+            counts["mark"] = counts.get("mark", 0) + 1
         new_tags = retier(p["tags"], wanted)
+        # --mark: a membership tag on every product in the collection, whatever
+        # its depth. A manual collection cannot be excluded from a discount, but
+        # a tag can -- an automated "tag is not <mark>" collection is
+        # everything except this one. Products added to the collection later
+        # need this run again to pick it up.
+        if mark and mark not in new_tags:
+            new_tags.append(mark)
         if sorted(new_tags) != sorted(p["tags"]):
             changes.append({"product_id": p["id"], "title": p["title"], "handle": p["handle"],
                             "tags_before": p["tags"], "tags_after": new_tags,
@@ -387,12 +405,14 @@ def retag_collection(client, handle, apply):
     print("%s — %d products, %s\n" % (handle, len(products),
           (GREEN + "APPLY" + RESET) if apply else (YELLOW + "dry run" + RESET)))
     for c in changes[:15]:
-        print("  %-48s -%2d%%  %s" % (c["title"][:48], c["cut"], ", ".join(c["tier_tags"]) or "(tier tags removed)"))
+        print("  %-48s -%2d%%  %s" % (c["title"][:48], c["cut"], ", ".join(c["tier_tags"] + ([mark] if mark else [])) or "(tier tags removed)"))
     if len(changes) > 15:
         print("  %s… and %d more%s" % (DIM, len(changes) - 15, RESET))
     print()
     for t in TIERS:
         print("%4d products belong under disc-%d" % (counts[t], t))
+    if mark:
+        print("%4d products need the %r tag added" % (counts.get("mark", 0), mark))
     print("%4d products need their tags changed" % len(changes))
 
     if not apply:
@@ -452,6 +472,8 @@ def main():
     parser.add_argument("--retag", metavar="COLLECTION",
                         help="tag products already on offer in this collection by their "
                              "current depth; writes tags only, never prices")
+    parser.add_argument("--mark", metavar="TAG",
+                        help="with --retag: also put this tag on every product in the collection")
     parser.add_argument("--apply", action="store_true",
                         help="write the changes (default is a dry run)")
     parser.add_argument("--token", help="Admin API token (defaults to .env)")
@@ -485,7 +507,7 @@ def main():
     client = sct.Shopify(store, token, version)
 
     if args.retag:
-        retag_collection(client, args.retag, args.apply)
+        retag_collection(client, args.retag, args.apply, args.mark)
         return
 
     if args.revert:

@@ -1,0 +1,17 @@
+{
+ "code": "WELCOME10",
+ "discount_id": "gid://shopify/DiscountCodeNode/1541730205809",
+ "summary_before": "AED10.00 off entire order \u2022 Minimum purchase of AED150.00 \u2022 For Customers who haven't purchased customers \u2022 One use per customer",
+ "value_before": {
+  "__typename": "DiscountAmount",
+  "amount": {
+   "amount": "10.0"
+  },
+  "appliesOnEachItem": false
+ },
+ "items_before": {
+  "__typename": "AllDiscountItems",
+  "allItems": true
+ },
+ "eligible_collection": "gid://shopify/Collection/515743678577"
+}

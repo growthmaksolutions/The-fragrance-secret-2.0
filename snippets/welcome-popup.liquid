@@ -38,13 +38,19 @@
 {%- liquid
   assign wp_code = settings.welcome_offer_code | default: '' | strip | upcase
 
-  # Already on the bag: the cart-level applications carry the code as their
-  # title, the same test welcome-offer makes.
+  # Already on the bag: a code application carries the code as its title,
+  # the same test welcome-offer makes.
+  # Every code on the bag, whole-order or per-product. cart_level_discount_
+  # applications only holds whole-order ones, and a code limited to certain
+  # products is a product discount: it lives on the lines instead, and a test
+  # of the cart-level list alone reports it as not applied.
   assign wp_applied = false
-  for wp_d in cart.cart_level_discount_applications
-    assign wp_title = wp_d.title | upcase
-    if wp_title == wp_code
-      assign wp_applied = true
+  for wp_d in cart.discount_applications
+    if wp_d.type == 'discount_code'
+      assign wp_title = wp_d.title | upcase
+      if wp_title == wp_code
+        assign wp_applied = true
+      endif
     endif
   endfor
 

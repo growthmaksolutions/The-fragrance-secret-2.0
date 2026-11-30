@@ -29,16 +29,24 @@
     carrying a code pays the standard rate however large it is.
 
     The bar has to say the same thing or it promises something checkout then
-    refuses. cart_level_discount_applications is the test because that is
-    exactly what the automatic discount refuses to sit alongside; a line-level
-    or product discount is not an order discount and does not block anything.
+    refuses. Any discount code is the test: every active code is set not to
+    combine with shipping discounts, product-limited ones included.
 
     Gated on the setting so a store that lets the two stack keeps the plain
     threshold behaviour.
   endcomment
+  # Any code at all. Every active code is set not to combine with shipping
+  # discounts, whole-order and per-product alike -- MARYAM20 and the scoped
+  # WELCOME10 are product discounts and still cancel free delivery at
+  # checkout. Testing only cart-level applications let a bag carrying one of
+  # them read "Free delivery unlocked" and then pay for delivery.
   assign fd_blocked = false
-  if settings.welcome_offer_excludes_shipping and cart.cart_level_discount_applications.size > 0
-    assign fd_blocked = true
+  if settings.welcome_offer_excludes_shipping
+    for fd_d in cart.discount_applications
+      if fd_d.type == 'discount_code'
+        assign fd_blocked = true
+      endif
+    endfor
   endif
 
   assign fd_met = false
