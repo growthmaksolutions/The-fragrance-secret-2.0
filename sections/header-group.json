@@ -86,7 +86,7 @@
         "theme": "dark",
         "menu": "header-nav",
         "promo_url": "/collections/uae-national-day-offer",
-        "promo_starts_at": "2026-12-01T00:00:00+04:00",
+        "promo_starts_at": "",
         "promo_ends_at": "2026-12-06T00:00:00+04:00"
       }
     }
