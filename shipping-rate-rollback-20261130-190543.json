@@ -1,0 +1,32 @@
+[
+  {
+    "profile": "gid://shopify/DeliveryProfile/85454913649",
+    "locationGroup": "gid://shopify/DeliveryLocationGroup/86529835121",
+    "zone": "gid://shopify/DeliveryZone/320982220913",
+    "method": "gid://shopify/DeliveryMethodDefinition/933179654257",
+    "original_name": "Shipping Fee",
+    "new_name": "Shipping Fee — allow 1–2 extra days (Eid Al Etihad)",
+    "profile_name": "General profile",
+    "zone_name": "Dubai"
+  },
+  {
+    "profile": "gid://shopify/DeliveryProfile/85454913649",
+    "locationGroup": "gid://shopify/DeliveryLocationGroup/86529835121",
+    "zone": "gid://shopify/DeliveryZone/515045490801",
+    "method": "gid://shopify/DeliveryMethodDefinition/937533866097",
+    "original_name": "Shipping Fee",
+    "new_name": "Shipping Fee — allow 1–2 extra days (Eid Al Etihad)",
+    "profile_name": "General profile",
+    "zone_name": "UAE"
+  },
+  {
+    "profile": "gid://shopify/DeliveryProfile/109491093617",
+    "locationGroup": "gid://shopify/DeliveryLocationGroup/108336480369",
+    "zone": "gid://shopify/DeliveryZone/514479325297",
+    "method": "gid://shopify/DeliveryMethodDefinition/928026165361",
+    "original_name": "Free Shipping",
+    "new_name": "Free Shipping — allow 1–2 extra days (Eid Al Etihad)",
+    "profile_name": "Free shipping - JABR French Oud Bakhoor",
+    "zone_name": "United Arab Emirates"
+  }
+]
