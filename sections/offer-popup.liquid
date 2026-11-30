@@ -18,10 +18,9 @@
   reappear between a collection page and the product clicked through from it.
 
   The close button is held back for a few seconds because the merchant asked
-  for that. It shows a countdown rather than nothing: a dialog with no
-  visible way out reads as broken and the next move is the back button.
-  Escape and the backdrop are held the same few seconds and work normally
-  afterwards, so nobody is trapped, only delayed.
+  for that, and nothing stands in for it while it waits -- no countdown, no
+  placeholder. Escape and the backdrop are held the same few seconds and work
+  normally afterwards, so the wait is bounded rather than a trap.
 {%- endcomment -%}
 
 {%- if section.settings.image != blank -%}
@@ -37,7 +36,6 @@
       <button type="button" class="tfs-close op-close" id="offerPopClose" aria-label="Close" hidden>
         <span class="mi" aria-hidden="true">close</span>
       </button>
-      <span class="op-wait" id="offerPopWait" aria-hidden="true"></span>
 
       {%- if section.settings.link != blank -%}
         <a class="op-art" href="{{ section.settings.link }}" id="offerPopLink">
@@ -93,7 +91,6 @@
 
       var closeBtn = document.getElementById('offerPopClose');
       var link     = document.getElementById('offerPopLink');
-      var wait     = document.getElementById('offerPopWait');
       var armed    = false;
       var lastFocus = null;
 
@@ -129,17 +126,10 @@
         document.body.style.overflow = 'hidden';
         document.addEventListener('keydown', onKey);
 
-        var left = Math.ceil(ARM_IN / 1000);
-        if (wait && left > 0) wait.textContent = left;
-        var tick = setInterval(function () {
-          left -= 1;
-          if (wait) wait.textContent = left > 0 ? left : '';
-        }, 1000);
-
+        /* Nothing marks the wait -- the close button simply appears once the
+           delay is up. */
         setTimeout(function () {
-          clearInterval(tick);
           armed = true;
-          if (wait) wait.hidden = true;
           if (closeBtn) { closeBtn.hidden = false; closeBtn.focus(); }
         }, ARM_IN);
       }

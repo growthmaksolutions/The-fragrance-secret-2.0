@@ -2054,8 +2054,7 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
 /* Over the artwork rather than beside it, because the image goes to the
    edges. Dark pill so it reads on whichever corner of the art it lands on. */
-.op-close.tfs-close,
-.op-wait {
+.op-close.tfs-close {
   position: absolute; top: 12px; right: 12px; z-index: 2;
   width: 38px; height: 38px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -2064,16 +2063,10 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 }
 .op-close.tfs-close:hover { background: rgba(13, 10, 6, .82); }
 .op-close.tfs-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-/* The countdown that stands in for the button until it appears. */
-.op-wait {
-  font-size: .82rem; font-weight: 600; letter-spacing: .02em;
-  color: rgba(247, 242, 234, .72); pointer-events: none;
-}
-.op-wait[hidden] { display: none; }
 
 @media (max-width: 700px) {
   .op-modal { max-width: 94vw; border-radius: 12px; }
-  .op-close.tfs-close, .op-wait { width: 34px; height: 34px; top: 10px; right: 10px; }
+  .op-close.tfs-close { width: 34px; height: 34px; top: 10px; right: 10px; }
 }
 
 /* .tfs-overlay is display:flex, so the hidden attribute's display:none loses
