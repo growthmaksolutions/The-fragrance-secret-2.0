@@ -358,7 +358,7 @@
         "type": "text",
         "id": "cashback_percent",
         "label": "Cashback the shopper receives (%)",
-        "default": "7",
+        "default": "5",
         "info": "Digits only. Wording, not the payout itself — the partner pays the shopper, so this must match what their own site advertises or the cart contradicts the page they clicked from."
       },
       {

@@ -31,7 +31,7 @@
     "promos_enabled": true,
     "cashback_enabled": false,
     "cashback_partner": "Mimojo",
-    "cashback_percent": "7",
+    "cashback_percent": "5",
     "cashback_sources": "mimojo",
     "cashback_window_days": "30",
     "cashback_exclusive": true,
