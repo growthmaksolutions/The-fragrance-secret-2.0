@@ -224,12 +224,19 @@
             else to = Math.max(0, Math.min(max, at + dir * page));
             track.scrollTo({ left: to, behavior: 'smooth' });
           }
+          /* Judge.me's own markup is the fallback when the JSON metafield is
+             missing, and it does not always wrap the arrows in this container.
+             Reading .style off null threw, and the throw happened before the
+             listeners below were attached -- so a missing wrapper did not cost
+             the show/hide, it cost the arrows entirely. */
+          var arrowBox = root.querySelector('.jdgm-carousel__arrows');
           function paint() {
             /* Nothing to scroll to is not a disabled button, it is a button
                that should not be there: with three reviews on a wide screen
                the whole set is already visible. */
             var over = track.scrollWidth - track.clientWidth > 2;
-            root.querySelector('.jdgm-carousel__arrows').style.display = over ? '' : 'none';
+            if (arrowBox) arrowBox.style.display = over ? '' : 'none';
+            else { prev.hidden = !over; next.hidden = !over; }
           }
           prev.addEventListener('click', function (e) { e.preventDefault(); step(-1); });
           next.addEventListener('click', function (e) { e.preventDefault(); step(1); });
@@ -241,7 +248,33 @@
             });
           });
           paint();
-          addEventListener('resize', paint);
+
+          /* Again once everything has landed. At bind time the web font has
+             usually not swapped in and the product thumbnails have not loaded,
+             so scrollWidth is measured against a layout that is about to
+             change -- and a carousel that does overflow could decide it does
+             not, and hide its own arrows for good. */
+          if (document.readyState !== 'complete') addEventListener('load', paint);
+
+          /* Coalesced to a frame. paint() reads scrollWidth and clientWidth,
+             which forces layout, and a drag of the window edge fires resize
+             dozens of times a second. */
+          var queued = false;
+          addEventListener('resize', function () {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(function () {
+              queued = false;
+              paint();
+              /* Crossing a breakpoint changes how many cards are on screen, so
+                 a track left mid-page is now mid-card. Snap it back to a page
+                 boundary at the new width. */
+              var w = cardWidth() * perView();
+              if (w > 0) {
+                track.scrollTo({ left: Math.round(track.scrollLeft / w) * w });
+              }
+            });
+          });
         }
         function init() { document.querySelectorAll('.jdgm-carousel-wrapper .jdgm-carousel').forEach(bind); }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
