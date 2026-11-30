@@ -3,17 +3,17 @@
     "offerstrip": {
       "type": "offer-strip",
       "settings": {
-        "text": "Limited Time Only · 1 to 5 December · Up to 50% Off · Don’t Miss Out",
+        "text": "Limited Time Only · 1 to 6 December · Up to 50% Off · Don’t Miss Out",
         "link": "/collections/uae-national-day-offer",
         "starts_at": "2026-12-01T00:00:00+04:00",
-        "ends_at": "2026-12-06T00:00:00+04:00"
+        "ends_at": "2026-12-07T00:00:00+04:00"
       }
     },
     "main": {
       "type": "main-collection",
       "settings": {
         "products_per_page": 24,
-        "hero_eyebrow": "1 to 5 December",
+        "hero_eyebrow": "1 to 6 December",
         "hero_heading": "UAE National Day Offer",
         "hero_image_alt": "UAE National Day perfume offers at The Fragrance Secrets",
         "hero_bg_image": "uae-national-day-offer-hero.webp",
@@ -26,10 +26,10 @@
         "discount_chips": "20% Off & Above|disc-20\n30% Off & Above|disc-30\n50% Off|disc-50",
         "intro_eyebrow": "Eid Al Etihad",
         "intro_heading": "Celebrate Eid Al Etihad with Exclusive UAE National Day Offers",
-        "intro_text": "<p>Enjoy special perfume offers this UAE National Day at The Fragrance Secrets and get up to 50% off selected perfumes from 1 to 5 December. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women, unisex lovers and kids. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find your perfect festive fragrance today!</p>",
+        "intro_text": "<p>Enjoy special perfume offers this UAE National Day at The Fragrance Secrets and get up to 50% off selected perfumes from 1 to 6 December. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women, unisex lovers and kids. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find your perfect festive fragrance today!</p>",
         "show_why_rotator": false,
         "crumb_top_level": true,
-        "hero_facts": "schedule|Limited Time Only\ncalendar_month|1 to 5 December\npercent|Up to 50% Off\nlocal_fire_department|Don’t Miss Out",
+        "hero_facts": "schedule|Limited Time Only\ncalendar_month|1 to 6 December\npercent|Up to 50% Off\nlocal_fire_department|Don’t Miss Out",
         "hero_overlay": false,
         "hero_text_max": "520px",
         "hero_shift": "",
@@ -39,7 +39,7 @@
         "hero_banner_link": "#grid",
         "hero_banner_bleed": false,
         "hero_banner_starts_at": "",
-        "hero_banner_ends_at": "2026-12-06T00:00:00+04:00",
+        "hero_banner_ends_at": "2026-12-07T00:00:00+04:00",
         "intro_image": "uae-national-day-offer-intro.webp",
         "intro_image_alt": "Paris Collection Imperial, Complexion and Saffhire eau de parfum, boxed, with 41% off",
         "hero_banner_position": "before_reviews"
@@ -53,7 +53,7 @@
           "settings": {
             "icon": "calendar_month",
             "title": "Offer Period",
-            "text": "Valid from 1 December, 12:00 AM to 6 December, 12:00 AM UAE time."
+            "text": "Valid from 1 December, 12:00 AM to 7 December, 12:00 AM UAE time."
           }
         },
         "term2": {
@@ -100,7 +100,7 @@
           "type": "faq",
           "settings": {
             "question": "When does the UAE National Day sale start and end?",
-            "answer": "The UAE National Day Offer starts on 1 December at 12:00 AM and ends on 6 December at 12:00 AM, UAE time. That gives you five full days, from 1 to 5 December, to shop."
+            "answer": "The UAE National Day Offer starts on 1 December at 12:00 AM and ends on 7 December at 12:00 AM, UAE time. That gives you six full days, from 1 to 6 December, to shop."
           }
         },
         "faq2": {

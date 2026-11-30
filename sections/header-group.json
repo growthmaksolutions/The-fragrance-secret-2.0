@@ -29,16 +29,16 @@
             "text": "National UAE Day Offer is Live",
             "link": "/collections/uae-national-day-offer",
             "starts_at": "2026-12-01T00:00:00+04:00",
-            "ends_at": "2026-12-06T00:00:00+04:00"
+            "ends_at": "2026-12-07T00:00:00+04:00"
           }
         },
         "a5": {
           "type": "message",
           "settings": {
-            "text": "1 to 5 December",
+            "text": "1 to 6 December",
             "link": "/collections/uae-national-day-offer",
             "starts_at": "2026-12-01T00:00:00+04:00",
-            "ends_at": "2026-12-06T00:00:00+04:00"
+            "ends_at": "2026-12-07T00:00:00+04:00"
           }
         },
         "a6": {
@@ -47,7 +47,7 @@
             "text": "Limited Time Only",
             "link": "/collections/uae-national-day-offer",
             "starts_at": "2026-12-01T00:00:00+04:00",
-            "ends_at": "2026-12-06T00:00:00+04:00"
+            "ends_at": "2026-12-07T00:00:00+04:00"
           }
         },
         "a7": {
@@ -56,7 +56,7 @@
             "text": "Up to 50% Off",
             "link": "/collections/uae-national-day-offer",
             "starts_at": "2026-12-01T00:00:00+04:00",
-            "ends_at": "2026-12-06T00:00:00+04:00"
+            "ends_at": "2026-12-07T00:00:00+04:00"
           }
         },
         "a8": {
@@ -65,7 +65,7 @@
             "text": "Don’t Miss Out",
             "link": "/collections/uae-national-day-offer",
             "starts_at": "2026-12-01T00:00:00+04:00",
-            "ends_at": "2026-12-06T00:00:00+04:00"
+            "ends_at": "2026-12-07T00:00:00+04:00"
           }
         }
       },
@@ -87,7 +87,7 @@
         "menu": "header-nav",
         "promo_url": "/collections/uae-national-day-offer",
         "promo_starts_at": "",
-        "promo_ends_at": "2026-12-06T00:00:00+04:00"
+        "promo_ends_at": "2026-12-07T00:00:00+04:00"
       }
     }
   },
