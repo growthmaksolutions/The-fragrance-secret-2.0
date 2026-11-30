@@ -13,13 +13,14 @@
   the element in the DOM, so one look in the console separates "not live yet"
   from "not on the theme".
 
-  It opens, and comes back once a minute after being closed -- the merchant
-  asked for the second showing. After that it is once per shopper per
-  interval: a popup that returns on every navigation is the thing people
-  install blockers for, and it would otherwise reappear between a collection
-  page and the product clicked through from it. Clicking the offer counts as
-  an answer and cancels the return, since the shopper has already gone where
-  it was sending them.
+  Once per visit, not once per page view. The state lives in sessionStorage,
+  so it comes back on a new tab and on the next visit but does not reappear
+  between a collection page and the product clicked through from it -- which
+  is the behaviour that gets a site blocked rather than read.
+
+  It also comes back once a minute after being closed, within the same visit.
+  Clicking the offer cancels that return: the shopper has gone where it was
+  sending them, and interrupting them there is worse than not showing it.
 
   The close button is held back for a few seconds because the merchant asked
   for that, and nothing stands in for it while it waits -- no countdown, no
@@ -68,10 +69,7 @@
       if (!pop) return;
 
       var d       = pop.dataset;
-      /* v2: v1 stored a bare timestamp, this stores an object. Reading the
-         old value as JSON would throw on every load for anyone who dismissed
-         the popup before today, so the key moves instead. */
-      var KEY     = 'tfs:offerPop:v2';
+      var KEY     = 'tfs:offerPop:v3';
       var OPEN_IN = (parseFloat(d.openAfter)   || 0) * 1000;
       var ARM_IN  = (parseFloat(d.closeAfter)  || 0) * 1000;
       var AGAIN   = (parseFloat(d.repeatHours) || 24) * 3600000;
@@ -88,16 +86,25 @@
       if (!isNaN(to)   && now >= to)  return;
 
       /* { c: when it was last closed, r: whether the one re-show has happened }
-         In localStorage rather than sessionStorage so the clock keeps running
-         across page loads: "a minute after closing" has to survive the
-         shopper clicking through to a product, which is most of what they do
-         with the minute. */
+
+         sessionStorage, which is per tab and dies with it. That is what makes
+         the popup appear again on a new tab and on a fresh visit, while still
+         surviving navigation inside one visit -- so the minute keeps running
+         while a shopper clicks through to a product, and the popup does not
+         reappear on every page the way a no-memory version would.
+
+         localStorage would outlive the browser and suppress it for a day,
+         which is the opposite of what is wanted here. The old key is cleared
+         so a dismissal stored earlier today does not keep it hidden. */
+      try { localStorage.removeItem('tfs:offerPop:v1');
+            localStorage.removeItem('tfs:offerPop:v2'); } catch (e) {}
+
       function state() {
-        try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+        try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; }
         catch (e) { return {}; }
       }
       function save(o) {
-        try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+        try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
       }
 
       var st = state();
@@ -234,17 +241,18 @@
       "max": 30,
       "step": 1,
       "default": 1,
-      "info": "A single return visit this long after it is closed. 0 turns it off."
+      "info": "A single return this long after it is closed, within the same visit. 0 turns it off."
     },
     {
       "type": "range",
       "id": "repeat_hours",
-      "label": "Show again after",
+      "label": "Do not repeat within",
       "unit": "h",
       "min": 1,
       "max": 72,
       "step": 1,
-      "default": 24
+      "default": 24,
+      "info": "Applies inside one visit only. A new tab or a fresh visit always shows it again."
     },
     {
       "type": "header",
