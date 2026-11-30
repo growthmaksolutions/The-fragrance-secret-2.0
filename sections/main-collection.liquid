@@ -255,10 +255,22 @@
       </div>
 
       {%- if section.settings.intro_image != blank -%}
+        {%- comment -%}
+          Linked when a destination is set. Artwork that names a discount is
+          an offer, and an offer a shopper cannot click is a dead end on a
+          page whose job is to move them to products.
+        {%- endcomment -%}
         <figure class="coll-intro-figure">
-          <img src="{{ section.settings.intro_image | asset_url }}"
-               alt="{{ section.settings.intro_image_alt | escape }}"
-               width="1536" height="1024" loading="lazy" decoding="async">
+          {%- capture intro_fig -%}
+            <img src="{{ section.settings.intro_image | asset_url }}"
+                 alt="{{ section.settings.intro_image_alt | escape }}"
+                 width="1536" height="1024" loading="lazy" decoding="async">
+          {%- endcapture -%}
+          {%- if section.settings.intro_image_link != blank -%}
+            <a class="coll-intro-figure-link" href="{{ section.settings.intro_image_link }}">{{ intro_fig }}</a>
+          {%- else -%}
+            {{ intro_fig }}
+          {%- endif -%}
         </figure>
       {%- elsif section.settings.show_why_rotator -%}
         {% render 'why-choose-rotator', uid: section.id %}
@@ -964,6 +976,12 @@
       "type": "text",
       "id": "intro_image_alt",
       "label": "Intro image alt text"
+    },
+    {
+      "type": "url",
+      "id": "intro_image_link",
+      "label": "Intro image link",
+      "info": "Where the picture goes when clicked. Blank leaves it as a picture."
     },
     {
       "type": "checkbox",

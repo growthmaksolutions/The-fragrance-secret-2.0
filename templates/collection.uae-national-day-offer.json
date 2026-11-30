@@ -42,7 +42,8 @@
         "hero_banner_ends_at": "2026-12-07T00:00:00+04:00",
         "intro_image": "uae-national-day-offer-intro.webp",
         "intro_image_alt": "Paris Collection Imperial, Complexion and Saffhire eau de parfum, boxed, with 41% off",
-        "hero_banner_position": "before_reviews"
+        "hero_banner_position": "before_reviews",
+        "intro_image_link": "/collections/paris-collection"
       }
     },
     "terms": {

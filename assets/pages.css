@@ -2074,3 +2074,10 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
    but present. The popup sets hidden while closed so assistive tech skips it,
    which only means anything if hidden actually hides. */
 .tfs-overlay[hidden] { display: none !important; }
+
+/* The intro picture when it links somewhere. The figure already clips and
+   rounds, so the anchor only needs to fill it and take a focus ring. */
+.coll-intro-figure-link { display: block; line-height: 0; }
+.coll-intro-figure-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.coll-intro-figure-link img { transition: transform .5s var(--ease); }
+.coll-intro-figure-link:hover img { transform: scale(1.02); }
