@@ -167,6 +167,27 @@
   </div>
 </section>
 
+{%- comment -%}
+  The campaign banner, directly under the hero.
+
+  Same artwork and same dates as every collection page, because it reads the
+  same Theme settings rather than carrying its own copy -- one field ends the
+  campaign on the home page and the other ninety-seven at the same moment,
+  which is the whole reason those settings exist.
+
+  The checkbox is only so the home page can sit a campaign out; clearing the
+  image in Theme settings would take it off the collections too.
+{%- endcomment -%}
+{%- if section.settings.show_promo_banner -%}
+  {% render 'image-banner',
+     ib_image: settings.promo_banner_image,
+     ib_image_sm: settings.promo_banner_image_sm,
+     ib_alt: settings.promo_banner_alt,
+     ib_link: settings.promo_banner_link,
+     ib_starts_at: settings.promo_banner_starts_at,
+     ib_ends_at: settings.promo_banner_ends_at %}
+{%- endif -%}
+
 <!-- 2 · FEATURED BRANDS -->
 <section class="brands" id="brands">
   <div class="brands-inner">
@@ -874,6 +895,13 @@
 {
   "name": "Home",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_promo_banner",
+      "label": "Show the campaign banner under the hero",
+      "info": "Artwork, link and dates come from Theme settings › Campaign banner, shared with every collection page.",
+      "default": true
+    },
     {
       "type": "header",
       "content": "1 · Hero"
