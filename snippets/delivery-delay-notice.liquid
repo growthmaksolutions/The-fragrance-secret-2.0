@@ -1,0 +1,79 @@
+{%- comment -%}
+  Holiday delivery-delay notice — the last warning before the payment step.
+
+  Usage:
+    {% render 'delivery-delay-notice' %}                 cart page
+    {% render 'delivery-delay-notice', compact: true %}  drawer
+
+  ── Why it is here and not in the checkout ───────────────────────────────
+
+  The ask was for this to sit on the checkout page. On Shopify Basic there
+  is no way to put it there: no checkout.liquid, no checkout UI extensions,
+  no branding API — the same wall documented in checkout-reassurance.liquid,
+  which is why that snippet lives in the cart too.
+
+  So this goes immediately above the Checkout button, which is the last
+  pixel this theme owns and the last moment the expectation can be set
+  before Shopify takes over. The one string that does render on the real
+  checkout is the name of the shipping rate, and that is an admin setting
+  rather than anything a theme can reach.
+
+  ── Why it is a window and not a toggle ──────────────────────────────────
+
+  A notice about a holiday that has passed is worse than no notice: it
+  tells a shopper their order is late when it is not. Dates are compared as
+  Unix epochs, which are timezone-independent, so a date written with the
+  UAE offset switches at UAE midnight wherever the shopper happens to be —
+  the same comparison the announcement bar's campaign lines use. The notice
+  then appears and disappears on its own and nobody has to remember it.
+
+  Blank message, or no window, means nothing renders at all.
+
+  ── What it deliberately does not do ─────────────────────────────────────
+
+  It does not restate the arrival date. The estimate beside it is computed
+  from the delivery settings and this line is prose about a disruption; two
+  components both naming days is how they end up contradicting each other.
+  This one says that the holiday adds time, and leaves the dates to the
+  component whose job they are.
+
+  Params
+    compact  tightens it for the drawer, which has less room to spend.
+{%- endcomment -%}
+
+{%- liquid
+  assign dn_text = settings.delay_notice_text | default: '' | strip
+  assign dn_now = 'now' | date: '%s' | plus: 0
+  assign dn_show = true
+
+  if settings.delay_notice_starts_at != blank
+    assign dn_from = settings.delay_notice_starts_at | date: '%s' | plus: 0
+    if dn_now < dn_from
+      assign dn_show = false
+    endif
+  endif
+
+  if settings.delay_notice_ends_at != blank
+    assign dn_to = settings.delay_notice_ends_at | date: '%s' | plus: 0
+    if dn_now >= dn_to
+      assign dn_show = false
+    endif
+  endif
+-%}
+
+{%- if dn_text != blank and dn_show -%}
+  {%- comment -%}
+    role="status" rather than role="alert": a shopper who lands on the cart
+    should have this read out in turn, not have it interrupt whatever the
+    screen reader was already saying. It is information, not an error.
+  {%- endcomment -%}
+  <div class="delay-notice{% if compact %} is-compact{% endif %}" role="status">
+    <span class="mi" aria-hidden="true">local_shipping</span>
+    <span class="delay-notice-text">
+      {%- if settings.delay_notice_title != blank -%}
+        <b>{{ settings.delay_notice_title }}</b>
+      {%- endif -%}
+      {{ dn_text }}
+    </span>
+  </div>
+{%- endif -%}

@@ -157,6 +157,7 @@
           handover is what the shopper wants.
         {%- endcomment -%}
         <form action="{{ routes.cart_url }}" method="post">
+          {% render 'delivery-delay-notice', compact: true %}
           <button type="submit" name="checkout" class="btn-g cd-checkout"><span class="mi" aria-hidden="true">lock</span>Checkout</button>
         </form>
         {%- comment -%}

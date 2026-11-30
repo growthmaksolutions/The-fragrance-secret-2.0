@@ -462,5 +462,42 @@
         "info": "Exclusive, e.g. 2026-12-07T00:00:00+04:00."
       }
     ]
+  },
+  {
+    "name": "Delivery delay notice",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A notice shown directly above the Checkout button on the cart page and in the cart drawer. Shopify Basic does not allow anything to be added to the checkout itself, so this is the last place the expectation can be set. Leave the message blank to hide it everywhere."
+      },
+      {
+        "type": "text",
+        "id": "delay_notice_title",
+        "label": "Lead-in (optional)",
+        "info": "Shown in bold at the start of the line, e.g. Eid Al Etihad holidays:"
+      },
+      {
+        "type": "textarea",
+        "id": "delay_notice_text",
+        "label": "Message",
+        "info": "Blank hides the notice. Avoid naming specific dates for arrival — the delivery estimate beside it already does that."
+      },
+      {
+        "type": "header",
+        "content": "When it shows"
+      },
+      {
+        "type": "text",
+        "id": "delay_notice_starts_at",
+        "label": "Starts",
+        "info": "ISO with offset, e.g. 2026-11-30T00:00:00+04:00. Blank = show as soon as there is a message."
+      },
+      {
+        "type": "text",
+        "id": "delay_notice_ends_at",
+        "label": "Ends",
+        "info": "Exclusive. 2026-12-09T00:00:00+04:00 means the notice is gone at midnight on the 9th."
+      }
+    ]
   }
 ]

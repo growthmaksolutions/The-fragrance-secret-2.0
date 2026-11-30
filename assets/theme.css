@@ -8818,6 +8818,55 @@ html body .jdgm-form textarea:focus {
     }
 
     /* ═══════════════════════════════════════
+       HOLIDAY DELIVERY DELAY NOTICE  (snippets/delivery-delay-notice.liquid)
+       Sits directly above the Checkout button. Shopify Basic cannot theme
+       the checkout, so this is the last surface that can set the
+       expectation before the shopper leaves the theme.
+    ═══════════════════════════════════════ */
+    .delay-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 14px 0 4px;
+      padding: 11px 13px;
+      border: 1px solid var(--gold);
+      /* The cart's own panels are white on cream, so a tint rather than a
+         border alone — the line has to read as a caveat at a glance without
+         turning into a red error state the shopper has to resolve. */
+      background: var(--cream);
+      border-radius: 6px;
+      font-family: var(--fb);
+      font-size: .74rem;
+      line-height: 1.55;
+      color: var(--ink)
+    }
+
+    .delay-notice .mi {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--gold-dk)
+    }
+
+    .delay-notice-text b {
+      /* Runs into the sentence rather than sitting on its own line: the
+         lead-in is the subject of the message, not a heading above it. */
+      font-weight: 700;
+      margin-right: 4px
+    }
+
+    /* The drawer footer is already dense and the panel is narrow, so the
+       notice tightens instead of pushing the Checkout button off-screen. */
+    .delay-notice.is-compact {
+      margin: 10px 0 2px;
+      padding: 9px 11px;
+      font-size: .7rem;
+      gap: 7px
+    }
+
+    .delay-notice.is-compact .mi { font-size: 14px }
+
+    /* ═══════════════════════════════════════
        PRE-CHECKOUT REASSURANCE  (snippets/checkout-reassurance.liquid)
        Shopify Basic cannot theme the checkout, so the answers a shopper
        needs at the payment step have to sit on the last page we own.
