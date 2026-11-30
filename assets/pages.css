@@ -2075,3 +2075,9 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   .op-modal { max-width: 94vw; border-radius: 12px; }
   .op-close.tfs-close, .op-wait { width: 34px; height: 34px; top: 10px; right: 10px; }
 }
+
+/* .tfs-overlay is display:flex, so the hidden attribute's display:none loses
+   to it and the element stays in the layout -- transparent and unclickable,
+   but present. The popup sets hidden while closed so assistive tech skips it,
+   which only means anything if hidden actually hides. */
+.tfs-overlay[hidden] { display: none !important; }
