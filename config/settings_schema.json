@@ -419,5 +419,48 @@
         "info": "Set to 1 to put every review in the carousel. The heading above it says “Loved by Fragrance Lovers”, so the default is 4 and up — the honest total still sits directly above, and every review stays visible on its product page."
       }
     ]
+  },
+  {
+    "name": "Campaign banner",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown on every collection page, under the hero. A collection can override or suppress it in its own Collection page section. Clear the image to end the campaign everywhere at once."
+      },
+      {
+        "type": "text",
+        "id": "promo_banner_image",
+        "label": "Image (theme asset filename)"
+      },
+      {
+        "type": "text",
+        "id": "promo_banner_image_sm",
+        "label": "Phone image (theme asset filename)",
+        "info": "A crop of the part carrying the message, so a wide banner stays readable."
+      },
+      {
+        "type": "textarea",
+        "id": "promo_banner_alt",
+        "label": "Alt text",
+        "info": "The words shown in the artwork. The only place they exist for a screen reader or for search."
+      },
+      {
+        "type": "url",
+        "id": "promo_banner_link",
+        "label": "Link"
+      },
+      {
+        "type": "text",
+        "id": "promo_banner_starts_at",
+        "label": "Starts",
+        "info": "ISO with offset, e.g. 2026-12-01T00:00:00+04:00. Blank = always."
+      },
+      {
+        "type": "text",
+        "id": "promo_banner_ends_at",
+        "label": "Ends",
+        "info": "Exclusive, e.g. 2026-12-06T00:00:00+04:00."
+      }
+    ]
   }
 ]

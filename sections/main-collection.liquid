@@ -201,19 +201,37 @@
   {%- endif -%}
 
   {%- comment -%}
-    A campaign banner directly below the hero, before the intro. It cannot be
-    a section of its own in that position: the hero, intro and grid are all
-    rendered here, and template order has nothing to insert between them. Same
-    snippet sections/image-banner.liquid uses, so the two cannot drift.
+    A campaign banner inside this section rather than beside it. The hero, the
+    intro, the grid and the reviews are all rendered here, so template order
+    has nothing to insert between them -- a banner that belongs under the hero,
+    or above the reviews, has to come from this file. Same snippet
+    sections/image-banner.liquid uses, so the two cannot drift.
+
+    The image falls back to Theme settings. One campaign usually runs across
+    every collection at once, and setting it per template would mean editing
+    ninety files to start it and ninety to stop it. A collection that wants its
+    own banner overrides it here; one that wants none clears the theme setting.
   {%- endcomment -%}
-  {% render 'image-banner',
-     ib_image: section.settings.hero_banner_image,
-     ib_image_sm: section.settings.hero_banner_image_sm,
-     ib_alt: section.settings.hero_banner_alt,
-     ib_link: section.settings.hero_banner_link,
-     ib_full_bleed: section.settings.hero_banner_bleed,
-     ib_starts_at: section.settings.hero_banner_starts_at,
-     ib_ends_at: section.settings.hero_banner_ends_at %}
+  {%- liquid
+    assign promo_image = section.settings.hero_banner_image | default: settings.promo_banner_image
+    assign promo_image_sm = section.settings.hero_banner_image_sm | default: settings.promo_banner_image_sm
+    assign promo_alt = section.settings.hero_banner_alt | default: settings.promo_banner_alt
+    assign promo_link = section.settings.hero_banner_link | default: settings.promo_banner_link
+    assign promo_starts = section.settings.hero_banner_starts_at | default: settings.promo_banner_starts_at
+    assign promo_ends = section.settings.hero_banner_ends_at | default: settings.promo_banner_ends_at
+    assign promo_where = section.settings.hero_banner_position | default: 'after_hero'
+  -%}
+
+  {%- if promo_where == 'after_hero' -%}
+    {% render 'image-banner',
+       ib_image: promo_image,
+       ib_image_sm: promo_image_sm,
+       ib_alt: promo_alt,
+       ib_link: promo_link,
+       ib_full_bleed: section.settings.hero_banner_bleed,
+       ib_starts_at: promo_starts,
+       ib_ends_at: promo_ends %}
+  {%- endif -%}
 
   <!-- TRUST BAND -->
   {%- if section.settings.show_trust_band -%}
@@ -527,6 +545,23 @@
   <div class="sf-overlay" id="sfOverlay" onclick="document.getElementById('shopFilters').classList.remove('open');this.classList.remove('open')"></div>
   {%- endpaginate -%}
 
+  {%- comment -%}
+    The other place the banner can sit: last thing before the reviews, after a
+    shopper has been through the products. Rendered from the same resolved
+    values as the slot under the hero, so moving it is a dropdown and not a
+    second copy of the settings.
+  {%- endcomment -%}
+  {%- if promo_where == 'before_reviews' -%}
+    {% render 'image-banner',
+       ib_image: promo_image,
+       ib_image_sm: promo_image_sm,
+       ib_alt: promo_alt,
+       ib_link: promo_link,
+       ib_full_bleed: section.settings.hero_banner_bleed,
+       ib_starts_at: promo_starts,
+       ib_ends_at: promo_ends %}
+  {%- endif -%}
+
   <!-- REVIEWS -->
   {%- if section.settings.show_reviews -%}
     {%- comment -%}
@@ -768,9 +803,31 @@
       "content": "Banner below the hero"
     },
     {
+      "type": "select",
+      "id": "hero_banner_position",
+      "label": "Banner position",
+      "options": [
+        {
+          "value": "after_hero",
+          "label": "Below the hero"
+        },
+        {
+          "value": "before_reviews",
+          "label": "Above the reviews"
+        },
+        {
+          "value": "none",
+          "label": "Hide on this collection"
+        }
+      ],
+      "default": "after_hero",
+      "info": "Hide lets one collection sit out a campaign the whole shop is running."
+    },
+    {
       "type": "text",
       "id": "hero_banner_image",
-      "label": "Image (theme asset filename)"
+      "label": "Image (theme asset filename)",
+      "info": "Blank uses the campaign banner from Theme settings, which every collection shares."
     },
     {
       "type": "text",
