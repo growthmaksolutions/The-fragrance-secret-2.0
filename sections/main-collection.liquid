@@ -9,6 +9,28 @@
   assign hero_image = collection.image | default: collection.metafields.custom.hero_image.value
   assign paginate_by = section.settings.products_per_page | default: 24
 
+  # The page's own address, discount tier included. collection.url is the bare
+  # collection: on /collections/<handle>/disc-50 it is still /collections/<handle>,
+  # so anything that rebuilt the URL from it -- the sort dropdown, the sidebar
+  # filters, "Clear all" -- silently dropped the tier and put every product
+  # back on screen while the 50% chip still showed as selected. Everything
+  # that should stay inside the current tier builds from this instead; only
+  # the tier chips themselves start from collection.url, because switching
+  # tier is their job.
+  assign tier_path = collection.url
+  if current_tags.size > 0
+    assign tier_handles = ''
+    for t in current_tags
+      assign th = t | handleize
+      if forloop.first
+        assign tier_handles = th
+      else
+        assign tier_handles = tier_handles | append: '+' | append: th
+      endif
+    endfor
+    assign tier_path = tier_path | append: '/' | append: tier_handles
+  endif
+
   # /collections/all is a built-in route with no collection to attach a template
   # to, so its copy lives in the default collection template. That template is
   # shared by 34 other collections, which must not inherit it. limit_to_path
@@ -333,7 +355,7 @@
         <form>
           <div class="sf-head">
             <span class="sf-title"><span class="mi" aria-hidden="true">tune</span>Filters</span>
-            <a class="sf-clear" href="{{ collection.url }}">Clear all</a>
+            <a class="sf-clear" href="{{ tier_path }}">Clear all</a>
             <button type="button" class="sf-close" id="sfClose" aria-label="Close filters" onclick="document.getElementById('shopFilters').classList.remove('open');document.getElementById('sfOverlay').classList.remove('open')"><span class="mi" aria-hidden="true">close</span></button>
           </div>
           <div class="sf-scroll">
@@ -543,7 +565,7 @@
             {%- if filters_applied -%}
               <h3>No products match these filters</h3>
               <p>Try removing a filter, widening the price range, or clearing them all to see the full collection.</p>
-              <a class="btn-g" href="{{ collection.url }}"><span class="mi" aria-hidden="true">restart_alt</span>Clear all filters</a>
+              <a class="btn-g" href="{{ tier_path }}"><span class="mi" aria-hidden="true">restart_alt</span>Clear all filters</a>
             {%- else -%}
               <h3>No products yet</h3>
               <p>This collection is being curated. Explore all products in the meantime.</p>
@@ -602,7 +624,7 @@
 <script>
   (function () {
     var SECTION_ID = {{ section.id | json }};
-    var BASE_URL = {{ collection.url | json }};
+    var BASE_URL = {{ tier_path | json }};
     var root = document.querySelector('[data-collection-native]');
     if (!root || !window.fetch || !window.DOMParser || !window.URLSearchParams) return;
 
