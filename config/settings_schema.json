@@ -511,21 +511,5 @@
         "info": "Exclusive. 2026-12-09T00:00:00+04:00 means the notice is gone at midnight on the 9th."
       }
     ]
-  },
-  {
-    "name": "Available to order",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "Shown in place of “In stock” when an item has no stock but can still be bought, on the product page and on its line in the cart. Whether it can be bought is set on the product in Shopify admin: Inventory, Continue selling when out of stock. Items without that stay Sold Out."
-      },
-      {
-        "type": "text",
-        "id": "backorder_text",
-        "label": "Message",
-        "default": "Available to order · Delivered in 7 days",
-        "info": "This is a delivery promise, so keep it to what your supplier can meet."
-      }
-    ]
   }
 ]

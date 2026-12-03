@@ -50,21 +50,7 @@
 -%}
 
 <div class="co-assure">
-  {%- liquid
-    # One arrival range for the whole bag is wrong the moment a line in it is
-    # waiting on stock; each such line carries its own time instead.
-    assign cr_waiting = false
-    for cr_item in cart.items
-      capture cr_bo
-        render 'is-backorder', variant: cr_item.variant, qty: cr_item.quantity
-      endcapture
-      assign cr_bo = cr_bo | strip
-      if cr_bo != blank
-        assign cr_waiting = true
-      endif
-    endfor
-  -%}
-  {%- unless compact or cr_waiting -%}
+  {%- unless compact -%}
     <div class="co-assure-row co-assure-eta">
       {% render 'delivery-estimate', uid: cr_uid %}
     </div>

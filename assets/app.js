@@ -1504,23 +1504,14 @@ function initVariantPicker() {
 
     var stock = document.querySelector('.ub-stock');
     if (stock) {
-      /* Orderable but not on the shelf: say so, in the merchant's own words.
-         A text node, not markup, because the wording is a theme setting. */
-      var onOrder = !!(v && v.available && v.backorder);
-      stock.classList.toggle('is-backorder', onOrder);
-      if (onOrder) {
-        stock.innerHTML = '<span class="bo-dot" aria-hidden="true"></span>';
-        stock.appendChild(document.createTextNode(stock.getAttribute('data-backorder-text') || ''));
-      } else {
-        stock.innerHTML = '<span class="mi" aria-hidden="true">local_shipping</span>' +
-          (v && v.available ? 'In stock — ships within 48 hours' : 'Currently out of stock');
-      }
+      stock.innerHTML = '<span class="mi" aria-hidden="true">local_shipping</span>' +
+        (v && v.available ? 'In stock — ships within 48 hours' : 'Currently out of stock');
     }
 
     /* The arrival date goes with the stock line. Promising a delivery date
        for a size that cannot be bought is worse than showing nothing. */
     var deliveryRow = document.querySelector('[data-delivery-row]');
-    if (deliveryRow) deliveryRow.hidden = !(v && v.available) || !!v.backorder;
+    if (deliveryRow) deliveryRow.hidden = !(v && v.available);
 
     /* Out-of-stock variants get the back-in-stock form in place of the buy
        controls, so the page always offers something to do. */
