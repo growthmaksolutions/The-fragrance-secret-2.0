@@ -1,0 +1,24 @@
+{%- comment -%}
+  Prints "1" when a variant can be ordered but is not on the shelf, and nothing
+  otherwise. Usage:
+
+    {%- capture bo -%}{% render 'is-backorder', variant: v %}{%- endcapture -%}
+    {%- if bo != blank -%} ... {%- endif -%}
+
+  Such a variant is `available` as far as Shopify is concerned, because its
+  stock is set to continue selling at zero. Anything that tests only
+  `available` therefore calls it in stock and promises it in days it cannot
+  make. All four conditions matter: an untracked variant has no stock figure
+  to be out of, and one that denies overselling is simply sold out.
+
+  Params
+    variant  required
+    qty      optional; a cart line asking for more than is on the shelf is
+             waiting on stock too
+{%- endcomment -%}
+{%- liquid
+  assign ibo_qty = qty | default: 1
+  if variant and variant.available and variant.inventory_management == 'shopify' and variant.inventory_policy == 'continue' and variant.inventory_quantity < ibo_qty
+    echo '1'
+  endif
+-%}

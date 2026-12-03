@@ -2091,3 +2091,15 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .coll-intro-figure-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .coll-intro-figure-link img { transition: transform .5s var(--ease); }
 .coll-intro-figure-link:hover img { transform: scale(1.02); }
+
+/* Orderable, but not on the shelf (snippets/is-backorder.liquid). Amber and a
+   dot rather than the gold truck of the in-stock line, so the two are told
+   apart without reading. !important because the stock line carries an inline
+   colour for its in-stock state. */
+.ub-stock.is-backorder { color: #A85A12 !important; font-weight: 700; }
+.bo-dot {
+  display: inline-block; flex-shrink: 0; width: 9px; height: 9px; margin: 0 2px 0 4px;
+  border-radius: 50%; background: #D27A1E; box-shadow: 0 0 0 4px rgba(210, 122, 30, .16);
+}
+.co-line .cl-backorder { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: .74rem; font-weight: 600; color: #A85A12; }
+.co-line .cl-backorder .bo-dot { width: 7px; height: 7px; box-shadow: 0 0 0 3px rgba(210, 122, 30, .16); }

@@ -244,6 +244,7 @@
                     "id": {{ v.id }},
                     "options": {{ v.options | json }},
                     "available": {{ v.available }},
+                    "backorder": {% capture v_bo %}{% render 'is-backorder', variant: v %}{% endcapture %}{% assign v_bo = v_bo | strip %}{% if v_bo != blank %}true{% else %}false{% endif %},
                     "price": {{ v.price | money_with_currency | json }},
                     "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_with_currency | json }}{% else %}null{% endif %},
                     "save": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}null{% endif %},
@@ -257,8 +258,22 @@
 
           <!-- REASSURANCE -->
           <div class="urgency-block" style="background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.22)">
-            <div class="ub-stock" style="color:var(--gold-dk)"><span class="mi" aria-hidden="true">local_shipping</span>
-              {%- if cv.available -%}In stock — ships within 48 hours{%- else -%}Currently out of stock{%- endif -%}
+            {%- comment -%}
+              Three states, not two. A size set to keep selling at zero stock
+              is `available`, so it used to be called in stock. The message
+              rides along as data so app.js says the same thing when the
+              shopper switches size.
+            {%- endcomment -%}
+            {%- capture cv_bo -%}{% render 'is-backorder', variant: cv %}{%- endcapture -%}
+            {%- assign cv_bo = cv_bo | strip -%}
+            {%- assign bo_text = settings.backorder_text | default: 'Available to order · Delivered in 7 days' -%}
+            <div class="ub-stock{% if cv_bo != blank %} is-backorder{% endif %}" data-backorder-text="{{ bo_text | escape }}" style="color:var(--gold-dk)">
+              {%- if cv_bo != blank -%}
+                <span class="bo-dot" aria-hidden="true"></span>{{ bo_text | escape }}
+              {%- else -%}
+                <span class="mi" aria-hidden="true">local_shipping</span>
+                {%- if cv.available -%}In stock — ships within 48 hours{%- else -%}Currently out of stock{%- endif -%}
+              {%- endif -%}
             </div>
             <div class="ub-sep" style="background:rgba(201,168,76,.3)"></div>
             <div class="ub-views"><span class="mi" aria-hidden="true">verified_user</span>Authenticity guaranteed · {{ settings.returns_window_days | default: '2' }}-day returns</div>
@@ -275,7 +290,7 @@
             promise for something out of stock, and app.js toggles this row
             with the rest of the buy controls when a size is picked.
           {%- endcomment -%}
-          <div class="pdp-delivery" data-delivery-row{% unless cv.available %} hidden{% endunless %}>
+          <div class="pdp-delivery" data-delivery-row{% if cv.available == false or cv_bo != blank %} hidden{% endif %}>
             {% render 'delivery-estimate', uid: 'pdp' %}
             {%- comment -%}
               "to the UAE" used to sit here. The destination picker now says
@@ -571,6 +586,7 @@
                   shipping paragraph that disagrees with the delivery estimate
                   two inches higher is worse than either alone.
                 {%- endcomment -%}
+                {%- if cv_bo != blank -%}<p><strong>{{ bo_text | escape }}.</strong> This replaces the standard delivery time below for this item.</p>{%- endif -%}
                 <p>We deliver across the UAE within {{ settings.delivery_days_min | default: 1 }}–{{ settings.delivery_days_max | default: 4 }} business days. Orders placed after {{ settings.dispatch_cutoff_hour | default: 18 }}:00 (UAE Time) are processed the next business day. Delivery is free on orders of AED {{ settings.free_shipping_threshold | default: '250' }} or more, and AED {{ settings.shipping_flat_rate | default: '8' }} below that. Tracking details are shared once your order has been dispatched.</p>
                 <h4>Return Policy</h4>
                 <p>Returns are accepted within 2 days only for damaged, defective, incorrect, or incomplete orders. Products must remain unused, sealed, and in their original packaging. Opened perfume bottles and change-of-mind returns cannot be accepted.</p>

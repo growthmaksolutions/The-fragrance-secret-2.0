@@ -112,6 +112,9 @@
                       {%- endif -%}
                     {%- endunless -%}
                   {%- endfor -%}
+                  {%- capture line_bo -%}{% render 'is-backorder', variant: item.variant, qty: item.quantity %}{%- endcapture -%}
+                  {%- assign line_bo = line_bo | strip -%}
+                  {%- if line_bo != blank -%}<span class="cl-backorder"><span class="bo-dot" aria-hidden="true"></span>{{ settings.backorder_text | default: 'Available to order · Delivered in 7 days' | escape }}</span>{%- endif -%}
                 </div>
 
                 <div class="qty-wrap">
