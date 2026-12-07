@@ -267,40 +267,6 @@
     </div></section>
   {%- endif -%}
 
-  <!-- COLLECTION INTRODUCTION -->
-  {%- if show_intro -%}
-    <section class="section-sm coll-intro"><div class="container coll-intro-grid{% if section.settings.intro_image != blank %} has-figure{% endif %}">
-      <div class="coll-intro-copy">
-        {%- if section.settings.intro_eyebrow != blank -%}<span class="label">{{ section.settings.intro_eyebrow }}</span>{%- endif -%}
-        {%- if section.settings.intro_heading != blank -%}<{{ intro_tag }} class="sec-title">{{ section.settings.intro_heading }}</{{ intro_tag }}>{%- endif -%}
-        {%- if section.settings.intro_text != blank -%}<div class="sec-sub coll-intro-body">{{ section.settings.intro_text }}</div>{%- endif -%}
-      </div>
-
-      {%- if section.settings.intro_image != blank -%}
-        {%- comment -%}
-          Linked when a destination is set. Artwork that names a discount is
-          an offer, and an offer a shopper cannot click is a dead end on a
-          page whose job is to move them to products.
-        {%- endcomment -%}
-        <figure class="coll-intro-figure">
-          {%- capture intro_fig -%}
-            <img src="{{ section.settings.intro_image | asset_url }}"
-                 alt="{{ section.settings.intro_image_alt | escape }}"
-                 width="1536" height="1024" loading="lazy" decoding="async">
-          {%- endcapture -%}
-          {%- if section.settings.intro_image_link != blank -%}
-            <a class="coll-intro-figure-link" href="{{ section.settings.intro_image_link }}">{{ intro_fig }}</a>
-          {%- else -%}
-            {{ intro_fig }}
-          {%- endif -%}
-        </figure>
-      {%- elsif section.settings.show_why_rotator -%}
-        {% render 'why-choose-rotator', uid: section.id %}
-      {%- endif -%}
-    </div></section>
-
-  {%- endif -%}
-
   {%- paginate collection.products by paginate_by -%}
   <section class="section" id="grid"><div class="container">
     {%- liquid
@@ -611,6 +577,47 @@
       {% render 'shop-reviews', show: 'carousel' %}
     </div></section>
     {%- endif -%}
+  {%- endif -%}
+
+  <!-- COLLECTION INTRODUCTION -->
+  {%- comment -%}
+    Last, under the products and the reviews. It used to sit between the hero
+    and the grid, so on every collection a shopper scrolled past a paragraph
+    and the "Why choose us" panel before seeing a single product. The copy is
+    the same and stays in the page source, so it still counts for search; it
+    is simply read after the shelf rather than before it.
+  {%- endcomment -%}
+  {%- if show_intro -%}
+    <section class="section-sm coll-intro"><div class="container coll-intro-grid{% if section.settings.intro_image != blank %} has-figure{% endif %}">
+      <div class="coll-intro-copy">
+        {%- if section.settings.intro_eyebrow != blank -%}<span class="label">{{ section.settings.intro_eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.intro_heading != blank -%}<{{ intro_tag }} class="sec-title">{{ section.settings.intro_heading }}</{{ intro_tag }}>{%- endif -%}
+        {%- if section.settings.intro_text != blank -%}<div class="sec-sub coll-intro-body">{{ section.settings.intro_text }}</div>{%- endif -%}
+      </div>
+
+      {%- if section.settings.intro_image != blank -%}
+        {%- comment -%}
+          Linked when a destination is set. Artwork that names a discount is
+          an offer, and an offer a shopper cannot click is a dead end on a
+          page whose job is to move them to products.
+        {%- endcomment -%}
+        <figure class="coll-intro-figure">
+          {%- capture intro_fig -%}
+            <img src="{{ section.settings.intro_image | asset_url }}"
+                 alt="{{ section.settings.intro_image_alt | escape }}"
+                 width="1536" height="1024" loading="lazy" decoding="async">
+          {%- endcapture -%}
+          {%- if section.settings.intro_image_link != blank -%}
+            <a class="coll-intro-figure-link" href="{{ section.settings.intro_image_link }}">{{ intro_fig }}</a>
+          {%- else -%}
+            {{ intro_fig }}
+          {%- endif -%}
+        </figure>
+      {%- elsif section.settings.show_why_rotator -%}
+        {% render 'why-choose-rotator', uid: section.id %}
+      {%- endif -%}
+    </div></section>
+
   {%- endif -%}
 
 </div>
