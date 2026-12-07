@@ -88,8 +88,8 @@
     "delay_notice_text": "",
     "delay_notice_starts_at": "",
     "delay_notice_ends_at": "",
-    "welcome_offer_exclude_tag": "uae-national-day-offer",
-    "welcome_offer_exclude_label": "National Day offer items"
+    "welcome_offer_exclude_tag": "",
+    "welcome_offer_exclude_label": ""
   },
   "presets": {}
 }

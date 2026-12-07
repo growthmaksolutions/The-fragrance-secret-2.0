@@ -1,0 +1,2883 @@
+{
+ "created": "20261207-104504",
+ "menu_before": {
+  "id": "gid://shopify/Menu/257734148209",
+  "handle": "header-nav",
+  "title": "Header navigation",
+  "items": [
+   {
+    "id": "gid://shopify/MenuItem/654971699313",
+    "title": "Shop",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/collections/all",
+    "tags": [],
+    "items": [
+     {
+      "id": "gid://shopify/MenuItem/654971732081",
+      "title": "Shop",
+      "type": "HTTP",
+      "resourceId": null,
+      "url": "/collections/all",
+      "tags": [],
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/654971764849",
+        "title": "All Products",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/all",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654971797617",
+        "title": "Best Sellers",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/best-sellers",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654971830385",
+        "title": "New Arrivals",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/new-arrivals",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654971863153",
+        "title": "Crazy Deals",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/crazy-deals",
+        "tags": []
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/654971895921",
+      "title": "Shop by Category",
+      "type": "HTTP",
+      "resourceId": null,
+      "url": "/pages/shop-by-category",
+      "tags": [],
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/654971928689",
+        "title": "Men's Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/mens-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654971961457",
+        "title": "Women's Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/womens-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654971994225",
+        "title": "Kids Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/kids-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972026993",
+        "title": "Unisex Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/unisex-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972059761",
+        "title": "Luxury Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/luxury-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972092529",
+        "title": "Miracle Plant",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/miracle-plant",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972125297",
+        "title": "Perfume Oil",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/perfume-oil",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972158065",
+        "title": "Attar",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/attar",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972190833",
+        "title": "Arabic Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/arabic-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972223601",
+        "title": "Inspired Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/inspired-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972256369",
+        "title": "Air Fresheners",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/air-fresheners",
+        "tags": []
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/654972289137",
+      "title": "Shop by Lifestyle",
+      "type": "HTTP",
+      "resourceId": null,
+      "url": "/pages/shop-by-lifestyle",
+      "tags": [],
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/654972321905",
+        "title": "Everyday Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/everyday-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972354673",
+        "title": "Office Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/office-wear-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972387441",
+        "title": "Date Night Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/date-night-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972420209",
+        "title": "Party Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/party-wear-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972452977",
+        "title": "Wedding Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/wedding-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972485745",
+        "title": "Formal Event Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/formal-event-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972518513",
+        "title": "Gym Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/gym-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972551281",
+        "title": "Travel Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/travel-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972584049",
+        "title": "Beach Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/beach-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972616817",
+        "title": "Vacation Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/vacation-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972649585",
+        "title": "Evening Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/evening-wear-perfumes",
+        "tags": []
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/654972682353",
+      "title": "Shop by Climate",
+      "type": "HTTP",
+      "resourceId": null,
+      "url": "/pages/shop-by-climate",
+      "tags": [],
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/654972715121",
+        "title": "Summer Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/summer-wear-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972747889",
+        "title": "Winter Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/winter-wear-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972780657",
+        "title": "Spring Wear Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/spring-wear-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972813425",
+        "title": "Rainy Day Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/rainy-day-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972846193",
+        "title": "Humid Weather Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/humid-weather-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972878961",
+        "title": "Tropical Climate Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/tropical-climate-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972911729",
+        "title": "Desert Climate Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/desert-climate-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972944497",
+        "title": "Hot Weather Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/hot-weather-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654972977265",
+        "title": "Cold Weather Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/cold-weather-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654973010033",
+        "title": "Dry Weather Perfumes",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/dry-weather-perfumes",
+        "tags": []
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/654973042801",
+      "title": "By Scent Family",
+      "type": "HTTP",
+      "resourceId": null,
+      "url": "/pages/shop-by-scent-family",
+      "tags": [],
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/654973075569",
+        "title": "Oud &amp; Woody",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/oud-woody-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654973108337",
+        "title": "Fresh &amp; Citrus",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/fresh-citrus-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654973141105",
+        "title": "Floral &amp; Rose",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/floral-rose-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654973173873",
+        "title": "Sweet &amp; Gourmand",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/sweet-gourmand-perfumes",
+        "tags": []
+       },
+       {
+        "id": "gid://shopify/MenuItem/654973206641",
+        "title": "Spicy &amp; Oriental",
+        "type": "HTTP",
+        "resourceId": null,
+        "url": "/collections/spicy-oriental-perfumes",
+        "tags": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/MenuItem/654973239409",
+    "title": "Brands",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/pages/brands",
+    "tags": [],
+    "items": []
+   },
+   {
+    "id": "gid://shopify/MenuItem/654973272177",
+    "title": "Find My Scent",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/pages/find-my-scent",
+    "tags": [],
+    "items": []
+   },
+   {
+    "id": "gid://shopify/MenuItem/654973304945",
+    "title": "Perfume Oil",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/collections/perfume-oil",
+    "tags": [],
+    "items": []
+   },
+   {
+    "id": "gid://shopify/MenuItem/654973337713",
+    "title": "Inspired Perfumes",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/collections/inspired-perfumes",
+    "tags": [],
+    "items": []
+   },
+   {
+    "id": "gid://shopify/MenuItem/655660515441",
+    "title": "National Day Offer",
+    "type": "HTTP",
+    "resourceId": null,
+    "url": "/collections/uae-national-day-offer",
+    "tags": [],
+    "items": []
+   }
+  ]
+ },
+ "collection": {
+  "id": "gid://shopify/Collection/515564404849",
+  "published_on": [
+   {
+    "id": "gid://shopify/Publication/124472885361",
+    "name": "Online Store"
+   },
+   {
+    "id": "gid://shopify/Publication/124472950897",
+    "name": "Point of Sale"
+   },
+   {
+    "id": "gid://shopify/Publication/124474654833",
+    "name": "Google & YouTube"
+   },
+   {
+    "id": "gid://shopify/Publication/124474753137",
+    "name": "Facebook & Instagram"
+   },
+   {
+    "id": "gid://shopify/Publication/124474884209",
+    "name": "TikTok"
+   },
+   {
+    "id": "gid://shopify/Publication/124474916977",
+    "name": "Inbox"
+   },
+   {
+    "id": "gid://shopify/Publication/134828818545",
+    "name": "Apploy"
+   },
+   {
+    "id": "gid://shopify/Publication/222185881713",
+    "name": "Shopify GraphiQL App"
+   }
+  ]
+ },
+ "tags_removed": [
+  {
+   "id": "gid://shopify/Product/7339049156721",
+   "handle": "hawas-for-him-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339049189489",
+   "handle": "hawas-black-for-him-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339049451633",
+   "handle": "al-wisam-day-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339049713777",
+   "handle": "azzaro-pour-homme-edt-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339049877617",
+   "handle": "club-de-nuit-woman-edp-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050008689",
+   "handle": "club-de-nuit-urban-elixir-man-edp-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050074225",
+   "handle": "club-de-nuit-sillage-edp-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050106993",
+   "handle": "club-de-nuit-oud-parfum-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050139761",
+   "handle": "club-de-nuit-milestone-edp-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050172529",
+   "handle": "club-de-nuit-intense-man-edp-200ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050238065",
+   "handle": "club-de-nuit-intense-man-edt-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050270833",
+   "handle": "club-de-nuit-imperiale-edp-105ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339050336369",
+   "handle": "club-de-nuit-iconic-edp-105ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339051384945",
+   "handle": "kaaf-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339052269681",
+   "handle": "endless-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339052728433",
+   "handle": "oud-roses-edp-60ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339052793969",
+   "handle": "ahmed-al-maghribi-marj-edp-60ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339679088753",
+   "handle": "bouquet-of-oud-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339680596081",
+   "handle": "saffhire-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339680628849",
+   "handle": "paris-collection-complexion-perfume-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7339680694385",
+   "handle": "paris-collection-imperial-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7342562869361",
+   "handle": "liquid-brun-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7342569685105",
+   "handle": "azzure-oud-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7342680932465",
+   "handle": "cristiano-ronaldo-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7342737162353",
+   "handle": "game-on-cristiano-ronaldo-edt-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7344036675697",
+   "handle": "ck-be-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7351582195825",
+   "handle": "giorgio-armani-code-perfume-for-men-edp-125ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7362658271345",
+   "handle": "eilish-billie-eilish-no1-edp-100ml-perfume-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7362714665073",
+   "handle": "caramel-dream-eau-de-parfum-75ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7387871412337",
+   "handle": "club-de-nuit-maleka-edp-100ml-by-armaf",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7396842307697",
+   "handle": "armaf-club-de-nuit-lionheart-100ml-eau-de-parfum",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7396845977713",
+   "handle": "armaf-club-de-nuit-precieux-100ml-eau-de-parfum",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7396884873329",
+   "handle": "azzaro-chrome-100ml-eau-de-toilette",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7399240958065",
+   "handle": "ex-nihilo-blue-talisman-100ml-eau-de-parfum",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7401854795889",
+   "handle": "le-beau-paradise-garden-edp-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7401860857969",
+   "handle": "le-beau-paradise-garden-edp-75ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7415249371249",
+   "handle": "afnan-supremacy-collectors-edition-pour-homme-edp-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7415566467185",
+   "handle": "luna-rossa-carbon-edt-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7424927793265",
+   "handle": "afnan-9-pm-rebel-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7431145619569",
+   "handle": "bvlgari-le-gemme-onekh-for-men-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7431152107633",
+   "handle": "bvlgari-le-gemme-kobraa-for-men-edp-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7431167017073",
+   "handle": "bvlgari-le-gemme-tygar-eau-de-parfum-100-ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7433423290481",
+   "handle": "le-gemme-falkar-edp-for-men-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7454387208305",
+   "handle": "al-haramain-amber-oud-aqua-dubai-75ml-extrait-de-parfum",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7454387732593",
+   "handle": "al-haramain-amber-oud-aqua-dubai-100ml-extrait-de-parfum",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7454389370993",
+   "handle": "haramain-amber-oud-dubai-night-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7458942451825",
+   "handle": "lattafa-khamrah-dukhan-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7458957623409",
+   "handle": "lattafa-khamrah-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7458958147697",
+   "handle": "ahmed-al-maghribi-leather-edp-50ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7458958344305",
+   "handle": "lattafa-qaed-al-fursan-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7458958901361",
+   "handle": "lattafa-pride-art-of-universe-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7459687170161",
+   "handle": "ahmed-al-maghribi-scentique-white-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7459691757681",
+   "handle": "black-fume-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7459696312433",
+   "handle": "laathani-edp-80ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7459712335985",
+   "handle": "azure-royal-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7474411995249",
+   "handle": "davidoff-cool-water-m-edt-125ml-spy",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7474463047793",
+   "handle": "davidoff-cool-water-m-edt-200ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7475800703089",
+   "handle": "devotion-ph-edp-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7475807387761",
+   "handle": "dolce-gabbana-devotion-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7476024770673",
+   "handle": "dolce-gabbana-devotion-eau-de-parfum-intense-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7476101644401",
+   "handle": "k-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7476119273585",
+   "handle": "k-edt-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7476186153073",
+   "handle": "light-blue-w-edt-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7494257377393",
+   "handle": "cabriole-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7494276481137",
+   "handle": "imperial-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7494333038705",
+   "handle": "impressio-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7494347882609",
+   "handle": "cherie-passion-eau-de-parfum-100ml-unisex-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7495590609009",
+   "handle": "enigma-eau-de-parfum-80ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7495597097073",
+   "handle": "astoria-wild-night-eau-de-parfum-100ml-unisex-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7496049197169",
+   "handle": "journey-of-oud-roja-eau-de-parfum-100ml-unisex-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7496052473969",
+   "handle": "journey-of-oud-blue-moon-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7496053686385",
+   "handle": "journey-of-oud-brillante-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7496060207217",
+   "handle": "journey-of-oud-opulent-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7496063844465",
+   "handle": "journey-of-oud-imperial-jade-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7530714726513",
+   "handle": "dreaming-eau-de-parfum-100ml-kids-perfume-by-baboon-collection",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7530745004145",
+   "handle": "hawas-verde-eau-de-parfum-100ml-for-men-by-rasasi",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7531569053809",
+   "handle": "brave-eau-de-parfum-100ml-by-baboon-collection-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7531571609713",
+   "handle": "bb008-eau-de-parfum-100ml-by-baboon-collection-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533550108785",
+   "handle": "drunk-saffron-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533555155057",
+   "handle": "angels-powder-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533557055601",
+   "handle": "dirty-rice-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533557776497",
+   "handle": "fugazzi-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533557842033",
+   "handle": "mad-honey-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533594443889",
+   "handle": "filthy-musk-eau-de-parfum-50ml-by-borntostandout-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7533614071921",
+   "handle": "crying-of-evil-eau-de-parfum-50ml-by-stephane-humbert-lucas-men-s-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7535512617073",
+   "handle": "bb009-eau-de-parfum-50ml-by-baboon-collection-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7535513534577",
+   "handle": "bb010-eau-de-parfum-50ml-by-baboon-collection-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7535540273265",
+   "handle": "bb006-eau-de-parfum-50ml-by-baboon-collection-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536187310193",
+   "handle": "black-guava-eau-de-parfum-50ml-by-borntostandout-unisex-niche-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536207855729",
+   "handle": "black-mango-eau-de-parfum-50ml-by-borntostandout-unisex-niche-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536575283313",
+   "handle": "dream-girl-natural-spray-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536575938673",
+   "handle": "honey-girl-natural-spray-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536576856177",
+   "handle": "happy-emoji-blue-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536589766769",
+   "handle": "happy-emoji-pink-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536593141873",
+   "handle": "happy-emoji-yellow-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536601399409",
+   "handle": "honey-kitty-blue-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536623943793",
+   "handle": "honey-kitty-green-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536624238705",
+   "handle": "honey-kitty-purple-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7536624402545",
+   "handle": "honey-kitty-red-eau-de-parfum-50ml-kids-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7552006193265",
+   "handle": "cuir-perfume-150ml-unisex-luxury-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7560853028977",
+   "handle": "dubai-chocolate-eau-de-parfum-100ml-gourmand-luxury-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7560853160049",
+   "handle": "ahmed-al-maghribi-matcha-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569501585521",
+   "handle": "parisbelle-alara-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569507057777",
+   "handle": "parisbelle-promesse-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569508139121",
+   "handle": "parisbelle-zaar-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569767170161",
+   "handle": "parisbelle-lazham-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569767334001",
+   "handle": "parisbelle-honey-tabac-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569801773169",
+   "handle": "parisbelle-zimara-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569802559601",
+   "handle": "parisbelle-zermatt-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569810063473",
+   "handle": "parisbelle-perfumes-vanille-absolue-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569823531121",
+   "handle": "parisbelle-perfumes-ombrelle-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569825464433",
+   "handle": "parisbelle-mahraa-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569827725425",
+   "handle": "parisbelle-perfumes-lumi-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569827889265",
+   "handle": "parisbelle-perfumes-obsedian-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569902796913",
+   "handle": "ibrahim-alqurashi-perfumes-cullinan-diamond-iris-150ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569914658929",
+   "handle": "ibrahim-al-qurashi-emerald-soul-diamond-150ml-edp",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7569997889649",
+   "handle": "ibrahim-al-qurashi-white-regent-diamond-edp-150ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570294505585",
+   "handle": "ibrahim-al-qurashi-dominican-tobacco-extrait-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570295160945",
+   "handle": "ibrahim-al-qurashi-purple-heart-diamond-edp-150ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570295652465",
+   "handle": "ibrahim-al-qurashi-greek-tobacco-edp-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570296602737",
+   "handle": "ibrahim-al-qurashi-brazilian-tobacco-edp-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570297094257",
+   "handle": "ibrahim-alqurashi-mexican-tobacco-extrait-de-parfum-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570300174449",
+   "handle": "ibrahim-alqurashi-grey-pearl-diamond-eau-de-parfum-150ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570327339121",
+   "handle": "ibrahim-al-qurashi-blue-diamond-aqua-eau-de-parfum-150ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7570340249713",
+   "handle": "ibrahim-alqurashi-black-diamond-incense-eau-de-parfum-150ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7575879909489",
+   "handle": "frankel-aventus-elixir-200ml-eau-de-parfum-men-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7575880597617",
+   "handle": "frankel-imagination-elixir-200ml-eau-de-parfum-men-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7579194589297",
+   "handle": "le-beau-flower-edition-perfume-for-men-jean-paul-gaultier",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7584949698673",
+   "handle": "khanjar-eau-de-parfum-100ml-luxury-unisex-oud-perfume-oman-luxury",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7584970801265",
+   "handle": "caden-eau-de-parfum-100ml-spicy-woody-unisex-perfume-oman-luxury",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7585010450545",
+   "handle": "dior-miss-dior-eau-de-parfum-100ml-floral-perfume-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7585810186353",
+   "handle": "blue-oud-eau-de-parfum-100ml-unisex-perfume-by-ibrahim-alqurashi",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7585955643505",
+   "handle": "hersh-lahab-eau-de-parfum-100ml-alezz-oud",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7585959870577",
+   "handle": "hersh-2-eau-de-parfum-100ml-unisex-perfume-by-alezz-oud",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7586010955889",
+   "handle": "arwa-eau-de-parfum-100ml-unisex-perfume-by-ahmed-al-maghribi",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7591216873585",
+   "handle": "arabiyat-prestige-marwa-edp-100ml-for-men-citrus-aromatic-long-lasting-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7591234338929",
+   "handle": "arabiyat-prestige-mahd-al-dhahab-eau-de-parfum-100ml-oriental-woody-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7599323021425",
+   "handle": "maison-asrar-faris-al-arab-eau-de-parfum-100ml-for-men-oriental-woody-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7612001419377",
+   "handle": "ahmed-al-maghribi-firdaus-concentrated-oil-15ml-fresh-green-aromatic-attar",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7612448833649",
+   "handle": "rayhaan-lion-edp-100ml-for-men-fresh-spicy-sweet-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7612763013233",
+   "handle": "rayhaan-kiss-edp-100ml-for-women-sweet-fruity-gourmand-perfume-1",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7612862300273",
+   "handle": "rayhaan-tiger-edp-100ml-for-men-spicy-floral-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7613164454001",
+   "handle": "rayhaan-obsidian-for-him-edp-100ml-for-men-woody-leather-floral-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7613244145777",
+   "handle": "rayhaan-terra-edp-100ml-for-women-and-men-spicy-woody-amber-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7613298180209",
+   "handle": "rayhaan-elixir-for-men-eau-de-parfum-100ml-aromatic-woody-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7613514645617",
+   "handle": "rayhaan-aquatica-edp-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7616605225073",
+   "handle": "rayhaan-italia-pour-homme-edp-100ml-for-men-aromatic-sweet-tobacco-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7617116864625",
+   "handle": "al-majed-oud-prestige-ruby-edp-100ml-unisex-orange-blossom-amber-cedar-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618112815217",
+   "handle": "ibrahim-al-qurashi-tobacco-collection-gift-set-9-20ml-edp-luxury-tobacco-perfume-set",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618618359921",
+   "handle": "ahmed-al-maghribi-hayana-edp-100ml-for-women-floral-fruity-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618626289777",
+   "handle": "amaran-kafu-edp-100ml-for-men-amaran-kafu-men-s-perfum-woody-spicy-perfume-for-me",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618627403889",
+   "handle": "khadlaj-shiyaaka-snow-edp-100ml-for-women-and-men-citrus-aromatic-fresh-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618707259505",
+   "handle": "alezz-oud-mehwar-edp-100ml-for-women-and-men-floral-woody-musky-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7618708734065",
+   "handle": "alezz-oud-hersh-zero-degree-celsius-edp-100ml-for-unisex-oud-citrus-spicy-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7619430940785",
+   "handle": "ibrahim-alqurashi-spanish-tobacco-extrait-de-parfum-100ml-unisex-oriental-woody-tobacco-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7624652685425",
+   "handle": "ahmed-al-maghribi-peachy-peach-edp-100ml-sweet-fruity-gourmand-perfumev",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7624652882033",
+   "handle": "ahmed-al-maghribi-bidun-esam-parfum-oil-12ml-alcohol-free-concentrated-perfume-oil",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7625593487473",
+   "handle": "ahmed-al-maghribi-little-hearts-edp-50ml-sweet-fruity-citrus-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7625661415537",
+   "handle": "ahmed-al-maghribi-frost-ice-edp-100ml-fresh-aquatic-citrus-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7629151010929",
+   "handle": "arabiyat-prestige-uhud-eau-de-parfum-100ml-unisex-sweet-vanilla-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7629154615409",
+   "handle": "arabiyat-prestige-nyla-eau-de-parfum-80ml-unisex-coconut-floral-musky-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7629266747505",
+   "handle": "arabiyat-prestige-safa-edp-100ml-for-women-fruity-floral-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7635627606129",
+   "handle": "armaf-delights-island-bliss-edp-100ml-for-women-tropical-fruity-floral-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7635655622769",
+   "handle": "armaf-delights-island-breeze-edp-100ml-unisex-fruity-floral-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636331790449",
+   "handle": "wolf-by-rayhaan-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636367573105",
+   "handle": "alezz-oud-hersh-bukhori-edp-100ml-unisex-incense-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636662059121",
+   "handle": "la-parfum-galleria-foret-noire-edp-100ml-unisex-gourmand-chocolate-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636665925745",
+   "handle": "la-parfum-galleria-pandan-whisper-edp-100ml-unisex-creamy-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636688699505",
+   "handle": "la-parfum-galleria-sweet-cloud-edp-100ml-unisex-milky-candy-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636705345649",
+   "handle": "la-parfum-galleria-reve-rose-edp-100ml-fruity-rose-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636706132081",
+   "handle": "la-parfum-galleria-princessa-100ml-sweet-royal-fruity-chocolate-delight",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7636706885745",
+   "handle": "la-parfum-galleria-cocoa-kiss-edp-100ml-chocolate-coffee-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7637174386801",
+   "handle": "maison-asrar-vanilla-aura-eau-de-parfum-100ml-unisex-sweet-vanilla-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7638345121905",
+   "handle": "alezz-oud-hersh-x-edp-100ml-unisex-fresh-spicy-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7638349152369",
+   "handle": "alezz-oud-hersh-rouge-edp-100ml-unisex-fresh-oriental-floral-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7639955406961",
+   "handle": "marc-antoine-barrois-b683-edp-100ml-for-men-spicy-leather-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641299746929",
+   "handle": "al-majed-oud-prestige-ruby-edp-200ml-unisex-orange-blossom-amber-cedar-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641885409393",
+   "handle": "bdk-parfums-tabac-rose-edp-100ml-unisex-oriental-spicy-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641885671537",
+   "handle": "bdk-parfums-rouge-smoking-edp-100ml-unisex-cherry-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641886064753",
+   "handle": "bdk-parfums-gris-charnel-edp-100ml-unisex-oriental-spicy-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641888850033",
+   "handle": "antonio-banderas-blue-seduction-edt-100ml-for-men-fresh-aquatic-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641890783345",
+   "handle": "guy-laroche-drakkar-noir-edt-200ml-for-men-classic-aromatic-fougere-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641891012721",
+   "handle": "guy-laroche-drakkar-intense-edp-100ml-for-men-aromatic-fougere-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641922928753",
+   "handle": "maison-crivelli-hibiscus-mahajad-extrait-de-parfum-50ml-unisex-floral-leather-gourmand",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7641923387505",
+   "handle": "ex-nihilo-fleur-narcotique-edp-100ml-unisex-floral-fruity-luxury-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7642832437361",
+   "handle": "rayhaan-pharaoh-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7644467986545",
+   "handle": "ariana-grande-cloud-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7644913696881",
+   "handle": "khadlaj-cream-velvet-extrait-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7644915073137",
+   "handle": "maison-alhambra-delilah-blanc-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7644916318321",
+   "handle": "rayhaan-tonquin-giza-eau-de-parfum-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7645032743025",
+   "handle": "antonio-banderas-black-seduction-edt-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7647101911153",
+   "handle": "dumont-paris-nitro-white-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7647102500977",
+   "handle": "dumont-paris-nitro-pour-homme-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7647103189105",
+   "handle": "dumont-paris-nitro-platinum-eau-de-parfum-100ml-for-men-woody-amber-fruity-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7647104991345",
+   "handle": "dumont-paris-nitro-green-eau-de-parfum-100ml-for-men-aromatic-fougere-fresh-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7648015843441",
+   "handle": "lattafa-eclaire-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7648903102577",
+   "handle": "french-avenue-liquid-brun-limited-edition-extrait-de-parfum-150ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7651247030385",
+   "handle": "ibrahim-alqurashi-french-tobacco-extrait-de-parfum-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7698692538481",
+   "handle": "rayhaan-azul-eau-de-parfum-100ml-for-men-fresh-citrus-aquatic-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750717964401",
+   "handle": "lattafa-habik-eau-de-parfum-100ml-for-women-floral-musk-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750719176817",
+   "handle": "lattafa-habik-eau-de-parfum-100ml-for-men-aromatic-woody-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750720454769",
+   "handle": "khadlaj-panache-angel-dust-eau-de-parfum-100ml-for-women-gourmand-vanilla-floral-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750721929329",
+   "handle": "khadlaj-island-eau-de-parfum-100ml-unisex-tropical-woody-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750724583537",
+   "handle": "khadlaj-island-dreams-eau-de-parfum-100ml-unisex-oriental-citrus-musk-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7750751322225",
+   "handle": "khadlaj-titan-eau-de-parfum-100ml-for-men-spicy-amber-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7755507531889",
+   "handle": "al-majed-oud-mistral-eau-de-parfum-100ml-unisex-citrus-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7755517657201",
+   "handle": "al-majed-oud-candy-musk-eau-de-parfum-100ml-unisex-fruity-vanilla-musk-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7755541971057",
+   "handle": "ahmed-al-maghribi-nihlah-eau-de-parfum-100ml-unisex-oriental-oud-leather-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7755766628465",
+   "handle": "alezz-oud-hersh-al-asof-eau-de-parfum-100ml-unisex-floral-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7765571960945",
+   "handle": "lattafa-dynasty-eau-de-parfum-100ml-unisex-woody-aromatic-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767100194929",
+   "handle": "al-majed-oud-boisee-eau-de-parfum-100ml-unisex-woody-leather-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767107960945",
+   "handle": "laverne-king-tobacco-eau-de-parfum-100ml-unisex-aromatic-tobacco-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767135879281",
+   "handle": "laverne-into-the-sea-eau-de-parfum-200ml-for-men-fresh-woody-aromatic-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767144890481",
+   "handle": "french-avenue-obsidian-eau-de-parfum-100ml-unisex-oriental-amber-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767147184241",
+   "handle": "french-avenue-amber-empire-eau-de-parfum-100ml-for-men-oriental-amber-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767154917489",
+   "handle": "arabiyat-prestige-swar-seduire-eau-de-parfum-100ml-unisex-oriental-oud-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7767155114097",
+   "handle": "arabiyat-prestige-swar-venin-eau-de-parfum-100ml-women-fruity-floral-amber-perfume",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7770299433073",
+   "handle": "calvin-klein-ck-one-eau-de-toilette-200ml-unisex-fresh-citrus-aromatic-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7770339311729",
+   "handle": "calvin-klein-ck-one-eau-de-toilette-100ml-unisex-fresh-citrus-aromatic-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7772440658033",
+   "handle": "ibraq-mega-mini-diamond-collection-10-20ml-perfume-gift-set-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7772473032817",
+   "handle": "ibraq-black-carbon-diamond-eau-de-parfum-150ml-unisex-woody-oud-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7779098165361",
+   "handle": "arabiyat-prestige-ramad-earthy-extrait-de-parfum-100ml-unisex-woody-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7779175039089",
+   "handle": "french-avenue-sun-kissed-aromatix-x-eau-de-parfum-100ml-unisex-citrus-woody-vanilla-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7790836285553",
+   "handle": "afnan-9-pm-night-out-eau-de-parfum-100ml-for-men-woody-amber-gourmand-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7792169877617",
+   "handle": "hugo-boss-hugo-man-eau-de-toilette-spray-200ml-for-men-aromatic-woody-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7799734042737",
+   "handle": "armaf-club-de-nuit-intense-overdose-eau-de-parfum-for-men-fruity-woody-amber-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7808637632625",
+   "handle": "armaf-odyssey-limoni-fresh-edition-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7808656965745",
+   "handle": "giorgio-armani-si-passione-edp-100ml-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820832145521",
+   "handle": "ibraq-maroon-diamond-collection-gift-set-3-piece-edp-ibraq",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820836995185",
+   "handle": "arabiyat-prestige-kohl-opulence-eau-de-parfum-100ml-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820837781617",
+   "handle": "khadlaj-shiyaaka-sky-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820838076529",
+   "handle": "rayhaan-cedrus-blanc-eau-de-parfum-100ml-unisex-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820838240369",
+   "handle": "rayhaan-nava-sol-eau-de-parfum-floral-woody-musk-fragrance-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7820838830193",
+   "handle": "alezz-oud-hersh-55-celsius-eau-de-parfum-100ml-unisex-citrus-fresh-long-lasting-fragrance",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7822425292913",
+   "handle": "ahmed-al-maghribi-ghaf-eau-de-parfum-ahmed-al-maghribi-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7823329624177",
+   "handle": "ibraq-diamond-grey-box-2-75ml-3-piece-set-ibraq-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7824226386033",
+   "handle": "dumont-paris-nitro-red-eau-de-parfum-100ml-for-men-dumont-paris-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7825466196081",
+   "handle": "lattafa-pride-leen-eau-de-parfum-100ml-for-women-lattafa-pride-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7825466818673",
+   "handle": "assaf-glitch-eau-de-parfum-150ml-assaf-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7825487790193",
+   "handle": "assaf-wild-colt-eau-de-parfum-200ml-assaf-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7825502765169",
+   "handle": "armaf-odyssey-mandarin-sky-limited-edition-eau-de-parfum-100ml-aramf-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7826108252273",
+   "handle": "armaf-club-de-nuit-intenso-fuego-eau-de-parfum-armaf-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7827939393649",
+   "handle": "maison-asrar-iii-thriller-extrait-de-parfum-maison-asrar-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7833468305521",
+   "handle": "faan-qasida-signature-eau-de-parfum-200ml-unisex-faan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7833469812849",
+   "handle": "faan-qasida-al-badr-eau-de-parfum-200ml-unisex-faan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/7833470337137",
+   "handle": "faan-qasida-senses-eau-de-parfum-200ml-for-women-faan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9052955607153",
+   "handle": "arabiyat-prestige-marwa-extrait-de-parfum-60ml-unisex-arabiyat-prestige-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15416871551089",
+   "handle": "arabiyat-prestige-mahd-al-dhahab-extrait-de-parfum-60ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15452131459185",
+   "handle": "rayhaan-vantage-eau-de-parfum-100ml-unisex-rayhaan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15452173271153",
+   "handle": "rayhaan-equinox-eau-de-parfum-100ml-unisex-rayhaan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15453637607537",
+   "handle": "armaf-club-de-nuit-elite-eau-de-parfum-100ml-unisex-armaf-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15463077838961",
+   "handle": "rayhaan-vanilla-vibe-eau-de-parfum-100ml-unisex-rayhaan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15472051290225",
+   "handle": "rayhaan-amazonica-eau-de-parfum-100ml-unisex-rayhaan-fragrance-secrets",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15475070206065",
+   "handle": "bujairami-hectic-extrait-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15475082625137",
+   "handle": "alezz-oud-hersh-al-galabeya-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476219740273",
+   "handle": "armaf-odyssey-soda-pop-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476234911857",
+   "handle": "armaf-odyssey-black-forest-dessert-edition-eau-de-parfum-100ml-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476241891441",
+   "handle": "assaf-arrogate-pink-eau-de-parfum-200ml-womens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476298383473",
+   "handle": "assaf-arrogate-blue-exclusive-eau-de-parfum-200ml-mens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476309131377",
+   "handle": "assaf-attacks-eau-de-parfum-150ml-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476324565105",
+   "handle": "assaf-arrogate-pink-diva-eau-de-parfum-200ml-womens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476375027825",
+   "handle": "assaf-addict-blue-eau-de-parfum-125ml-mens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476383711345",
+   "handle": "assaf-pink-queen-eau-de-parfum-200ml-womens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476430962801",
+   "handle": "assaf-aura-black-eau-de-parfum-150ml-mens-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476524023921",
+   "handle": "assaf-frankel-black-elixir-perfume-200ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15476575109233",
+   "handle": "assaf-miss-gris-eau-de-parfum-100ml-for-women",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15485630939249",
+   "handle": "ahmed-al-maghribi-ignite-rose-60ml-eau-de-parfum-floral-woody-amber",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15493858001009",
+   "handle": "bujairami-too-damn-good-extrait-de-parfum-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15506723668081",
+   "handle": "dkhoon-emirates-signature-silver-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15506833047665",
+   "handle": "dkhoon-rose-al-emiratia-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15507359268977",
+   "handle": "dkhoon-al-emiratia-kahilan-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15511953113201",
+   "handle": "dkhoon-al-emiratia-dkhoon-oud-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15512007114865",
+   "handle": "dkhoon-al-emiratia-titan-eau-de-parfum-100ml-for-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15512170397809",
+   "handle": "dkhoon-al-emiratia-aura-eau-de-parfum-50ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15513840025713",
+   "handle": "dkhoon-alemiratia-solo-eau-de-parfum-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15514254311537",
+   "handle": "dkhooni-dkhoon-desert-eau-de-parfum-100ml-unisex-perfume",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15515945599089",
+   "handle": "armaf-odyssey-bloody-hot-edp-100ml-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15516062711921",
+   "handle": "armaf-odyssey-ring-my-bell-edp-100ml-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15516524413041",
+   "handle": "armaf-odyssey-jalapeach-o-edp-100ml-men",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15516632350833",
+   "handle": "armaf-odyssey-marshmallow-gourmand-edition-edp-100ml",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20",
+    "disc-30",
+    "disc-50"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15516678193265",
+   "handle": "rayhaan-palawan-eau-de-parfum-100ml-unisex",
+   "removed": [
+    "uae-national-day-offer",
+    "disc-20"
+   ]
+  }
+ ],
+ "welcome10_undo": "scripts/welcome-scope-rollback-20261130-221316.json (already applied in reverse by this cleanup)",
+ "redirect_ids": [
+  "gid://shopify/UrlRedirect/441056821361",
+  "gid://shopify/UrlRedirect/441056854129",
+  "gid://shopify/UrlRedirect/441056886897",
+  "gid://shopify/UrlRedirect/441056919665"
+ ]
+}
