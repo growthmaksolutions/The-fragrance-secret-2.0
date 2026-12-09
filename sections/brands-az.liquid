@@ -10,21 +10,43 @@
   demo catalogue, linking to /collections/vendors?q=NAME — not a real Shopify
   route. Handles with no matching collection are skipped rather than rendered
   as dead links.
+
+  Sorted A–Z here, by the name on the chip, rather than shown in the order the
+  handles were typed. New brands were being appended to the end of the setting,
+  so Dumont Paris, Al Majed Oud, Faan and the rest sat after Yves Saint Laurent
+  on a page headed A–Z. Sorting in code means the setting can be added to in
+  any order and the page stays alphabetical.
+
+  Each entry is "Display name##handle": sort_natural orders on the name
+  (case-insensitively, so "Al majed oud" sits beside "Al Haramain"), and the
+  handle is split back off to render the chip. The name is worked out the same
+  way brand-chip works it out, so the order matches what the shopper reads.
+  Handles are downcased because the setting has been typed with capitals
+  ("Dumont-Paris") and Shopify handles are always lower case. uniq drops a
+  brand listed twice.
 {%- endcomment -%}
 
-{%- assign brand_handles = section.settings.brand_handles | split: ',' -%}
+{%- liquid
+  assign brand_handles = section.settings.brand_handles | split: ','
+  assign brand_keys = ''
+  for raw_handle in brand_handles
+    assign brand_handle = raw_handle | strip | downcase
+    if brand_handle == blank
+      continue
+    endif
+    assign brand = collections[brand_handle]
+    if brand.handle == blank
+      continue
+    endif
+    assign brand_name = brand.title | remove: ' Perfumes' | strip
+    assign brand_keys = brand_keys | append: brand_name | append: '##' | append: brand.handle | append: '@@'
+  endfor
+  assign brand_keys = brand_keys | split: '@@' | sort_natural | uniq
+  assign brand_count = brand_keys.size
+-%}
 
 <section class="section alt brands-az">
   <div class="container">
-    {%- comment -%} Counted first so the heading states the real number. {%- endcomment -%}
-    {%- assign brand_count = 0 -%}
-    {%- for raw_handle in brand_handles -%}
-      {%- assign brand_handle = raw_handle | strip -%}
-      {%- if collections[brand_handle].handle != blank -%}
-        {%- assign brand_count = brand_count | plus: 1 -%}
-      {%- endif -%}
-    {%- endfor -%}
-
     <div class="sec-head">
       {%- if section.settings.az_eyebrow != blank -%}<span class="label">{{ section.settings.az_eyebrow }}</span>{%- endif -%}
       <h2 class="sec-title">{{ brand_count }} Fragrance <em>Houses</em></h2>
@@ -32,11 +54,9 @@
     </div>
 
     <div class="brand-cloud fade-up">
-      {%- for raw_handle in brand_handles -%}
-        {%- assign brand_handle = raw_handle | strip -%}
-        {%- assign brand = collections[brand_handle] -%}
-        {%- if brand.handle == blank -%}{%- continue -%}{%- endif -%}
-        {% render 'brand-chip', brand: brand %}
+      {%- for brand_key in brand_keys -%}
+        {%- assign brand_handle = brand_key | split: '##' | last -%}
+        {% render 'brand-chip', brand: collections[brand_handle] %}
       {%- endfor -%}
     </div>
   </div>
@@ -50,7 +70,7 @@
     { "type": "textarea", "id": "az_sub", "label": "Intro",
       "default": "Every designer and Arabic-house brand below is 100% genuine, sourced through verified wholesalers and market-authorised channels — sealed stock, authenticity guaranteed." },
     { "type": "textarea", "id": "brand_handles", "label": "Brand collections (comma separated handles)",
-      "info": "Shown in this order. The heading counts only the handles that resolve to a collection." }
+      "info": "Shown A–Z by brand name automatically, so add new handles anywhere in the list. The heading counts only the handles that resolve to a collection." }
   ],
   "presets": [{ "name": "All brands A–Z" }]
 }
