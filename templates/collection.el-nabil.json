@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "hero_image_alt": "El Nabil perfumes at The Fragrance Secrets UAE",
+        "hero_bg_image": "el-nabil-hero.webp",
+        "hero_bg_image_sm": "el-nabil-hero-sm.webp",
+        "show_hero_description": false,
+        "show_trust_band": false,
+        "show_reviews": false,
+        "show_why_rotator": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
