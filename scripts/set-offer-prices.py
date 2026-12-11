@@ -41,13 +41,14 @@ offer-page chip tags without being priced again:
 That reads each product's live price and compare-at and writes only the
 disc-20 / disc-30 / disc-50 / disc-60 tags, adding and removing as depth requires.
 
---mark TAG also puts TAG on every product in the collection. That is how the
-offer collection is kept out of WELCOME10: the code applies to an automated
-"tag is not uae-national-day-offer" collection. Re-run after adding products
-to the offer so they are marked too:
+--mark TAG also puts TAG on every product in the collection, and takes it
+(and the disc-* tags) off any product that has left the collection. That is
+how the offer collection is kept out of WELCOME10: the code applies to an
+automated "tag is not <TAG>" collection (scripts/scope-welcome-offer.py).
+Re-run whenever products are added to or removed from the offer:
 
-    python3 scripts/set-offer-prices.py --retag uae-national-day-offer \
-        --mark uae-national-day-offer --apply
+    python3 scripts/set-offer-prices.py --retag christmas-perfume-offers \
+        --mark christmas-offer --apply
 
 --tag adds a tag as well, which is how a product joins an automatic
 collection: Crazy Deals is tag EQUALS sale, so --tag sale puts the product on
@@ -353,6 +354,10 @@ query($handle: String!, $after: String) {
 """
 
 
+MARKED_PRODUCTS = """query($q:String!, $after:String){ products(first:100, after:$after, query:$q){
+  pageInfo{ hasNextPage endCursor } nodes{ id title handle tags } } }"""
+
+
 def retag_collection(client, handle, apply, mark=None):
     """Tag every product in a collection by the depth it is ALREADY marked down.
 
@@ -404,6 +409,28 @@ def retag_collection(client, handle, apply, mark=None):
                             "tags_before": p["tags"], "tags_after": new_tags,
                             "tier_tags": wanted, "cut": round(shallowest)})
 
+    # The other direction: a product taken out of the collection still carries
+    # the mark (and its depth tags), so it would stay excluded from WELCOME10
+    # with no offer price to show for it. Anything marked but no longer in the
+    # collection loses both.
+    left = 0
+    if mark:
+        in_coll = {p["id"] for p in products}
+        after = None
+        while True:
+            data = client.call(MARKED_PRODUCTS, {"q": "tag:'%s'" % mark, "after": after})["products"]
+            for p in data["nodes"]:
+                if p["id"] in in_coll:
+                    continue
+                new_tags = [t for t in retier(p["tags"], []) if t != mark]
+                left += 1
+                changes.append({"product_id": p["id"], "title": p["title"], "handle": p["handle"],
+                                "tags_before": p["tags"], "tags_after": new_tags,
+                                "tier_tags": [], "cut": 0, "left_offer": True})
+            if not data["pageInfo"]["hasNextPage"]:
+                break
+            after = data["pageInfo"]["endCursor"]
+
     print("%s — %d products, %s\n" % (handle, len(products),
           (GREEN + "APPLY" + RESET) if apply else (YELLOW + "dry run" + RESET)))
     for c in changes[:15]:
@@ -415,6 +442,7 @@ def retag_collection(client, handle, apply, mark=None):
         print("%4d products belong under disc-%d" % (counts[t], t))
     if mark:
         print("%4d products need the %r tag added" % (counts.get("mark", 0), mark))
+        print("%4d products left the collection and lose %r" % (left, mark))
     print("%4d products need their tags changed" % len(changes))
 
     if not apply:
