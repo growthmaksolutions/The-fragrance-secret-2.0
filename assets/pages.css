@@ -1843,6 +1843,10 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   letter-spacing: .005em; color: var(--ink);
 }
 .offer-term-body { margin: 0; line-height: 1.65; color: var(--charcoal); max-width: 42ch; }
+/* An odd number of terms would leave the last row half empty; the last one
+   takes the full width instead. Six terms (an even set) are unaffected. */
+.offer-term:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.offer-term:last-child:nth-child(odd) .offer-term-body { max-width: 70ch; }
 @media (max-width: 760px) {
   .offer-terms-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 26px 22px; }
   .offer-term-body { max-width: none; }

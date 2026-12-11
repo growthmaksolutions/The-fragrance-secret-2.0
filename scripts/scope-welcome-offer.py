@@ -19,8 +19,15 @@ Side effects, both inherent to Shopify rather than this script:
     AED 10 off.
 
 Usage
-    python3 scripts/scope-welcome-offer.py                 # dry run
-    python3 scripts/scope-welcome-offer.py --apply
+    python3 scripts/scope-welcome-offer.py --mark christmas-offer            # dry run
+    python3 scripts/scope-welcome-offer.py --mark christmas-offer --apply
+
+--mark is the tag that keeps a product out of WELCOME10 (default: the
+National Day tag, which is what this was first written for). When the offer
+collection is itself an automated "tag is <mark>" collection, the one tag
+both lists a product on the offer page and keeps the code off it, so the two
+cannot drift apart -- and the exclusion can be set up before any product is
+tagged (--allow-unmarked), because a product joins it the moment it is tagged.
     python3 scripts/scope-welcome-offer.py --revert <rollback.json> [--apply]
 
 --revert sets the code back to exactly the products it applied to before. The
@@ -36,9 +43,8 @@ sop = importlib.util.module_from_spec(spec); spec.loader.exec_module(sop)
 sct = sop.sct
 
 CODE = "WELCOME10"
-MARK = "uae-national-day-offer"
+MARK = "uae-national-day-offer"   # overridden by --mark
 ELIGIBLE_HANDLE = "welcome-offer-eligible"
-ELIGIBLE_TITLE = "Welcome offer eligible (excludes National Day offer)"
 
 FIND_COLLECTION = """query($h:String!){ collectionByHandle(handle:$h){ id title productsCount{count}
   ruleSet{ rules{ column relation condition } } } }"""
@@ -89,7 +95,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--revert", metavar="ROLLBACK")
+    ap.add_argument("--mark", default=MARK, help="tag that excludes a product from the code")
+    ap.add_argument("--allow-unmarked", action="store_true",
+                    help="set up the exclusion even though no product carries the tag yet")
     args = ap.parse_args()
+    mark = args.mark
 
     dotenv = sct.load_dotenv()
     store = sct.credential(dotenv, "SHOPIFY_STORE_DOMAIN")
@@ -115,31 +125,44 @@ def main():
         return
 
     total = client.call(TOTAL)["productsCount"]["count"]
-    marked = client.call(MARKED, {"q": "tag:'%s'" % MARK})["productsCount"]["count"]
+    marked = client.call(MARKED, {"q": "tag:'%s'" % mark})["productsCount"]["count"]
     print("%s now: %s" % (CODE, disc["summary"]))
-    print("store products: %d | tagged %r: %d | expected eligible: %d" % (total, MARK, marked, total - marked))
-    if marked == 0:
-        sys.exit("No product carries %r yet. Run set-offer-prices.py --retag ... --mark %s --apply first." % (MARK, MARK))
+    print("store products: %d | tagged %r: %d | expected eligible: %d" % (total, mark, marked, total - marked))
+    if marked == 0 and not args.allow_unmarked:
+        sys.exit("No product carries %r yet. Tag the offer products first, or pass --allow-unmarked." % mark)
 
     coll = client.call(FIND_COLLECTION, {"h": ELIGIBLE_HANDLE})["collectionByHandle"]
+    want_rule = {"column": "TAG", "relation": "NOT_EQUALS", "condition": mark}
+    stale = False
     if coll:
-        print("eligible collection exists: %s (%d products)" % (coll["title"], coll["productsCount"]["count"]))
+        rules = (coll.get("ruleSet") or {}).get("rules") or []
+        stale = rules != [want_rule]
+        print("eligible collection exists: %s (%d products)%s" % (coll["title"], coll["productsCount"]["count"],
+              " -- rule will change to: tag is not %r" % mark if stale else ""))
     else:
-        print("will create hidden collection %r: tag is not %r" % (ELIGIBLE_HANDLE, MARK))
+        print("will create hidden collection %r: tag is not %r" % (ELIGIBLE_HANDLE, mark))
     if not args.apply:
         print("\nDry run — re-run with --apply.")
         return
 
+    title = "Welcome offer eligible (excludes products tagged %s)" % mark
+    desc = ("<p>Internal. Every product except those tagged %s, so WELCOME10 can apply to it. "
+            "Not published to the storefront.</p>" % mark)
     if not coll:
         res = client.call(CREATE_COLLECTION, {"input": {
-            "title": ELIGIBLE_TITLE, "handle": ELIGIBLE_HANDLE,
-            "descriptionHtml": "<p>Internal. Every product except the National Day offer, so WELCOME10 "
-                               "can apply to it. Not published to the storefront.</p>",
-            "ruleSet": {"appliedDisjunctively": False,
-                        "rules": [{"column": "TAG", "relation": "NOT_EQUALS", "condition": MARK}]}}})["collectionCreate"]
+            "title": title, "handle": ELIGIBLE_HANDLE, "descriptionHtml": desc,
+            "ruleSet": {"appliedDisjunctively": False, "rules": [want_rule]}}})["collectionCreate"]
         if res["userErrors"]:
             sys.exit("collection create failed: %s" % json.dumps(res["userErrors"]))
         print("created %s" % res["collection"]["handle"])
+    elif stale:
+        res = client.call("""mutation($input: CollectionInput!){ collectionUpdate(input:$input){
+          collection{ id } userErrors{ field message } } }""", {"input": {
+            "id": coll["id"], "title": title, "descriptionHtml": desc,
+            "ruleSet": {"appliedDisjunctively": False, "rules": [want_rule]}}})["collectionUpdate"]
+        if res["userErrors"]:
+            sys.exit("collection update failed: %s" % json.dumps(res["userErrors"]))
+        print("updated %s to: tag is not %r" % (ELIGIBLE_HANDLE, mark))
 
     # Automated collections fill in the background. Wait until the count
     # settles so the discount is not pointed at a half-built collection.

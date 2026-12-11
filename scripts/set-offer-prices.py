@@ -39,7 +39,7 @@ offer-page chip tags without being priced again:
     python3 scripts/set-offer-prices.py --retag uae-national-day-offer --apply
 
 That reads each product's live price and compare-at and writes only the
-disc-20 / disc-30 / disc-50 tags, adding and removing as depth requires.
+disc-20 / disc-30 / disc-50 / disc-60 tags, adding and removing as depth requires.
 
 --mark TAG also puts TAG on every product in the collection. That is how the
 offer collection is kept out of WELCOME10: the code applies to an automated
@@ -131,7 +131,9 @@ mutation($input: ProductInput!) {
 """
 
 
-TIERS = (20, 30, 50)
+# 60 for the Christmas offer ("up to 60%"). A tier no product reaches tags
+# nothing, so the list can carry every chip any offer page uses.
+TIERS = (20, 30, 50, 60)
 
 
 def tier_tags_for(cut):
@@ -468,7 +470,7 @@ def main():
     parser.add_argument("--round", type=float, default=0, metavar="STEP", dest="step",
                         help="snap percentage results: 1 for whole dirhams, 0.99 for .99 endings")
     parser.add_argument("--tier-tags", action="store_true", dest="tier_tags",
-                        help="also tag depth as disc-20/disc-30/disc-50 for the offer page chips")
+                        help="also tag depth as disc-20/disc-30/disc-50/disc-60 for the offer page chips")
     parser.add_argument("--retag", metavar="COLLECTION",
                         help="tag products already on offer in this collection by their "
                              "current depth; writes tags only, never prices")

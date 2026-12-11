@@ -14,9 +14,17 @@
   assign hide = false
   if section.settings.hide_on_paths != blank
     assign hide_paths = section.settings.hide_on_paths | split: ','
+    # The page itself and anything under it. An offer page's discount chips
+    # are /collections/<handle>/<tag> URLs, and the band has to stay hidden
+    # on those as well -- they are the same page, filtered.
     for raw_path in hide_paths
       assign hide_path = raw_path | strip
-      if hide_path != blank and request.path == hide_path
+      if hide_path == blank
+        continue
+      endif
+      assign hide_prefix = hide_path | append: '/'
+      assign path_head = request.path | slice: 0, hide_prefix.size
+      if request.path == hide_path or path_head == hide_prefix
         assign hide = true
       endif
     endfor
@@ -33,7 +41,7 @@
   "settings": [
     { "type": "paragraph", "content": "Shows the welcome-discount band above the footer. It follows the offer: guests are asked to join, members who have not ordered get the button that puts the code on their bag, and it disappears once the discount has been used. The code, the percentage and the on/off switch live in Theme settings › Welcome offer; the copy lives in snippets/member-band.liquid so every page stays identical." },
     { "type": "textarea", "id": "hide_on_paths", "label": "Hide on these paths",
-      "info": "Comma separated, exact paths, e.g. /collections/uae-national-day-offer. Use where the welcome code cannot be combined with the page's prices." }
+      "info": "Comma separated, e.g. /collections/christmas-perfume-offers. Also hides it on pages under that path, such as its discount-chip views. Use where the welcome code cannot be combined with the page's prices." }
   ],
   "presets": [ { "name": "Membership band" } ]
 }

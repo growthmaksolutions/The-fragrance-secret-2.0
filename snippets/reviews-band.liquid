@@ -1,0 +1,23 @@
+{%- comment -%}
+  The shared "Loved by Fragrance Lovers" reviews band.
+
+  Usage: {% render 'reviews-band' %}
+
+  Lives in a snippet so a page can put it where its brief says. Collection
+  pages draw it straight after the product grid (main-collection); an offer
+  page whose brief puts reviews after the Offer Terms and FAQ draws it from
+  offer-terms-faq instead and switches the collection's copy off. Same markup
+  either way, so the two placements cannot drift apart.
+
+  Real reviews, or no reviews section at all. Judge.me holds this store's
+  actual reviews; what used to fill this block was six invented customers
+  written into app.js. With none synced the whole section — heading
+  included — is absent, rather than a promise of testimonials over a gap.
+{%- endcomment -%}
+{%- assign tfs_shop_reviews = shop.metafields.judgeme.all_reviews_count | plus: 0 -%}
+{%- if tfs_shop_reviews > 0 -%}
+<section class="reviews"><div class="reviews-inner">
+  <div class="reviews-head fade-up"><span class="label">What Customers Say</span><h2 class="sec-title">Loved by <em>Fragrance Lovers</em></h2></div>
+  {% render 'shop-reviews', show: 'carousel' %}
+</div></section>
+{%- endif -%}

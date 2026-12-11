@@ -72,6 +72,16 @@
   </div></section>
 {%- endif -%}
 
+{%- comment -%}
+  Reviews after the FAQ, for a brief that orders the page grid -> Offer Terms
+  -> FAQ -> Reviews. The collection section draws the same band straight after
+  the grid; a page that switches this on switches that one off, so the band
+  appears once. Same snippet either way.
+{%- endcomment -%}
+{%- if section.settings.show_reviews -%}
+  {% render 'reviews-band' %}
+{%- endif -%}
+
 {%- comment -%} ── Structured data ── {%- endcomment -%}
 {%- if section.settings.emit_schema -%}
 <script type="application/ld+json">
@@ -125,6 +135,8 @@
     { "type": "header", "content": "FAQ" },
     { "type": "text", "id": "faq_eyebrow", "label": "FAQ eyebrow" },
     { "type": "text", "id": "faq_heading", "label": "FAQ heading (H2)", "default": "Offer FAQs" },
+    { "type": "checkbox", "id": "show_reviews", "label": "Show reviews after the FAQ", "default": false,
+      "info": "Turn off \"Show reviews after the grid\" in the collection section when this is on, so reviews appear once." },
     { "type": "header", "content": "Structured data" },
     { "type": "checkbox", "id": "emit_schema", "label": "Output BreadcrumbList and FAQPage", "default": true },
     { "type": "text", "id": "crumb_name", "label": "Breadcrumb name" },
