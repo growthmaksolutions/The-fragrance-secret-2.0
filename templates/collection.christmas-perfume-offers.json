@@ -19,7 +19,11 @@
         "intro_text": "<p>Enjoy special perfume offers this Christmas at The Fragrance Secrets and get up to 60% off selected perfumes from 15 December to 10 January. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women and unisex lovers. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find the perfect Christmas gift today!</p>",
         "intro_position": "above_grid",
         "show_why_rotator": false,
-        "hero_facts": "percent|Up to 60% Off\nverified_user|100% Authentic\nlocal_shipping|Fast Shipping\nlock|Secure Checkout"
+        "hero_facts": "percent|Up to 60% Off\nverified_user|100% Authentic\nlocal_shipping|Fast Shipping\nlock|Secure Checkout",
+        "hero_bg_image": "christmas-offer-hero.webp",
+        "hero_bg_image_sm": "christmas-offer-hero-sm.webp",
+        "hero_text_max": "560px",
+        "hero_banner_link": "#grid"
       }
     },
     "terms": {
