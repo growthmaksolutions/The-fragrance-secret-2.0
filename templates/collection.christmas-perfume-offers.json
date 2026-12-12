@@ -4,7 +4,7 @@
       "type": "main-collection",
       "settings": {
         "products_per_page": 24,
-        "hero_eyebrow": "15 December to 10 January",
+        "hero_eyebrow": "15 December to 25 December",
         "hero_heading": "Christmas Special Offers",
         "h1_on_hero": true,
         "hero_image_alt": "Christmas Special Offers at The Fragrance Secrets",
@@ -16,7 +16,7 @@
         "discount_chips": "20% off and above|disc-20\n30% off and above|disc-30\n50% off and above|disc-50\n60% off|disc-60",
         "intro_eyebrow": "",
         "intro_heading": "Find Your Favourite Fragrance with Up to 60% Off This Christmas",
-        "intro_text": "<p>Enjoy special perfume offers this Christmas at The Fragrance Secrets and get up to 60% off selected perfumes from 15 December to 10 January. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women and unisex lovers. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find the perfect Christmas gift today!</p>",
+        "intro_text": "<p>Enjoy special perfume offers this Christmas at The Fragrance Secrets and get up to 60% off selected perfumes from 15 December to 25 December. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women and unisex lovers. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find the perfect Christmas gift today!</p>",
         "intro_position": "below_reviews",
         "show_why_rotator": false,
         "hero_facts": "percent|Up to 60% Off\nverified_user|100% Authentic\nlocal_shipping|Fast Shipping\nlock|Secure Checkout",
@@ -38,7 +38,7 @@
           "settings": {
             "icon": "calendar_month",
             "title": "",
-            "text": "Christmas Special Offers run from 15 December at 12:00 AM to 10 January at 12:00 AM, UAE time."
+            "text": "Christmas Special Offers run from 15 December at 12:00 AM to 25 December at 11:59 PM, UAE time."
           }
         },
         "term2": {
@@ -93,7 +93,7 @@
           "type": "faq",
           "settings": {
             "question": "When do the Christmas Special Offers start and end?",
-            "answer": "The Christmas Special Offers start on 15 December at 12:00 AM and end on 10 January at 12:00 AM, UAE time, so the last day to shop the offer is 9 January."
+            "answer": "The Christmas Special Offers start on 15 December at 12:00 AM and end on 25 December at 11:59 PM, UAE time, so 25 December is the last day to shop the offer."
           }
         },
         "faq2": {
