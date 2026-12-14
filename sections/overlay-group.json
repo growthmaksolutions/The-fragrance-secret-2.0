@@ -18,7 +18,8 @@
         "repeat_hours": 24,
         "starts_at": "",
         "ends_at": "2026-12-26T00:00:00+04:00",
-        "reshow_minutes": 1
+        "reshow_minutes": 1,
+        "hide_on_paths": "/collections/christmas-perfume-offers"
       }
     }
   },

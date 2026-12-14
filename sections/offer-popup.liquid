@@ -29,7 +29,31 @@
   normally afterwards, so the wait is bounded rather than a trap.
 {%- endcomment -%}
 
-{%- if section.settings.image != blank -%}
+{%- comment -%}
+  Not shown on the pages named in "Hide on these pages" -- the campaign's own
+  landing page, where the popup would only repeat what the shopper has already
+  clicked through to see. Matches the page and anything under it, so the
+  page's discount-chip views (/collections/<handle>/<tag>) stay clear too.
+{%- endcomment -%}
+{%- liquid
+  assign op_hide = false
+  if section.settings.hide_on_paths != blank
+    assign op_hide_paths = section.settings.hide_on_paths | split: ','
+    for op_raw in op_hide_paths
+      assign op_path = op_raw | strip
+      if op_path == blank
+        continue
+      endif
+      assign op_prefix = op_path | append: '/'
+      assign op_head = request.path | slice: 0, op_prefix.size
+      if request.path == op_path or op_head == op_prefix
+        assign op_hide = true
+      endif
+    endfor
+  endif
+-%}
+
+{%- if section.settings.image != blank and op_hide == false -%}
   <div class="tfs-overlay op-overlay" id="offerPop" hidden
        role="dialog" aria-modal="true" aria-hidden="true"
        aria-label="{{ section.settings.alt | escape }}"
@@ -273,6 +297,12 @@
       "step": 1,
       "default": 24,
       "info": "Applies inside one visit only. A new tab or a fresh visit always shows it again."
+    },
+    {
+      "type": "textarea",
+      "id": "hide_on_paths",
+      "label": "Hide on these pages",
+      "info": "Comma separated, e.g. /collections/christmas-perfume-offers. Also hides it on pages under that path, such as its discount-chip views."
     },
     {
       "type": "header",
