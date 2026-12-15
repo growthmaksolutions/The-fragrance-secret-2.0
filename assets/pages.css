@@ -1876,11 +1876,14 @@ header .nav-links a.nav-toplink.nav-promo {
 header .nav-links a.nav-toplink.nav-promo:hover { color: #fff !important; filter: brightness(1.1); background-color: transparent; }
 header .nav-links a.nav-toplink.nav-promo.nav-active { filter: brightness(.92); }
 .nav-toplink.nav-promo .nav-promo-ic { font-size: 22px; color: #ffe9a8; }
-.nav-toplink.nav-promo::before {
+/* The long selector is deliberate: on the campaign page the item also carries
+   .nav-active, whose underline rule (.nav-links a.nav-active::after, width 100%)
+   would otherwise stretch the holly sprig across the whole button. */
+header .nav-links a.nav-toplink.nav-promo::before {
   content: ""; position: absolute; left: -3px; top: -9px; width: 62px; height: 17px;
   background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 18%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 18 C1 9 7 6 13 9 C16 2 27 0 32 6 C38 1 50 3 53 10 C58 8 63 11 64 18 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M2 18 C20 14 44 14 63 18 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.6%22/%3E%3C/svg%3E") no-repeat center / 100% 100%; pointer-events: none;
 }
-.nav-toplink.nav-promo::after {
+header .nav-links a.nav-toplink.nav-promo::after {
   content: ""; display: block; position: absolute; right: -16px; top: -17px; left: auto; bottom: auto;
   width: 50px; height: 47px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 52%22%3E%3Cg%3E%3Cpath d=%22M4 30 C6 18 18 10 30 14 C26 22 18 30 4 30 Z%22 fill=%22%232f8a3e%22/%3E%3Cpath d=%22M4 30 C10 24 18 20 30 14%22 stroke=%22%231d5c29%22 stroke-width=%221.2%22 fill=%22none%22/%3E%3Cpath d=%22M22 34 C20 22 28 10 42 8 C42 20 36 30 22 34 Z%22 fill=%22%23287a36%22/%3E%3Cpath d=%22M22 34 C28 24 34 16 42 8%22 stroke=%22%231a5226%22 stroke-width=%221.2%22 fill=%22none%22/%3E%3Cpath d=%22M30 22 C36 14 46 12 54 16 C50 24 42 28 30 22 Z%22 fill=%22%2337993f%22/%3E%3Ccircle cx=%2228%22 cy=%2222%22 r=%225%22 fill=%22%23d7262f%22/%3E%3Ccircle cx=%2236%22 cy=%2226%22 r=%224.5%22 fill=%22%23c41d27%22/%3E%3Ccircle cx=%2231%22 cy=%2230%22 r=%224.2%22 fill=%22%23d7262f%22/%3E%3Ccircle cx=%2226.5%22 cy=%2220.5%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3Ccircle cx=%2234.8%22 cy=%2224.6%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3Ccircle cx=%2229.8%22 cy=%2228.6%22 r=%221.1%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3C/g%3E%3Cline x1=%2247%22 y1=%2234%22 x2=%2247%22 y2=%2242%22 stroke=%22%23e0b852%22 stroke-width=%221%22/%3E%3Ccircle cx=%2247%22 cy=%2246%22 r=%224.6%22 fill=%22%23e0b852%22/%3E%3Ccircle cx=%2245.6%22 cy=%2244.6%22 r=%221.4%22 fill=%22%23fff6c9%22 fill-opacity=%22.85%22/%3E%3C/svg%3E") no-repeat center / contain;
   pointer-events: none; transition: none;
@@ -1921,7 +1924,7 @@ header .nav-links a.nav-toplink.nav-promo.nav-active { filter: brightness(.92); 
 @media (max-width: 1024px) {
   #hdr.is-festive::before { display: none; }
   header .nav-links a.nav-toplink.nav-promo { display: inline-flex; align-self: flex-start; margin: 8px 0 6px; width: auto; border-bottom: 1.5px solid #e0b852; padding: 10px 20px 10px 14px; font-size: 1.05rem !important; letter-spacing: .01em; color: #fff6df !important; }
-  .nav-toplink.nav-promo::after { right: -10px; top: -13px; width: 40px; height: 38px; }
+  header .nav-links a.nav-toplink.nav-promo::after { right: -10px; top: -13px; width: 40px; height: 38px; }
 }
 
 /* ── Hero with no scrim ─────────────────────────────────────────────────
