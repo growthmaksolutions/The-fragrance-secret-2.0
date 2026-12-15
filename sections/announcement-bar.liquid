@@ -73,6 +73,12 @@
         for (var i = 0; i < 3 && track.scrollWidth < need; i++) {
           track.innerHTML += track.innerHTML;
         }
+        /* The stylesheet runs the marquee in a fixed 30s lap, so every message
+           added made the track longer and the ticker faster. The lap is set
+           here from the track's length instead, to hold the speed it has
+           always had: about 32px a second on a phone and 66 on a desktop. */
+        var speed = window.innerWidth < 950 ? 32 : 66;
+        track.style.animationDuration = Math.round(track.scrollWidth / 2 / speed) + 's';
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
       else fill();
