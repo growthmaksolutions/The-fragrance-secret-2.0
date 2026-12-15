@@ -1,0 +1,472 @@
+{
+ "id": "gid://shopify/Menu/257734148209",
+ "handle": "header-nav",
+ "title": "Header navigation",
+ "items": [
+  {
+   "id": "gid://shopify/MenuItem/654971699313",
+   "title": "Shop",
+   "url": "/collections/all",
+   "type": "HTTP",
+   "resourceId": null,
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/654971732081",
+     "title": "Shop",
+     "url": "/collections/all",
+     "type": "HTTP",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/654971764849",
+       "title": "All Products",
+       "url": "/collections/all",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654971797617",
+       "title": "Best Sellers",
+       "url": "/collections/best-sellers",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654971830385",
+       "title": "New Arrivals",
+       "url": "/collections/new-arrivals",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654971863153",
+       "title": "Crazy Deals",
+       "url": "/collections/crazy-deals",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/654971895921",
+     "title": "Shop by Category",
+     "url": "/pages/shop-by-category",
+     "type": "HTTP",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/654971928689",
+       "title": "Men's Perfumes",
+       "url": "/collections/mens-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654971961457",
+       "title": "Women's Perfumes",
+       "url": "/collections/womens-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654971994225",
+       "title": "Kids Perfumes",
+       "url": "/collections/kids-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972026993",
+       "title": "Unisex Perfumes",
+       "url": "/collections/unisex-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972059761",
+       "title": "Luxury Perfumes",
+       "url": "/collections/luxury-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972092529",
+       "title": "Miracle Plant",
+       "url": "/collections/miracle-plant",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972125297",
+       "title": "Perfume Oil",
+       "url": "/collections/perfume-oil",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972158065",
+       "title": "Attar",
+       "url": "/collections/attar",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972190833",
+       "title": "Arabic Perfumes",
+       "url": "/collections/arabic-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972223601",
+       "title": "Inspired Perfumes",
+       "url": "/collections/inspired-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972256369",
+       "title": "Air Fresheners",
+       "url": "/collections/air-fresheners",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/654972289137",
+     "title": "Shop by Lifestyle",
+     "url": "/pages/shop-by-lifestyle",
+     "type": "HTTP",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/654972321905",
+       "title": "Everyday Perfumes",
+       "url": "/collections/everyday-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972354673",
+       "title": "Office Wear Perfumes",
+       "url": "/collections/office-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972387441",
+       "title": "Date Night Perfumes",
+       "url": "/collections/date-night-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972420209",
+       "title": "Party Wear Perfumes",
+       "url": "/collections/party-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972452977",
+       "title": "Wedding Perfumes",
+       "url": "/collections/wedding-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972485745",
+       "title": "Formal Event Perfumes",
+       "url": "/collections/formal-event-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972518513",
+       "title": "Gym Perfumes",
+       "url": "/collections/gym-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972551281",
+       "title": "Travel Perfumes",
+       "url": "/collections/travel-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972584049",
+       "title": "Beach Perfumes",
+       "url": "/collections/beach-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972616817",
+       "title": "Vacation Perfumes",
+       "url": "/collections/vacation-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972649585",
+       "title": "Evening Wear Perfumes",
+       "url": "/collections/evening-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/654972682353",
+     "title": "Shop by Climate",
+     "url": "/pages/shop-by-climate",
+     "type": "HTTP",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/654972715121",
+       "title": "Summer Wear Perfumes",
+       "url": "/collections/summer-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972747889",
+       "title": "Winter Wear Perfumes",
+       "url": "/collections/winter-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972780657",
+       "title": "Spring Wear Perfumes",
+       "url": "/collections/spring-wear-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972813425",
+       "title": "Rainy Day Perfumes",
+       "url": "/collections/rainy-day-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972846193",
+       "title": "Humid Weather Perfumes",
+       "url": "/collections/humid-weather-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972878961",
+       "title": "Tropical Climate Perfumes",
+       "url": "/collections/tropical-climate-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972911729",
+       "title": "Desert Climate Perfumes",
+       "url": "/collections/desert-climate-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972944497",
+       "title": "Hot Weather Perfumes",
+       "url": "/collections/hot-weather-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654972977265",
+       "title": "Cold Weather Perfumes",
+       "url": "/collections/cold-weather-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654973010033",
+       "title": "Dry Weather Perfumes",
+       "url": "/collections/dry-weather-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/654973042801",
+     "title": "By Scent Family",
+     "url": "/pages/shop-by-scent-family",
+     "type": "HTTP",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/654973075569",
+       "title": "Oud &amp; Woody",
+       "url": "/collections/oud-woody-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654973108337",
+       "title": "Fresh &amp; Citrus",
+       "url": "/collections/fresh-citrus-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654973141105",
+       "title": "Floral &amp; Rose",
+       "url": "/collections/floral-rose-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654973173873",
+       "title": "Sweet &amp; Gourmand",
+       "url": "/collections/sweet-gourmand-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/654973206641",
+       "title": "Spicy &amp; Oriental",
+       "url": "/collections/spicy-oriental-perfumes",
+       "type": "HTTP",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/654973239409",
+   "title": "Brands",
+   "url": "/pages/brands",
+   "type": "HTTP",
+   "resourceId": null,
+   "tags": [],
+   "items": []
+  },
+  {
+   "id": "gid://shopify/MenuItem/654973272177",
+   "title": "Find My Scent",
+   "url": "/pages/find-my-scent",
+   "type": "HTTP",
+   "resourceId": null,
+   "tags": [],
+   "items": []
+  },
+  {
+   "id": "gid://shopify/MenuItem/654973304945",
+   "title": "Perfume Oil",
+   "url": "/collections/perfume-oil",
+   "type": "HTTP",
+   "resourceId": null,
+   "tags": [],
+   "items": []
+  },
+  {
+   "id": "gid://shopify/MenuItem/654973337713",
+   "title": "Inspired Perfumes",
+   "url": "/collections/inspired-perfumes",
+   "type": "HTTP",
+   "resourceId": null,
+   "tags": [],
+   "items": []
+  }
+ ]
+}
