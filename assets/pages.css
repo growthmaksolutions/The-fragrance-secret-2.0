@@ -1911,7 +1911,12 @@ header .nav-links a.nav-toplink.nav-promo::after {
     url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 16%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 16 C0 9 6 6 12 8 C16 2 28 0 34 6 C42 1 56 3 60 9 C68 5 82 6 86 11 C94 8 108 9 112 14 L120 16 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 16 C10 12 40 12 60 14 C80 12 100 13 120 16 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.55%22/%3E%3C/svg%3E") no-repeat left 0 bottom 2px / 130px 15px,
     url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 16%22 preserveAspectRatio=%22none%22%3E%3Cg transform=%22translate(120 0) scale(-1 1)%22%3E%3Cpath d=%22M0 16 C0 9 6 6 12 8 C16 2 28 0 34 6 C42 1 56 3 60 9 C68 5 82 6 86 11 C94 8 108 9 112 14 L120 16 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 16 C10 12 40 12 60 14 C80 12 100 13 120 16 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 0 bottom 2px / 130px 15px;
 }
-#hdr.is-festive .nav-wrap { position: relative; z-index: 1; }
+/* Desktop only. A z-index here makes .nav-wrap its own stacking context, which on
+   phones traps the menu drawer (z-index 1200) beneath the page backdrop
+   (1150) that sits beside it in the header -- the drawer then reads as blurred. */
+@media (min-width: 1025px) {
+  #hdr.is-festive .nav-wrap { position: relative; z-index: 1; }
+}
 @media (max-width: 1180px) and (min-width: 1025px) {
   #hdr.is-festive .nav-links { gap: 18px; }
   header .nav-links a.nav-toplink.nav-promo { font-size: .92rem; padding: 6px 12px 6px 10px; gap: 6px; }
@@ -1923,6 +1928,11 @@ header .nav-links a.nav-toplink.nav-promo::after {
 }
 @media (max-width: 1024px) {
   #hdr.is-festive::before { display: none; }
+  /* In the drawer: no filter, transform or transition on the button, so nothing
+     here asks the browser to put the menu on its own composited layer. */
+  header .nav-links a.nav-toplink.nav-promo,
+  header .nav-links a.nav-toplink.nav-promo:hover,
+  header .nav-links a.nav-toplink.nav-promo.nav-active { filter: none; transition: none; }
   header .nav-links a.nav-toplink.nav-promo { display: inline-flex; align-self: flex-start; margin: 8px 0 6px; width: auto; border-bottom: 1.5px solid #e0b852; padding: 10px 20px 10px 14px; font-size: 1.05rem !important; letter-spacing: .01em; color: #fff6df !important; }
   header .nav-links a.nav-toplink.nav-promo::after { right: -10px; top: -13px; width: 40px; height: 38px; }
 }
