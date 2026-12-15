@@ -5,6 +5,24 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "xmas1": {
+          "type": "message",
+          "settings": {
+            "text": "CHRISTMAS SALE IS LIVE! ✨",
+            "link": "/collections/christmas-perfume-offers",
+            "starts_at": "",
+            "ends_at": "2026-12-26T00:00:00+04:00"
+          }
+        },
+        "xmas2": {
+          "type": "message",
+          "settings": {
+            "text": "ENJOY UP TO 60% OFF! 🎄",
+            "link": "/collections/christmas-perfume-offers",
+            "starts_at": "",
+            "ends_at": "2026-12-26T00:00:00+04:00"
+          }
+        },
         "a1": {
           "type": "message",
           "settings": {
@@ -70,6 +88,8 @@
         }
       },
       "block_order": [
+        "xmas1",
+        "xmas2",
         "a1",
         "a2",
         "a3",
