@@ -1852,19 +1852,76 @@ a.offer-strip:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   .offer-term-body { max-width: none; }
 }
 
-/* ── Campaign nav link ──────────────────────────────────────────────────
-   Accent treatment for a timed offer item in the main nav. A filled pill
-   rather than a colour change alone, so it is distinguishable without relying
-   on colour perception, and it keeps the nav's own type scale. */
-.nav-toplink.nav-promo {
-  background: #0b7a3d; color: #fff; border-radius: 999px;
-  padding: 7px 15px; font-weight: 600;
+/* ── Campaign nav link ─────────────────────────────────────────────────
+   A timed offer item in the main nav, drawn as a festive ribbon: red with a
+   gold edge, a gift icon, snow on its top-left corner and a holly sprig and
+   ornament on the top-right. Still an ordinary Shopify menu item -- the theme
+   only dresses it, and header.liquid hides it when the dates end. The label
+   keeps real text and a real contrast (cream on deep red), so the decoration
+   is all in the background and can fail without costing anything. */
+header .nav-links a.nav-toplink.nav-promo {
+  position: relative; overflow: visible; gap: 9px;
+  padding: 8px 20px 8px 14px; border-radius: 10px;
+  border: 1.5px solid #e0b852;
+  font-family: var(--fd); font-size: 1.12rem; font-weight: 700;
+  letter-spacing: .01em; text-transform: none; line-height: 1.2; white-space: nowrap;
+  color: #fff6df !important; text-shadow: 0 1px 1px rgba(0,0,0,.4);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left 7px top 5px / 10px 10px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.55%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 9px bottom 4px / 12px 12px,
+    linear-gradient(180deg, #c32f33 0%, #9c1c20 55%, #861418 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 4px 14px rgba(190,35,40,.45), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: filter .25s, transform .25s;
 }
-.nav-toplink.nav-promo:hover { background: #0a6c37; color: #fff; }
-.nav-toplink.nav-promo.nav-active { background: #06562a; }
-.nav-toplink.nav-promo::after { display: none; }
+header .nav-links a.nav-toplink.nav-promo:hover { color: #fff !important; filter: brightness(1.1); background-color: transparent; }
+header .nav-links a.nav-toplink.nav-promo.nav-active { filter: brightness(.92); }
+.nav-toplink.nav-promo .nav-promo-ic { font-size: 22px; color: #ffe9a8; }
+.nav-toplink.nav-promo::before {
+  content: ""; position: absolute; left: -3px; top: -9px; width: 62px; height: 17px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 18%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 18 C1 9 7 6 13 9 C16 2 27 0 32 6 C38 1 50 3 53 10 C58 8 63 11 64 18 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M2 18 C20 14 44 14 63 18 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.6%22/%3E%3C/svg%3E") no-repeat center / 100% 100%; pointer-events: none;
+}
+.nav-toplink.nav-promo::after {
+  content: ""; display: block; position: absolute; right: -16px; top: -17px; left: auto; bottom: auto;
+  width: 50px; height: 47px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 52%22%3E%3Cg%3E%3Cpath d=%22M4 30 C6 18 18 10 30 14 C26 22 18 30 4 30 Z%22 fill=%22%232f8a3e%22/%3E%3Cpath d=%22M4 30 C10 24 18 20 30 14%22 stroke=%22%231d5c29%22 stroke-width=%221.2%22 fill=%22none%22/%3E%3Cpath d=%22M22 34 C20 22 28 10 42 8 C42 20 36 30 22 34 Z%22 fill=%22%23287a36%22/%3E%3Cpath d=%22M22 34 C28 24 34 16 42 8%22 stroke=%22%231a5226%22 stroke-width=%221.2%22 fill=%22none%22/%3E%3Cpath d=%22M30 22 C36 14 46 12 54 16 C50 24 42 28 30 22 Z%22 fill=%22%2337993f%22/%3E%3Ccircle cx=%2228%22 cy=%2222%22 r=%225%22 fill=%22%23d7262f%22/%3E%3Ccircle cx=%2236%22 cy=%2226%22 r=%224.5%22 fill=%22%23c41d27%22/%3E%3Ccircle cx=%2231%22 cy=%2230%22 r=%224.2%22 fill=%22%23d7262f%22/%3E%3Ccircle cx=%2226.5%22 cy=%2220.5%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3Ccircle cx=%2234.8%22 cy=%2224.6%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3Ccircle cx=%2229.8%22 cy=%2228.6%22 r=%221.1%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3C/g%3E%3Cline x1=%2247%22 y1=%2234%22 x2=%2247%22 y2=%2242%22 stroke=%22%23e0b852%22 stroke-width=%221%22/%3E%3Ccircle cx=%2247%22 cy=%2246%22 r=%224.6%22 fill=%22%23e0b852%22/%3E%3Ccircle cx=%2245.6%22 cy=%2244.6%22 r=%221.4%22 fill=%22%23fff6c9%22 fill-opacity=%22.85%22/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none; transition: none;
+}
+
+/* ── Festive header ────────────────────────────────────────────────────
+   While the campaign link is live, the bar gets snowflakes at both ends, a
+   little snow in the bottom corners and a gold line underneath. Added by
+   header.liquid as .is-festive on the same dates as the link, so it goes
+   when the offer goes. Purely background art: nothing in it takes a click
+   or carries meaning. */
+#hdr.is-festive::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(201,168,76,0) 0%, #c9a84c 7%, #ecd27d 50%, #c9a84c 93%, rgba(201,168,76,0) 100%);
+}
+#hdr.is-festive::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.5%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left 22px center / 34px 34px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.32%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left 66px top 14px / 13px 13px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.28%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left 34px bottom 10px / 9px 9px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.5%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 22px center / 34px 34px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.32%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 66px bottom 14px / 13px 13px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.28%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 20 20)%22%3E%3Cline x1=%2220%22 y1=%223%22 x2=%2220%22 y2=%2237%22/%3E%3Cpolyline points=%2214,9 20,14 26,9%22/%3E%3Cpolyline points=%2214,31 20,26 26,31%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 34px top 10px / 9px 9px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 16%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 16 C0 9 6 6 12 8 C16 2 28 0 34 6 C42 1 56 3 60 9 C68 5 82 6 86 11 C94 8 108 9 112 14 L120 16 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 16 C10 12 40 12 60 14 C80 12 100 13 120 16 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.55%22/%3E%3C/svg%3E") no-repeat left 0 bottom 2px / 130px 15px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 16%22 preserveAspectRatio=%22none%22%3E%3Cg transform=%22translate(120 0) scale(-1 1)%22%3E%3Cpath d=%22M0 16 C0 9 6 6 12 8 C16 2 28 0 34 6 C42 1 56 3 60 9 C68 5 82 6 86 11 C94 8 108 9 112 14 L120 16 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 16 C10 12 40 12 60 14 C80 12 100 13 120 16 Z%22 fill=%22%23cfd8e6%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right 0 bottom 2px / 130px 15px;
+}
+#hdr.is-festive .nav-wrap { position: relative; z-index: 1; }
+@media (max-width: 1180px) and (min-width: 1025px) {
+  #hdr.is-festive .nav-links { gap: 18px; }
+  header .nav-links a.nav-toplink.nav-promo { font-size: .92rem; padding: 6px 12px 6px 10px; gap: 6px; }
+  .nav-toplink.nav-promo .nav-promo-ic { display: none; }
+}
+@media (max-width: 1280px) and (min-width: 1025px) {
+  header .nav-links a.nav-toplink.nav-promo { font-size: 1rem; padding: 7px 16px 7px 11px; }
+  #hdr.is-festive::before { background-size: 26px 26px, 0 0, 0 0, 26px 26px, 0 0, 0 0, 100px 13px, 100px 13px; background-position: left 12px center, 0 0, 0 0, right 12px center, 0 0, 0 0, left 0 bottom 2px, right 0 bottom 2px; }
+}
 @media (max-width: 1024px) {
-  .nav-toplink.nav-promo { display: inline-flex; align-self: flex-start; margin: 4px 0; }
+  #hdr.is-festive::before { display: none; }
+  header .nav-links a.nav-toplink.nav-promo { display: inline-flex; align-self: flex-start; margin: 8px 0 6px; width: auto; border-bottom: 1.5px solid #e0b852; padding: 10px 20px 10px 14px; font-size: 1.05rem !important; letter-spacing: .01em; color: #fff6df !important; }
+  .nav-toplink.nav-promo::after { right: -10px; top: -13px; width: 40px; height: 38px; }
 }
 
 /* ── Hero with no scrim ─────────────────────────────────────────────────

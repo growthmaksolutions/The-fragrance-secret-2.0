@@ -49,7 +49,32 @@
   endif
 -%}
 
-<header id="hdr" class="{{ header_theme }}">
+{%- comment -%}
+  Festive dressing for the bar, on exactly the dates the campaign link is
+  live (same Theme settings, same rule as the link below), so the two come
+  and go together. See "Festive header" in pages.css.
+{%- endcomment -%}
+{%- liquid
+  assign is_festive = false
+  if section.settings.promo_url != blank
+    assign is_festive = true
+    assign fest_now = 'now' | date: '%s' | plus: 0
+    if section.settings.promo_starts_at != blank
+      assign fest_from = section.settings.promo_starts_at | date: '%s' | plus: 0
+      if fest_now < fest_from
+        assign is_festive = false
+      endif
+    endif
+    if section.settings.promo_ends_at != blank
+      assign fest_to = section.settings.promo_ends_at | date: '%s' | plus: 0
+      if fest_now >= fest_to
+        assign is_festive = false
+      endif
+    endif
+  endif
+-%}
+
+<header id="hdr" class="{{ header_theme }}{% if is_festive %} is-festive{% endif %}">
   <div class="nav-wrap">
     <a href="{{ routes.root_url }}" class="nav-logo" aria-label="{{ shop.name }} — Home">
       {%- if section.settings.logo != blank -%}
@@ -162,7 +187,7 @@
         {%- if promo_hidden -%}
           {%- continue -%}
         {%- elsif is_promo -%}
-          <a href="{{ link.url }}" class="nav-toplink nav-promo{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a href="{{ link.url }}" class="nav-toplink nav-promo{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %}><span class="mi mi-f nav-promo-ic" aria-hidden="true">redeem</span>{{ link.title }}</a>
         {%- elsif link.links.size > 0 -%}
           <div class="nav-item has-mega">
             <a href="{{ link.url }}" class="nav-toplink{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %} onclick="toggleShopGroup(this, event)">{{ link.title }}<span class="mi nav-caret" aria-hidden="true">expand_more</span></a>
