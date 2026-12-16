@@ -2219,21 +2219,33 @@ header .nav-links a.nav-toplink.nav-promo::after {
 @media (prefers-reduced-motion: reduce) { .tfs-cele-tag { transition: opacity .2s; transform: translate(-50%, 0); } }
 
 /* ── Cart drawer on short screens ─────────────────────────────────────
-   The footer (totals, savings, Checkout, reassurances) is fixed and the item
-   list takes whatever height is left. With the savings rows added it could
-   leave the list a sliver on a short laptop screen. Two guards:
+   The footer (totals, savings, Checkout) is fixed and the item list takes
+   whatever height is left. With the savings rows added it could leave the
+   list a sliver on a short laptop screen. Guards:
 
-   - the list always gets room for about two items, and if the footer then
-     does not fit the whole panel scrolls instead of crushing the bag;
-   - on screens under 860px tall the footer drops the reassurance lines
-     (they stay on the cart page) and tightens up. */
-.cd-body { min-height: min(300px, 40vh); }
+   - the list always gets room for at least a line and a half, so the shopper
+     can see there is more below it; if the footer then does not fit, the whole
+     panel scrolls instead of crushing the bag;
+   - under 860px tall the lines and the footer tighten up: names stop at two
+     lines, the MRP and offer rows give way to the green "You're saving" box
+     (the struck prices are still on every line), and the reassurance lines
+     go (they stay on the cart page). */
+.cd-body { min-height: min(260px, 42vh); }
 .cd-panel { overflow-y: auto; overscroll-behavior: contain; }
 @media (max-height: 860px) {
-  .cd-foot { padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .cd-body { min-height: 235px; }
+  .cd-lines .co-line { padding: 11px 0; row-gap: 5px; }
+  .cd-lines .co-line .cl-name {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    font-size: .8rem; line-height: 1.35;
+  }
+  .cd-lines .co-line .cl-img img { width: 56px; height: 56px; }
+  .cd-ship { padding: 8px 0 2px; }
+  .cd-foot { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
   .cd-foot .co-assure { display: none; }
-  .cd-foot .cart-saved { margin: 8px 0 2px; padding: 8px 12px; font-size: .8rem; }
-  .cd-foot .cd-note { margin: 2px 0 10px; }
-  .cd-foot .cd-viewcart { margin-top: 8px; }
-  .cd-ship { padding-top: 10px; }
+  .cd-foot .cd-sub--mrp, .cd-foot .cd-sub--offer { display: none; }
+  .cd-foot .cart-saved { margin: 6px 0 2px; padding: 7px 12px; font-size: .78rem; }
+  .cd-foot .cd-note { margin: 2px 0 8px; }
+  .cd-foot .cd-viewcart { margin-top: 6px; }
+  .cd-foot .wo-row, .cd-foot .cb-row { margin-bottom: 8px; }
 }
