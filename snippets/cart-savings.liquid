@@ -48,5 +48,5 @@
     <div class="co-trow co-offer"><span><span class="mi" aria-hidden="true">sell</span>Offer savings</span><span>&minus;{{ cs_offer | money_with_currency }}</span></div>
   {%- endif -%}
 {%- elsif part == 'banner' and cs_saved > 0 -%}
-  <div class="cart-saved"><span class="mi" aria-hidden="true">sell</span><span>You&rsquo;re saving <b>{{ cs_saved | money_with_currency }}</b> on this order ({{ cs_pct }}% off MRP)</span></div>
+  <div class="cart-saved" data-saved="{{ cs_saved }}"><span class="mi" aria-hidden="true">sell</span><span>You&rsquo;re saving <b>{{ cs_saved | money_with_currency }}</b> on this order ({{ cs_pct }}% off MRP)</span></div>
 {%- endif -%}

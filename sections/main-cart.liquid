@@ -317,7 +317,7 @@
       : '';
     var box = document.getElementById('cartSavedBox');
     if (box) box.innerHTML = saved > 0 && mrp > 0
-      ? '<div class="cart-saved"><span class="mi" aria-hidden="true">sell</span><span>You\u2019re saving <b>' + fm(saved) +
+      ? '<div class="cart-saved" data-saved="' + saved + '"><span class="mi" aria-hidden="true">sell</span><span>You\u2019re saving <b>' + fm(saved) +
         '</b> on this order (' + Math.round(saved * 100 / mrp) + '% off MRP)</span></div>'
       : '';
   }

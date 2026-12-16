@@ -1,0 +1,107 @@
+{%- comment -%}
+  A small celebration when the shopper sees how much they are saving.
+
+  Rendered once from the cart drawer section, which is on every page, so the
+  script is present wherever a bag can be opened: in the drawer, and on the
+  cart page, whose summary carries the same "You're saving ..." line
+  (snippets/cart-savings.liquid, or paintSavings() in main-cart after a change).
+
+  It plays when that line appears with a bigger saving than any already
+  celebrated this visit. So: opening a bag that has savings plays once; adding
+  another discounted item plays again; reopening the same bag, or removing an
+  item and putting it back, does not. Nothing here changes the bag or blocks
+  it: the layer ignores clicks and removes itself.
+
+  Shopify's own checkout is not part of this. On this plan nothing can be
+  added to it, so the cart is the last page the store controls.
+
+  A burst of gift icons and confetti rises from the saving line, with a small
+  "You saved X" tag. For visitors who ask for less motion there is only the tag.
+{%- endcomment -%}
+<script>
+(function () {
+  var KEY = 'tfs:celebrated';
+  var MIN = 1000; /* AED 10, in cents: below that it is not worth a party */
+  var timer = null, busy = false;
+
+  function seen() { try { return parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+  function remember(v) { try { sessionStorage.setItem(KEY, String(v)); } catch (e) {} }
+  function money(c) { return window.formatMoney ? window.formatMoney(c) : (c / 100).toFixed(2) + ' AED'; }
+
+  function celebrate(anchor, amount) {
+    if (busy) return;
+    busy = true;
+    var layer = document.createElement('div');
+    layer.className = 'tfs-cele';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+
+    var tag = document.createElement('div');
+    tag.className = 'tfs-cele-tag';
+    tag.setAttribute('role', 'status');
+    tag.innerHTML = '<span class="mi mi-f" aria-hidden="true">redeem</span><span>You saved <b></b>!</span>';
+    /* formatMoney returns markup (a span around the currency), so take the text. */
+    tag.querySelector('b').textContent = money(amount).replace(/<[^>]*>/g, '');
+    document.body.appendChild(tag);
+    requestAnimationFrame(function () { tag.classList.add('is-in'); });
+
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && layer.animate) {
+      var r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+      var vw = innerWidth, vh = innerHeight;
+      var ox = r && r.width ? r.left + r.width / 2 : vw / 2;
+      var oy = r && r.height && r.top > 0 && r.top < vh ? r.top + r.height / 2 : vh * 0.6;
+      var colours = ['#c9a84c', '#d9a42a', '#d7262f', '#1f9d55', '#f08a24', '#b5121b'];
+      var N = 38;
+      for (var i = 0; i < N; i++) {
+        var gift = i % 3 === 0;
+        var p = document.createElement(gift ? 'span' : 'i');
+        p.className = gift ? 'tfs-cele-p mi mi-f' : 'tfs-cele-p tfs-cele-c';
+        if (gift) p.textContent = 'redeem';
+        var c = colours[i % colours.length];
+        if (gift) { p.style.color = c; p.style.fontSize = (28 + Math.random() * 18) + 'px'; }
+        else { p.style.background = c; p.style.width = (6 + Math.random() * 5) + 'px'; p.style.height = (9 + Math.random() * 8) + 'px'; }
+        p.style.left = ox + 'px'; p.style.top = oy + 'px';
+        layer.appendChild(p);
+        var ang = (-Math.PI / 2) + (Math.random() - 0.5) * Math.PI * 1.15;
+        var power = 120 + Math.random() * 260;
+        var dx = Math.cos(ang) * power, up = Math.sin(ang) * power;
+        var fall = 120 + Math.random() * 200;
+        var rot = (Math.random() - 0.5) * 900;
+        p.animate([
+          { transform: 'translate(-50%,-50%) translate(0,0) scale(.3) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(-50%,-50%) translate(' + dx * 0.7 + 'px,' + up + 'px) scale(1) rotate(' + rot * 0.5 + 'deg)', opacity: 1, offset: 0.45 },
+          { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + (up + fall) + 'px) scale(.9) rotate(' + rot + 'deg)', opacity: 0 }
+        ], { duration: 1500 + Math.random() * 900, easing: 'cubic-bezier(.22,.7,.35,1)', fill: 'forwards' });
+      }
+    }
+    setTimeout(function () { tag.classList.remove('is-in'); }, reduce ? 2200 : 2800);
+    setTimeout(function () { layer.remove(); tag.remove(); busy = false; }, reduce ? 2700 : 3400);
+  }
+
+  function check() {
+    var drawer = document.getElementById('cartDrawer');
+    var open = drawer && !drawer.hidden && drawer.classList.contains('is-open');
+    var el = open ? drawer.querySelector('.cart-saved[data-saved]')
+                  : document.querySelector('#cartSavedBox .cart-saved[data-saved]');
+    if (!el) return;
+    var amount = parseInt(el.getAttribute('data-saved'), 10) || 0;
+    if (amount < MIN || amount <= seen()) return;
+    remember(amount);
+    celebrate(el, amount);
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(check, 500); }
+
+  /* Watch only the two places the saving line can appear. */
+  function watch() {
+    var opts = { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-saved'] };
+    ['cartDrawer', 'cartSavedBox'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) new MutationObserver(soon).observe(n, opts);
+    });
+    soon();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+})();
+</script>

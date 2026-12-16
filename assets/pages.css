@@ -2194,3 +2194,26 @@ header .nav-links a.nav-toplink.nav-promo::after {
 .coll-intro-figure-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .coll-intro-figure-link img { transition: transform .5s var(--ease); }
 .coll-intro-figure-link:hover img { transform: scale(1.02); }
+
+/* ── Saving celebration ────────────────────────────────────────────────
+   A burst of gift icons and confetti from the "You're saving" line, and a tag
+   in the middle of the screen. Above the cart drawer (1200) and ignoring
+   every click. snippets/cart-celebrate.liquid drives it. */
+.tfs-cele { position: fixed; inset: 0; z-index: 1300; pointer-events: none; overflow: hidden; }
+.tfs-cele-p { position: absolute; will-change: transform, opacity; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.tfs-cele-c { border-radius: 2px; }
+.tfs-cele-tag {
+  position: fixed; left: 50%; top: 16%; z-index: 1310; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-radius: 999px; max-width: calc(100vw - 32px);
+  background: linear-gradient(180deg, #0f8a47, #0a6b36); color: #fff;
+  border: 1.5px solid #e2c97e; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  font-size: 1rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -14px) scale(.92);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.16,1,.3,1);
+}
+.tfs-cele-tag.is-in { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.tfs-cele-tag .mi { font-size: 24px; color: #ffe9a8; }
+.tfs-cele-tag b { font-weight: 800; color: #ffe9a8; }
+@media (max-width: 480px) { .tfs-cele-tag { font-size: .92rem; padding: 10px 16px; } }
+@media (prefers-reduced-motion: reduce) { .tfs-cele-tag { transition: opacity .2s; transform: translate(-50%, 0); } }
