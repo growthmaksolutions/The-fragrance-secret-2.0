@@ -1,0 +1,135 @@
+{
+ "created": "20261216-160207",
+ "done": [
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "pname": "General profile",
+   "zname": "North America",
+   "created": [
+    "gid://shopify/DeliveryMethodDefinition/980423540849",
+    "gid://shopify/DeliveryMethodDefinition/980423573617",
+    "gid://shopify/DeliveryMethodDefinition/980423606385",
+    "gid://shopify/DeliveryMethodDefinition/980423639153",
+    "gid://shopify/DeliveryMethodDefinition/980423671921",
+    "gid://shopify/DeliveryMethodDefinition/980423704689",
+    "gid://shopify/DeliveryMethodDefinition/980423737457",
+    "gid://shopify/DeliveryMethodDefinition/980423770225",
+    "gid://shopify/DeliveryMethodDefinition/980423802993",
+    "gid://shopify/DeliveryMethodDefinition/980423835761",
+    "gid://shopify/DeliveryMethodDefinition/980423868529",
+    "gid://shopify/DeliveryMethodDefinition/980423901297",
+    "gid://shopify/DeliveryMethodDefinition/980423934065",
+    "gid://shopify/DeliveryMethodDefinition/980423966833",
+    "gid://shopify/DeliveryMethodDefinition/980423999601",
+    "gid://shopify/DeliveryMethodDefinition/980424032369",
+    "gid://shopify/DeliveryMethodDefinition/980424065137"
+   ]
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "pname": "General profile",
+   "zname": "Saudi Arabia",
+   "created": [
+    "gid://shopify/DeliveryMethodDefinition/980424097905",
+    "gid://shopify/DeliveryMethodDefinition/980424130673",
+    "gid://shopify/DeliveryMethodDefinition/980424163441",
+    "gid://shopify/DeliveryMethodDefinition/980424196209",
+    "gid://shopify/DeliveryMethodDefinition/980424228977",
+    "gid://shopify/DeliveryMethodDefinition/980424261745",
+    "gid://shopify/DeliveryMethodDefinition/980424294513",
+    "gid://shopify/DeliveryMethodDefinition/980424327281",
+    "gid://shopify/DeliveryMethodDefinition/980424360049",
+    "gid://shopify/DeliveryMethodDefinition/980424392817",
+    "gid://shopify/DeliveryMethodDefinition/980424425585",
+    "gid://shopify/DeliveryMethodDefinition/980424458353",
+    "gid://shopify/DeliveryMethodDefinition/980424491121",
+    "gid://shopify/DeliveryMethodDefinition/980424523889",
+    "gid://shopify/DeliveryMethodDefinition/980424556657",
+    "gid://shopify/DeliveryMethodDefinition/980424589425",
+    "gid://shopify/DeliveryMethodDefinition/980424622193"
+   ]
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/89255116913",
+   "pname": "Free shipping for Oil",
+   "zname": "North America",
+   "created": [
+    "gid://shopify/DeliveryMethodDefinition/980424687729",
+    "gid://shopify/DeliveryMethodDefinition/980424753265",
+    "gid://shopify/DeliveryMethodDefinition/980424786033",
+    "gid://shopify/DeliveryMethodDefinition/980424818801",
+    "gid://shopify/DeliveryMethodDefinition/980424851569",
+    "gid://shopify/DeliveryMethodDefinition/980424884337",
+    "gid://shopify/DeliveryMethodDefinition/980424917105",
+    "gid://shopify/DeliveryMethodDefinition/980424982641",
+    "gid://shopify/DeliveryMethodDefinition/980425048177",
+    "gid://shopify/DeliveryMethodDefinition/980425080945",
+    "gid://shopify/DeliveryMethodDefinition/980425113713",
+    "gid://shopify/DeliveryMethodDefinition/980425146481",
+    "gid://shopify/DeliveryMethodDefinition/980425179249",
+    "gid://shopify/DeliveryMethodDefinition/980425212017",
+    "gid://shopify/DeliveryMethodDefinition/980425244785",
+    "gid://shopify/DeliveryMethodDefinition/980425277553",
+    "gid://shopify/DeliveryMethodDefinition/980425310321"
+   ]
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/109491093617",
+   "pname": "Free shipping - JABR French Oud Bakhoor",
+   "zname": "North America",
+   "created": [
+    "gid://shopify/DeliveryMethodDefinition/980425343089",
+    "gid://shopify/DeliveryMethodDefinition/980425375857",
+    "gid://shopify/DeliveryMethodDefinition/980425408625",
+    "gid://shopify/DeliveryMethodDefinition/980425441393",
+    "gid://shopify/DeliveryMethodDefinition/980425474161",
+    "gid://shopify/DeliveryMethodDefinition/980425506929",
+    "gid://shopify/DeliveryMethodDefinition/980425539697",
+    "gid://shopify/DeliveryMethodDefinition/980425572465",
+    "gid://shopify/DeliveryMethodDefinition/980425605233",
+    "gid://shopify/DeliveryMethodDefinition/980425638001",
+    "gid://shopify/DeliveryMethodDefinition/980425670769",
+    "gid://shopify/DeliveryMethodDefinition/980425703537",
+    "gid://shopify/DeliveryMethodDefinition/980425736305",
+    "gid://shopify/DeliveryMethodDefinition/980425769073",
+    "gid://shopify/DeliveryMethodDefinition/980425801841",
+    "gid://shopify/DeliveryMethodDefinition/980425834609",
+    "gid://shopify/DeliveryMethodDefinition/980425867377"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "id": "gid://shopify/DeliveryCondition/351807701105?operator=greater_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "id": "gid://shopify/DeliveryCondition/351807701105?operator=less_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "id": "gid://shopify/DeliveryCondition/351808290929?operator=greater_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "id": "gid://shopify/DeliveryCondition/351808290929?operator=less_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/89255116913",
+   "id": "gid://shopify/DeliveryCondition/351808880753?operator=greater_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/89255116913",
+   "id": "gid://shopify/DeliveryCondition/351808880753?operator=less_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/109491093617",
+   "id": "gid://shopify/DeliveryCondition/351809536113?operator=greater_than_or_equal_to"
+  },
+  {
+   "profile": "gid://shopify/DeliveryProfile/109491093617",
+   "id": "gid://shopify/DeliveryCondition/351809536113?operator=less_than_or_equal_to"
+  }
+ ]
+}
