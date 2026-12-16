@@ -1,0 +1,52 @@
+{%- comment -%}
+  What the shopper is saving, in the order summary.
+
+  Usage:
+    {% render 'cart-savings', part: 'rows' %}     the MRP and offer-savings rows
+    {% render 'cart-savings', part: 'banner' %}   the "You're saving ..." line
+    add style: 'drawer' in the cart drawer, which has its own row classes
+
+  Two figures, kept apart. Offer savings is the gap between each item's
+  compare-at price (its MRP) and the price it is sold at; it is the markdown
+  the shopper saw on the product page. Total saved adds any discount code on
+  top (cart.total_discount), which is the number worth showing at the end:
+  everything the shopper is not paying.
+
+  The rows only appear when there is a markdown, and the banner when there is
+  any saving at all, so a bag of full-price items looks exactly as it did.
+
+  sections/main-cart.liquid redraws both after a quantity change from
+  JavaScript (paint). Keep the markup in step.
+{%- endcomment -%}
+{%- liquid
+  assign cs_offer = 0
+  for cs_item in cart.items
+    assign cs_cmp = cs_item.variant.compare_at_price
+    if cs_cmp > cs_item.original_price
+      assign cs_gap = cs_cmp | minus: cs_item.original_price | times: cs_item.quantity
+      assign cs_offer = cs_offer | plus: cs_gap
+    endif
+  endfor
+  assign cs_mrp = cart.original_total_price | plus: cs_offer
+  assign cs_saved = cs_offer | plus: cart.total_discount
+  assign cs_pct = 0
+  if cs_mrp > 0 and cs_saved > 0
+    assign cs_pct = cs_saved | times: 100.0 | divided_by: cs_mrp | round
+  endif
+  assign cs_drawer = false
+  if style == 'drawer'
+    assign cs_drawer = true
+  endif
+-%}
+
+{%- if part == 'rows' and cs_offer > 0 -%}
+  {%- if cs_drawer -%}
+    <div class="cd-sub cd-sub--mrp"><span>Original price (MRP)</span><span>{{ cs_mrp | money_with_currency }}</span></div>
+    <div class="cd-sub cd-sub--offer"><span><span class="mi" aria-hidden="true">sell</span>Offer savings</span><span>&minus;{{ cs_offer | money_with_currency }}</span></div>
+  {%- else -%}
+    <div class="co-trow co-mrp"><span>Original price (MRP)</span><s>{{ cs_mrp | money_with_currency }}</s></div>
+    <div class="co-trow co-offer"><span><span class="mi" aria-hidden="true">sell</span>Offer savings</span><span>&minus;{{ cs_offer | money_with_currency }}</span></div>
+  {%- endif -%}
+{%- elsif part == 'banner' and cs_saved > 0 -%}
+  <div class="cart-saved"><span class="mi" aria-hidden="true">sell</span><span>You&rsquo;re saving <b>{{ cs_saved | money_with_currency }}</b> on this order ({{ cs_pct }}% off MRP)</span></div>
+{%- endif -%}

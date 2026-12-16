@@ -883,6 +883,35 @@ header.light .hdr-search-close { color: var(--warm); }
    Two-class specificity beats the guard's single class regardless of order. */
 .co-line .cl-price { margin-left: auto; font-size: .86rem; color: var(--ink); font-weight: 600; white-space: nowrap; flex-shrink: 0; min-width: max-content; }
 
+/* ── Savings in the bag ────────────────────────────────────────────────
+   The original price struck through beside what the shopper pays, a green
+   "Save n%" under it, and in the summary the MRP, the offer saving and one
+   line saying how much the whole order saves. The green is the store's
+   existing campaign green, dark enough for white-free text on a tint. */
+.co-line .cl-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.co-line .cl-price .cl-was { font-size: .74rem; font-weight: 400; color: var(--muted); text-decoration: line-through; }
+.co-line .cl-price .cl-now { font-size: .86rem; font-weight: 700; color: var(--ink); }
+.co-line .cl-price .cl-save {
+  margin-top: 3px; padding: 2px 8px; border-radius: 999px;
+  font-size: .66rem; font-weight: 700; letter-spacing: .02em;
+  color: #0a6b36; background: rgba(11,122,61,.11);
+}
+.co-trow.co-mrp s { color: var(--muted); }
+.co-trow.co-offer { color: #0a6b36; font-weight: 600; }
+.co-trow.co-offer span:first-child, .cd-sub--offer span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.co-trow.co-offer .mi, .cd-sub--offer .mi { font-size: 15px; }
+.cd-sub--mrp { font-size: .82rem; color: var(--muted); }
+.cd-sub--mrp span:last-child { text-decoration: line-through; }
+.cd-sub--offer { font-size: .82rem; color: #0a6b36; font-weight: 600; margin-top: 2px; }
+.cart-saved {
+  display: flex; align-items: center; gap: 9px; margin: 12px 0 4px;
+  padding: 10px 14px; border-radius: 8px;
+  background: rgba(11,122,61,.08); border: 1px solid rgba(11,122,61,.26);
+  color: #0a6b36; font-size: .84rem; line-height: 1.4;
+}
+.cart-saved .mi { font-size: 19px; flex-shrink: 0; }
+.cart-saved b { font-weight: 700; }
+
 /* Editable lines — the cart drawer and the cart page, identified by their
    remove button, so the read-only lines on the order, account and checkout
    pages keep the flex row above.

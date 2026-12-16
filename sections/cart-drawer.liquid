@@ -120,7 +120,7 @@
                   <button type="button" class="qty-btn" data-cart-step="1" aria-label="Increase quantity">+</button>
                 </div>
               </div>
-              <div class="cl-price" data-line-price>{{ item.final_line_price | money_with_currency }}</div>
+              <div class="cl-price" data-line-price>{% render 'line-price', item: item %}</div>
               <button type="button" class="cart-remove" aria-label="Remove {{ item.product.title | escape }}" data-cart-remove><span class="mi" aria-hidden="true">close</span></button>
             </div>
           {%- endfor -%}
@@ -152,6 +152,12 @@
           differed from the prices above it. Before-price, named discounts,
           then the real total.
         {%- endcomment -%}
+        {%- comment -%}
+          The MRP and the offer saving, above the subtotal: the bag opens on
+          what the items are worth and what has already come off, so the total
+          below reads as a saving rather than as a price.
+        {%- endcomment -%}
+        {% render 'cart-savings', part: 'rows', style: 'drawer' %}
         {%- if cart.total_discount > 0 -%}
           <div class="cd-sub cd-sub--was"><span>Subtotal</span><span>{{ cart.original_total_price | money_with_currency }}</span></div>
           {% render 'cart-discounts', row_class: 'cd-sub cd-sub--disc' %}
@@ -159,6 +165,7 @@
         {%- else -%}
           <div class="cd-sub"><span>Subtotal</span><b>{{ cart.total_price | money_with_currency }}</b></div>
         {%- endif -%}
+        {% render 'cart-savings', part: 'banner' %}
         <p class="cd-note">Taxes and delivery calculated at checkout.</p>
         {%- comment -%}
           "Buy" leaves for the real checkout — the one place a full-page

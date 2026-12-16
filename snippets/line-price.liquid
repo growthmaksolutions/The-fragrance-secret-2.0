@@ -1,0 +1,36 @@
+{%- comment -%}
+  The price of one cart line: the original price struck through, what the
+  shopper pays beside it, and the saving as a percentage.
+
+  Usage: {% render 'line-price', item: item %}
+
+  The original is the variant's compare-at price, the same figure the product
+  page and the product cards strike through, so the saving the shopper saw
+  when they added the item is still in front of them in the bag. A line
+  without a markdown prints the plain price, exactly as before.
+
+  Compared against original_price (what the item costs before any code), not
+  the final price: compare-at only counts as a markdown when it is above the
+  price the item is actually sold at. The percentage is against the final
+  line price, so a discount code on top shows up as a larger saving.
+
+  sections/main-cart.liquid has a JavaScript twin (priceHTML) that redraws a
+  line after a quantity change. Keep the two in step.
+{%- endcomment -%}
+{%- liquid
+  assign lp_cmp = item.variant.compare_at_price
+  assign lp_marked = false
+  if lp_cmp > item.original_price
+    assign lp_marked = true
+    assign lp_was = lp_cmp | times: item.quantity
+    assign lp_save = lp_was | minus: item.final_line_price
+    assign lp_pct = lp_save | times: 100.0 | divided_by: lp_was | round
+  endif
+-%}
+{%- if lp_marked -%}
+  <span class="cl-was">{{ lp_was | money_with_currency }}</span>
+  <span class="cl-now">{{ item.final_line_price | money_with_currency }}</span>
+  {%- if lp_save > 0 -%}<span class="cl-save">Save {{ lp_pct }}%</span>{%- endif -%}
+{%- else -%}
+  {{ item.final_line_price | money_with_currency }}
+{%- endif -%}

@@ -99,7 +99,7 @@
                   <button type="button" class="qty-btn" data-cart-step="1" aria-label="Increase quantity">+</button>
                 </div>
               </div>
-              <div class="cl-price" data-line-price>{{ item.final_line_price | money_with_currency }}</div>
+              <div class="cl-price" data-line-price>{% render 'line-price', item: item %}</div>
               <button type="button" class="cart-remove" aria-label="Remove" data-cart-remove><span class="mi" aria-hidden="true">close</span></button>
             </div>
           {%- endfor -%}
@@ -160,11 +160,13 @@
             in step by repaint() below after every quantity change.
           {%- endcomment -%}
           <div class="co-totals">
+            <div id="cartMrpRows">{% render 'cart-savings', part: 'rows' %}</div>
             <div class="co-trow"><span>Subtotal</span><span id="cartSub">{{ cart.original_total_price | money_with_currency }}</span></div>
             <div id="cartDiscounts">{% render 'cart-discounts', row_class: 'co-trow' %}</div>
             <div class="co-trow"><span>Delivery</span><span id="cartShip" style="color:var(--gold-dk)">{% if fd_met %}Free{% else %}Calculated at checkout{% endif %}</span></div>
             <div class="co-trow"><span>VAT (5%)</span><span>Included</span></div>
             <div class="co-trow grand"><span>Total</span><b id="cartTotal">{{ cart.total_price | money_with_currency }}</b></div>
+            <div id="cartSavedBox">{% render 'cart-savings', part: 'banner' %}</div>
 
             <div class="pay-badges" aria-label="Payment options" style="margin-top:16px">
               <span class="pay-badge">COD</span><span class="pay-badge">Tabby</span><span class="pay-badge">Tamara</span><span class="pay-badge">Apple Pay</span><span class="pay-badge">Cards</span>
@@ -245,6 +247,81 @@
     });
   }
 
+  /* Each line's original price (its compare-at price, per unit), by variant id.
+     /cart.js does not return compare-at, so the page is given the figures for
+     what is already in the bag and asks /products/<handle>.js for anything
+     added afterwards (ensureMrp). 0 means no markdown. */
+  var MRP = {};
+  {%- for item in cart.items %}
+  MRP[{{ item.variant_id }}] = {% if item.variant.compare_at_price > item.original_price %}{{ item.variant.compare_at_price }}{% else %}0{% endif %};
+  {%- endfor %}
+
+  function fm(v) { return window.formatMoney(v); }
+
+  /* A markdown only counts when the original is above what the item sells for. */
+  function unitMrp(item) {
+    var m = MRP[item.variant_id];
+    return m && m > item.original_price ? m : 0;
+  }
+
+  /* Mirrors snippets/line-price.liquid. */
+  function priceHTML(item) {
+    var m = unitMrp(item);
+    if (!m) return fm(item.final_line_price);
+    var was = m * item.quantity, save = was - item.final_line_price;
+    return '<span class="cl-was">' + fm(was) + '</span>' +
+           '<span class="cl-now">' + fm(item.final_line_price) + '</span>' +
+           (save > 0 ? '<span class="cl-save">Save ' + Math.round(save * 100 / was) + '%</span>' : '');
+  }
+
+  var mrpPending = false;
+  /* Fetches the original price of anything in the bag the page has not seen,
+     then calls done() so the lines and the summary can be drawn again. */
+  function ensureMrp(cart, done) {
+    var need = (cart.items || []).filter(function (i) { return !(i.variant_id in MRP); });
+    if (!need.length || mrpPending) return;
+    mrpPending = true;
+    var seen = {};
+    Promise.all(need.filter(function (i) {
+      if (seen[i.handle]) return false;
+      seen[i.handle] = true; return true;
+    }).map(function (i) {
+      return fetch('/products/' + encodeURIComponent(i.handle) + '.js', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (p) {
+          if (p && p.variants) p.variants.forEach(function (v) {
+            MRP[v.id] = v.compare_at_price && v.compare_at_price > v.price ? v.compare_at_price : 0;
+          });
+        }).catch(function () {});
+    })).then(function () {
+      need.forEach(function (i) { if (!(i.variant_id in MRP)) MRP[i.variant_id] = 0; });
+      mrpPending = false;
+      done();
+    });
+  }
+
+  /* Mirrors snippets/cart-savings.liquid: the MRP rows and the "You're saving"
+     line, redrawn from the cart after every change. */
+  function paintSavings(cart) {
+    var offer = 0;
+    (cart.items || []).forEach(function (i) {
+      var m = unitMrp(i);
+      if (m) offer += (m - i.original_price) * i.quantity;
+    });
+    var mrp = cart.original_total_price + offer;
+    var saved = offer + (cart.total_discount || 0);
+    var rows = document.getElementById('cartMrpRows');
+    if (rows) rows.innerHTML = offer > 0
+      ? '<div class="co-trow co-mrp"><span>Original price (MRP)</span><s>' + fm(mrp) + '</s></div>' +
+        '<div class="co-trow co-offer"><span><span class="mi" aria-hidden="true">sell</span>Offer savings</span><span>\u2212' + fm(offer) + '</span></div>'
+      : '';
+    var box = document.getElementById('cartSavedBox');
+    if (box) box.innerHTML = saved > 0 && mrp > 0
+      ? '<div class="cart-saved"><span class="mi" aria-hidden="true">sell</span><span>You\u2019re saving <b>' + fm(saved) +
+        '</b> on this order (' + Math.round(saved * 100 / mrp) + '% off MRP)</span></div>'
+      : '';
+  }
+
   /* Mirrors the Liquid above: same filtering, same markup, so a line looks
      identical before and after a quantity change re-renders it. */
   function propsHTML(item) {
@@ -280,7 +357,7 @@
             '<button type="button" class="qty-btn" data-cart-step="1" aria-label="Increase quantity">+</button>' +
           '</div>' +
         '</div>' +
-        '<div class="cl-price" data-line-price>' + window.formatMoney(item.final_line_price) + '</div>' +
+        '<div class="cl-price" data-line-price>' + priceHTML(item) + '</div>' +
         '<button type="button" class="cart-remove" aria-label="Remove" data-cart-remove><span class="mi" aria-hidden="true">close</span></button>' +
       '</div>';
   }
@@ -288,6 +365,11 @@
   /* Everything the summary needs is keyed by id, so the whole page never has to
      be re-fetched just to move a quantity by one. */
   function repaint(cart) {
+    paint(cart);
+    ensureMrp(cart, function () { paint(cart); });
+  }
+
+  function paint(cart) {
     (cart.items || []).forEach(function (item) {
       var row = lines.querySelector('.co-line[data-key="' + item.key + '"]');
       if (!row) { lines.insertAdjacentHTML('beforeend', rowHTML(item)); return; }
@@ -296,7 +378,7 @@
       var num = row.querySelector('.qty-num');
       if (num) num.value = item.quantity;
       var lp = row.querySelector('[data-line-price]');
-      if (lp) lp.textContent = window.formatMoney(item.final_line_price);
+      if (lp) lp.innerHTML = priceHTML(item);
     });
 
     /* Rows the cart no longer contains were removed — drop them. */
@@ -310,6 +392,7 @@
     var tot = document.getElementById('cartTotal');
     if (sub) sub.textContent = window.formatMoney(cart.original_total_price);
     if (tot) tot.textContent = window.formatMoney(cart.total_price);
+    paintSavings(cart);
 
     /* Mirrors snippets/cart-discounts.liquid. A percentage discount is
        re-allocated across the lines on every change, so the amount moves with
