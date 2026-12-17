@@ -9,6 +9,8 @@
     "offerpop": {
       "type": "offer-popup",
       "settings": {
+        "display_mode": "tab",
+        "tab_label": "Up to 60% Off",
         "image": "christmas-offer-popup.webp",
         "image_sm": "christmas-offer-popup-sm.webp",
         "alt": "Make this Christmas a fragrance celebration. Up to 60% off. Shop Christmas offers.",

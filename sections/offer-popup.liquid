@@ -53,7 +53,85 @@
   endif
 -%}
 
-{%- if section.settings.image != blank and op_hide == false -%}
+{%- comment -%}
+  Two ways to show the campaign, chosen in the section settings.
+
+  "tab" (the default) is a small button docked bottom-left, in the corner the
+  WhatsApp float and the chat bubble leave free on the left. It never covers
+  anything and nobody has to dismiss it to carry on: the shopper taps it when
+  they want the offer. This replaced the full-screen modal because the modal
+  opened over the order summary on /cart and over collection pages, and the
+  most-clicked element in checkout sessions was its Close button.
+
+  "popup" is the original modal, kept for the next campaign that really needs
+  to stop the page. Either way, nothing here ever shows on the cart, checkout
+  or account pages -- see the check at the top of each script.
+{%- endcomment -%}
+{%- assign op_mode = section.settings.display_mode | default: 'tab' -%}
+
+{%- if op_mode == 'tab' and section.settings.link != blank and op_hide == false -%}
+  <div class="op-tab" id="offerTab" hidden
+       data-starts="{{ section.settings.starts_at | escape }}"
+       data-ends="{{ section.settings.ends_at | escape }}">
+    <a class="op-tab-go" href="{{ section.settings.link }}" id="offerTabLink"
+       title="{{ section.settings.alt | escape }}">
+      <span class="mi op-tab-ic" aria-hidden="true">redeem</span>
+      <span class="op-tab-txt">{{ section.settings.tab_label | default: 'Special offers' | escape }}</span>
+    </a>
+    <button type="button" class="op-tab-x" id="offerTabClose" aria-label="Hide this offer for now">
+      <span class="mi" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var tab = document.getElementById('offerTab');
+      if (!tab) return;
+
+      /* Not where someone is paying, and not where they are signing in. The
+         path is matched by segment so a language prefix (/en-ae/cart) does not
+         get round it. */
+      if (/\/(cart|checkouts?|account)(\/|$)/.test(location.pathname)) return;
+
+      /* The window, decided here for the same reason the popup decides it
+         here: the page cache would otherwise bake the answer in. A date that
+         cannot be read is no bound, which fails towards showing it. */
+      var d = tab.dataset, now = Date.now();
+      var from = d.starts ? Date.parse(d.starts) : NaN;
+      var to   = d.ends   ? Date.parse(d.ends)   : NaN;
+      if (!isNaN(from) && now < from) return;
+      if (!isNaN(to)   && now >= to)  return;
+
+      /* Hidden for the rest of the visit once closed -- sessionStorage, so a
+         new tab or a later visit shows it again. If storage is blocked the
+         button simply shows on every page, which is harmless. */
+      var KEY = 'tfs:offerTab:v1';
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+
+      var root = document.documentElement;
+
+      function show() {
+        tab.hidden = false;
+        /* Lets the welcome and review cards step up out of this corner. */
+        root.classList.add('has-offer-tab');
+        void tab.offsetWidth;                 // so the entrance runs from its start value
+        tab.classList.add('is-up');
+      }
+
+      document.getElementById('offerTabClose').addEventListener('click', function () {
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        tab.classList.remove('is-up');
+        root.classList.remove('has-offer-tab');
+        setTimeout(function () { tab.hidden = true; }, 260);
+      });
+
+      /* A beat after load, so it is never part of the first paint. */
+      setTimeout(show, 1200);
+    })();
+  </script>
+{%- endif -%}
+
+{%- if op_mode == 'popup' and section.settings.image != blank and op_hide == false -%}
   <div class="tfs-overlay op-overlay" id="offerPop" hidden
        role="dialog" aria-modal="true" aria-hidden="true"
        aria-label="{{ section.settings.alt | escape }}"
@@ -92,6 +170,11 @@
     (function () {
       var pop = document.getElementById('offerPop');
       if (!pop) return;
+
+      /* Never over the order summary, the payment steps or the account pages.
+         This is the rule the welcome popup already had; the campaign popup was
+         missing it, and it opened on /cart. */
+      if (/\/(cart|checkouts?|account)(\/|$)/.test(location.pathname)) return;
 
       var d       = pop.dataset;
       var KEY     = 'tfs:offerPop:v3';
@@ -233,9 +316,27 @@
   "name": "Offer popup",
   "settings": [
     {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Show as",
+      "options": [
+        { "value": "tab", "label": "Corner button (bottom-left)" },
+        { "value": "popup", "label": "Full-screen popup" }
+      ],
+      "default": "tab",
+      "info": "The button never covers the page. Either way it is never shown on the cart, checkout or account pages."
+    },
+    {
+      "type": "text",
+      "id": "tab_label",
+      "label": "Button text",
+      "default": "Special offers",
+      "info": "Corner button only. Keep it short, e.g. Up to 60% Off."
+    },
+    {
       "type": "text",
       "id": "image",
-      "label": "Image (theme asset filename)"
+      "label": "Popup image (theme asset filename)"
     },
     {
       "type": "text",
