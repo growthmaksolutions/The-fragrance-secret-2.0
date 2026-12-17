@@ -1,0 +1,207 @@
+{%- comment -%}
+  Christmas effects: Santa's sleigh flies across the screen once per visit, and
+  light snow falls inside the dark banners at the top of the home page and the
+  collection pages. Switched on and dated in Theme settings > Christmas effects.
+
+  Built so it cannot cost a sale:
+  - Nothing here can be clicked or tapped. Every layer is pointer-events:none,
+    so it never sits between a shopper and a button.
+  - Nothing moves the layout. The sleigh is position:fixed and the snow is
+    absolute inside a banner that already clips, so there is no layout shift.
+  - It never runs on the buying path: not on product, cart, checkout or account
+    pages. The sleigh also waits for a later page if the visit starts there.
+  - The sleigh flies once per visit, starts four seconds after the page has
+    finished loading, and only when the tab is visible and no drawer or dialog
+    is open. It is never part of the first paint.
+  - Snow stays inside the banner, behind the headline and buttons, and pauses
+    while the banner is scrolled out of view.
+  - Shoppers who ask their device for reduced motion, or for data saving, see
+    none of it.
+  - The SVG sits in a <template>, which the browser does not lay out or draw
+    until the script clones it.
+
+  The dates are read by the script rather than Liquid, for the same reason the
+  offer popup does it: a cached page would otherwise keep the decision.
+{%- endcomment -%}
+{%- if settings.festive_fx_enabled -%}
+  <div id="tfsFx" hidden
+       data-starts="{{ settings.festive_fx_starts | escape }}"
+       data-ends="{{ settings.festive_fx_ends | escape }}"
+       data-santa="{{ settings.festive_fx_santa }}"
+       data-snow="{{ settings.festive_fx_snow }}"></div>
+
+  <template id="tfsFxSanta">
+    <div class="fx-santa" aria-hidden="true"><div class="fx-santa-bob">
+      <svg class="fx-santa-svg" viewBox="-150 0 450 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="fxGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6dc8c"/><stop offset=".55" stop-color="#d4ad4f"/><stop offset="1" stop-color="#94701f"/>
+          </linearGradient>
+          <linearGradient id="fxRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9403f"/><stop offset="1" stop-color="#981b1f"/>
+          </linearGradient>
+          <linearGradient id="fxDeer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9955a"/><stop offset="1" stop-color="#8c5c27"/>
+          </linearGradient>
+          <linearGradient id="fxTrail" x1="-150" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f3d483" stop-opacity="0"/><stop offset="1" stop-color="#f3d483" stop-opacity=".75"/>
+          </linearGradient>
+          <path id="fxStar" d="M0-5 1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z"/>
+        </defs>
+
+        <!-- gold-dust trail -->
+        <path d="M-150 80Q-70 72 40 70L40 86Q-70 86-150 81Z" fill="url(#fxTrail)"/>
+        <g fill="#fbe6a6">
+          <use href="#fxStar" class="fx-tw" transform="translate(-14 68)"/>
+          <use href="#fxStar" class="fx-tw" transform="translate(-36 88) scale(.75)" style="animation-delay:-.4s"/>
+          <use href="#fxStar" class="fx-tw" transform="translate(-60 72) scale(.9)" style="animation-delay:-.8s"/>
+          <use href="#fxStar" class="fx-tw" transform="translate(-84 84) scale(.6)" style="animation-delay:-.2s"/>
+          <use href="#fxStar" class="fx-tw" transform="translate(-108 74) scale(.7)" style="animation-delay:-.6s"/>
+          <use href="#fxStar" class="fx-tw" transform="translate(-132 82) scale(.5)" style="animation-delay:-1s"/>
+        </g>
+
+        <!-- gift sack -->
+        <path d="M18 50C14 36 24 28 34 30 42 28 50 36 46 50Z" fill="#8a5a2b" stroke="#5a3a12" stroke-width=".8"/>
+        <rect x="24" y="20" width="13" height="11" rx="1.5" fill="url(#fxRed)"/>
+        <path d="M30.5 20v11M24 25.5h13" stroke="#f3d483" stroke-width="1.6"/>
+        <rect x="37" y="24" width="10" height="9" rx="1.5" fill="#2f6b4a"/>
+        <path d="M42 24v9" stroke="#f3d483" stroke-width="1.4"/>
+
+        <!-- Santa -->
+        <path d="M54 68C52 50 60 40 72 40S90 50 88 68Z" fill="url(#fxRed)"/>
+        <rect x="55" y="57" width="32" height="4" fill="#2a1a0c"/>
+        <rect x="68" y="56.2" width="6" height="5.6" rx="1" fill="none" stroke="#f3d483" stroke-width="1.2"/>
+        <path d="M84 50C91 50 97 48 103 45" stroke="url(#fxRed)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <circle cx="104" cy="44.5" r="2.8" fill="#2a1a0c"/>
+        <circle cx="74" cy="33" r="6.8" fill="#f2cfae"/>
+        <path d="M66.5 33C66 46 82.5 46 81.5 33 78.5 37 69.5 37 66.5 33Z" fill="#fff6df"/>
+        <circle cx="77.2" cy="31.6" r="1" fill="#3a2a1a"/>
+        <path d="M66 29C68 20 76 15 84 17 89 18 92 23 94 29 90 25.5 86 25.5 83 27.5Z" fill="url(#fxRed)"/>
+        <rect x="64.6" y="26.4" width="19.5" height="4.4" rx="2.2" fill="#fff6df"/>
+        <circle cx="94.6" cy="29.6" r="2.8" fill="#fff6df"/>
+
+        <!-- sleigh -->
+        <path d="M12 46C8 68 22 84 46 84H98C113 84 121 74 123 61 124 53 116 51 112 58 108 66 103 70 94 70H52C40 70 31 61 29 46Z" fill="url(#fxGold)" stroke="#6b4f10" stroke-width="1"/>
+        <path d="M38 78C58 74 80 75 104 78" stroke="#8a6516" stroke-width="1.1" fill="none"/>
+        <path d="M5 98H105C117 98 125 92 127 84 128 78 122 77 120 81" stroke="url(#fxGold)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <path d="M34 84V98M88 84V98" stroke="#c9a84c" stroke-width="2.6"/>
+
+        <!-- reins -->
+        <path d="M104 44.5C134 44 152 54 186 60M186 60C212 56 232 51 264 48" stroke="#e0b852" stroke-width="1.3" fill="none"/>
+
+        <!-- reindeer 1 -->
+        <g transform="translate(170 64)">
+          <g class="fx-leg fx-leg-b" stroke="#6e4818" stroke-width="2.6" stroke-linecap="round"><path d="M-13 4-21 16M-9 5-13 18"/></g>
+          <g class="fx-leg fx-leg-f" stroke="#6e4818" stroke-width="2.6" stroke-linecap="round"><path d="M9 5 13 18M12 4 20 15"/></g>
+          <path d="M-17-3-22-7" stroke="#8c5c27" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse rx="17" ry="8" fill="url(#fxDeer)" stroke="#5a3a12" stroke-width=".8"/>
+          <path d="M9-3C13-10 16-14 19-18L25-15C22-10 18-4 15 1Z" fill="url(#fxDeer)"/>
+          <path d="M19-20C21-24 28-24 31-19 32-16 29-14 25-14 22-14 19-16 19-20Z" fill="url(#fxDeer)" stroke="#5a3a12" stroke-width=".6"/>
+          <circle cx="31.4" cy="-18.6" r="1.5" fill="#2a1a0c"/>
+          <path d="M21-22 17-25" stroke="#8c5c27" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22-23 20-31M20-31 16.5-34M20-31 23-35.5M24.5-23 26-30.5M26-30.5 29.5-33" stroke="#ecd086" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M12-6C15-4 17-1 16 2" stroke="#c32f33" stroke-width="2.2" fill="none"/>
+          <circle cx="16" cy="3.4" r="1.8" fill="#f3d483"/>
+        </g>
+
+        <!-- reindeer 2 (lead, red nose) -->
+        <g transform="translate(248 52)">
+          <g class="fx-leg fx-leg-b" stroke="#6e4818" stroke-width="2.6" stroke-linecap="round" style="animation-delay:-.12s"><path d="M-13 4-21 16M-9 5-13 18"/></g>
+          <g class="fx-leg fx-leg-f" stroke="#6e4818" stroke-width="2.6" stroke-linecap="round" style="animation-delay:-.12s"><path d="M9 5 13 18M12 4 20 15"/></g>
+          <path d="M-17-3-22-7" stroke="#8c5c27" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse rx="17" ry="8" fill="url(#fxDeer)" stroke="#5a3a12" stroke-width=".8"/>
+          <path d="M9-3C13-10 16-14 19-18L25-15C22-10 18-4 15 1Z" fill="url(#fxDeer)"/>
+          <path d="M19-20C21-24 28-24 31-19 32-16 29-14 25-14 22-14 19-16 19-20Z" fill="url(#fxDeer)" stroke="#5a3a12" stroke-width=".6"/>
+          <circle class="fx-nose" cx="32" cy="-18.6" r="5.5" fill="#ff5a4e" opacity=".35"/>
+          <circle cx="32" cy="-18.6" r="2.3" fill="#ff3b30"/>
+          <path d="M21-22 17-25" stroke="#8c5c27" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22-23 20-31M20-31 16.5-34M20-31 23-35.5M24.5-23 26-30.5M26-30.5 29.5-33" stroke="#ecd086" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M12-6C15-4 17-1 16 2" stroke="#c32f33" stroke-width="2.2" fill="none"/>
+          <circle cx="16" cy="3.4" r="1.8" fill="#f3d483"/>
+        </g>
+      </svg>
+    </div></div>
+  </template>
+
+  <script>
+    (function () {
+      var cfg = document.getElementById('tfsFx');
+      if (!cfg) return;
+      var d = cfg.dataset, now = Date.now();
+      var from = d.starts ? Date.parse(d.starts) : NaN;
+      var to   = d.ends   ? Date.parse(d.ends)   : NaN;
+      if (!isNaN(from) && now < from) return;
+      if (!isNaN(to)   && now >= to)  return;
+
+      /* Never on the buying path. Matched by path segment, so a language
+         prefix (/en-ae/cart) does not get round it. */
+      if (/\/(products|cart|checkouts?|account)(\/|$)/.test(location.pathname)) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var conn = navigator.connection;
+      if (conn && conn.saveData) return;
+
+      if (d.snow === 'true') snow();
+      if (d.santa === 'true') santa();
+
+      function snow() {
+        var heroes = document.querySelectorAll('.hero, .page-hero');
+        if (!heroes.length) return;
+        var io = 'IntersectionObserver' in window
+          ? new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) { e.target.classList.toggle('fx-paused', !e.isIntersecting); });
+            })
+          : null;
+        for (var i = 0; i < heroes.length && i < 2; i++) {
+          var s = document.createElement('div');
+          s.className = 'fx-snow';
+          s.setAttribute('aria-hidden', 'true');
+          s.innerHTML = '<i></i><i></i>';
+          heroes[i].appendChild(s);
+          if (io) io.observe(s);
+        }
+      }
+
+      function santa() {
+        var KEY = 'tfs:fxSanta:v1';
+        /* If the visit cannot be remembered, do not fly at all: a sleigh on
+           every page view is the one way this could become a nuisance. */
+        try { if (sessionStorage.getItem(KEY)) return; } catch (e) { return; }
+        var tpl = document.getElementById('tfsFxSanta');
+        if (!tpl || !tpl.content) return;
+
+        function fly() {
+          if (document.visibilityState !== 'visible') {
+            document.addEventListener('visibilitychange', function back() {
+              if (document.visibilityState !== 'visible') return;
+              document.removeEventListener('visibilitychange', back);
+              setTimeout(fly, 1500);
+            });
+            return;
+          }
+          /* A drawer, the menu or a dialog has the page locked: wait. */
+          if (document.body.style.overflow === 'hidden') { setTimeout(fly, 4000); return; }
+
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          var node = tpl.content.firstElementChild.cloneNode(true);
+          document.body.appendChild(node);
+          node.addEventListener('animationend', function (e) {
+            if (e.target === node && node.parentNode) node.parentNode.removeChild(node);
+          });
+          setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 16000);
+        }
+
+        var wait = parseInt(d.santaDelay, 10);
+        if (isNaN(wait)) wait = 4000;
+        function arm() {
+          setTimeout(function () {
+            if (window.requestIdleCallback) window.requestIdleCallback(fly, { timeout: 2000 });
+            else fly();
+          }, wait);
+        }
+        if (document.readyState === 'complete') arm();
+        else window.addEventListener('load', arm, { once: true });
+      }
+    })();
+  </script>
+{%- endif -%}

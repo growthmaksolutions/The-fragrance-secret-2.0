@@ -511,5 +511,48 @@
         "info": "Exclusive. 2026-12-09T00:00:00+04:00 means the notice is gone at midnight on the 9th."
       }
     ]
+  },
+  {
+    "name": "Christmas effects",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Santa's sleigh flies across the screen once per visit, and light snow falls in the dark banners at the top of the home page and collection pages. Neither can be clicked, neither moves the page, and neither runs on product, cart, checkout or account pages. Shoppers whose device asks for reduced motion or data saving see none of it."
+      },
+      {
+        "type": "checkbox",
+        "id": "festive_fx_enabled",
+        "label": "Show Christmas effects",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "festive_fx_santa",
+        "label": "Santa's sleigh (once per visit)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "festive_fx_snow",
+        "label": "Snow in the top banners",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "When it shows"
+      },
+      {
+        "type": "text",
+        "id": "festive_fx_starts",
+        "label": "Starts",
+        "info": "ISO with offset, e.g. 2026-12-15T00:00:00+04:00. Blank = as soon as it is switched on."
+      },
+      {
+        "type": "text",
+        "id": "festive_fx_ends",
+        "label": "Ends",
+        "info": "Exclusive. 2026-12-26T00:00:00+04:00 means it stops at midnight going into 26 December."
+      }
+    ]
   }
 ]

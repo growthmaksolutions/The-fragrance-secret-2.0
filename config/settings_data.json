@@ -88,6 +88,11 @@
     "delay_notice_text": "",
     "delay_notice_starts_at": "",
     "delay_notice_ends_at": "",
+    "festive_fx_enabled": true,
+    "festive_fx_santa": true,
+    "festive_fx_snow": true,
+    "festive_fx_starts": "",
+    "festive_fx_ends": "2026-12-26T00:00:00+04:00",
     "welcome_offer_exclude_tag": "christmas-offer",
     "welcome_offer_exclude_label": "Christmas offer items"
   },

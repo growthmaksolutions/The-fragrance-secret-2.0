@@ -245,6 +245,8 @@
     group get a generated composite id that cannot be requested that way.
   {%- endcomment -%}
   {% section 'cart-drawer' %}
+  {%- comment -%} Christmas sleigh and banner snow, when switched on in Theme settings. {%- endcomment -%}
+  {% render 'festive-fx' %}
 
   {{ 'app.js' | asset_url | script_tag }}
   {{ 'collections.js' | asset_url | script_tag }}

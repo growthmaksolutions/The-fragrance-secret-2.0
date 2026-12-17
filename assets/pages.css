@@ -2263,6 +2263,90 @@ body:has(.sticky-atc.is-visible) .op-tab { bottom: calc(88px + env(safe-area-ins
   .op-tab { transition: none; transform: none; }
 }
 
+/* ── Christmas effects ──────────────────────────────────────────────────
+   Santa's sleigh and banner snow, from snippets/festive-fx.liquid, which has
+   the rules that keep them out of the way of buying. Everything here is
+   transform and opacity only, so the browser moves it on the GPU without
+   recalculating the page, and nothing in it can take a tap. */
+.fx-santa {
+  position: fixed; left: 0; top: clamp(110px, 18vh, 190px); z-index: 880;
+  width: 340px; pointer-events: none; will-change: transform;
+  animation: fxFly 11s linear forwards;
+}
+.fx-santa-bob { animation: fxBob 1.2s ease-in-out infinite alternate; }
+.fx-santa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes fxFly {
+  0%   { transform: translate3d(-100%, 46px, 0) rotate(-3deg); }
+  50%  { transform: translate3d(calc(50vw - 50%), 0, 0) rotate(-1deg); }
+  100% { transform: translate3d(100vw, -40px, 0) rotate(-4deg); }
+}
+@keyframes fxBob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
+/* Galloping legs and a twinkling trail. The legs rotate from the hip; the
+   trail stars only change opacity, because they are placed with a transform
+   attribute that a CSS transform would overwrite. */
+.fx-leg { transform-box: fill-box; transform-origin: 50% 0; animation: fxGalF .5s ease-in-out infinite alternate; }
+.fx-leg-b { animation-name: fxGalB; }
+@keyframes fxGalF { from { transform: rotate(-20deg); } to { transform: rotate(18deg); } }
+@keyframes fxGalB { from { transform: rotate(18deg); } to { transform: rotate(-20deg); } }
+.fx-tw, .fx-nose { animation: fxTw 1.1s ease-in-out infinite alternate; }
+.fx-nose { animation-duration: .8s; }
+@keyframes fxTw { from { opacity: .25; } to { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .fx-santa { width: 230px; top: clamp(120px, 22vh, 200px); animation-duration: 8s; }
+}
+
+/* Snow. Two tiled layers of white dots falling at different speeds, inside the
+   banner (which already clips) and under its text (the copy sits at z-index 2).
+   Each layer travels exactly a whole number of tiles per loop, so the loop has
+   no visible jump. The sway is on the wrapper, which is wider than the banner
+   so its edges never show. */
+.fx-snow {
+  position: absolute; top: 0; bottom: 0; left: -24px; right: -24px; z-index: 1;
+  pointer-events: none; overflow: hidden;
+  animation: fxSway 7s ease-in-out infinite alternate;
+}
+.fx-snow i {
+  position: absolute; left: 0; right: 0; top: -520px; height: calc(100% + 520px);
+  will-change: transform; animation: fxFall 22s linear infinite;
+  background-size: 260px 260px; opacity: .8;
+  background-image:
+    radial-gradient(circle at 22px 30px, rgba(255,255,255,.95) 2px, transparent 2.6px),
+    radial-gradient(circle at 120px 12px, rgba(255,255,255,.9) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 200px 70px, rgba(255,255,255,.95) 2.4px, transparent 3px),
+    radial-gradient(circle at 70px 110px, rgba(255,255,255,.85) 1.4px, transparent 2px),
+    radial-gradient(circle at 160px 150px, rgba(255,255,255,.95) 2px, transparent 2.6px),
+    radial-gradient(circle at 236px 190px, rgba(255,255,255,.85) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 40px 200px, rgba(255,255,255,.95) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 110px 236px, rgba(255,255,255,.85) 1.4px, transparent 2px),
+    radial-gradient(circle at 190px 244px, rgba(255,255,255,.9) 1.8px, transparent 2.4px);
+}
+.fx-snow i + i {
+  top: -540px; height: calc(100% + 540px);
+  animation-name: fxFall2; animation-duration: 32s;
+  background-size: 180px 180px; opacity: .55;
+  background-image:
+    radial-gradient(circle at 14px 20px, #fff 1.1px, transparent 1.6px),
+    radial-gradient(circle at 96px 48px, #fff 1.3px, transparent 1.8px),
+    radial-gradient(circle at 150px 16px, #fff 1px, transparent 1.5px),
+    radial-gradient(circle at 54px 96px, #fff 1.2px, transparent 1.7px),
+    radial-gradient(circle at 130px 120px, #fff 1.1px, transparent 1.6px),
+    radial-gradient(circle at 30px 160px, #fff 1.3px, transparent 1.8px),
+    radial-gradient(circle at 168px 168px, #fff 1px, transparent 1.5px);
+}
+@keyframes fxFall  { to { transform: translate3d(0, 520px, 0); } }
+@keyframes fxFall2 { to { transform: translate3d(0, 540px, 0); } }
+@keyframes fxSway  { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+.fx-snow.fx-paused, .fx-snow.fx-paused i { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-santa, .fx-snow { display: none !important; }
+}
+@media print {
+  .fx-santa, .fx-snow { display: none !important; }
+}
+
 /* The intro picture when it links somewhere. The figure already clips and
    rounds, so the anchor only needs to fill it and take a focus ring. */
 .coll-intro-figure-link { display: block; line-height: 0; }
