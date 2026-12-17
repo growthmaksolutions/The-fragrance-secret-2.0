@@ -1,0 +1,144 @@
+{
+ "note": "Set custom.free_shipping back to true on these products and restore the Hudson Valley SEO description to undo.",
+ "flag_was_true": [
+  {
+   "id": "gid://shopify/Product/7478570778737",
+   "handle": "dove-oil-ib",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478571892849",
+   "handle": "dove-oil-tlt",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478575071345",
+   "handle": "hudson-valley-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478576808049",
+   "handle": "imperial-valley-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478580805745",
+   "handle": "maryam-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478636839025",
+   "handle": "musk-powder-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478674030705",
+   "handle": "musk-tahara-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478712205425",
+   "handle": "splendor-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478742745201",
+   "handle": "suellen-sensual-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7478787276913",
+   "handle": "white-oud-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485539352689",
+   "handle": "perfume-oil-inspired-by-amir-al-oud-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485540925553",
+   "handle": "perfume-oil-inspired-by-asad-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485564551281",
+   "handle": "perfume-oil-inspired-by-ameerat-al-arab-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485565075569",
+   "handle": "perfume-oil-inspired-by-angels-share-kilian-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485569958001",
+   "handle": "perfume-oil-inspired-by-baccarat-rough-aj-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485573890161",
+   "handle": "perfume-oil-inspired-by-bade-al-oud-honour-glory-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7485577592945",
+   "handle": "perfume-oil-inspired-by-bling-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7486314414193",
+   "handle": "perfume-oil-inspired-by-marj-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7486375460977",
+   "handle": "perfume-oil-inspired-by-armani-si-alcohol-free-concentrated-oil",
+   "status": "DRAFT",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7487328616561",
+   "handle": "perfume-oil-inspired-by-bloom-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7487521095793",
+   "handle": "perfume-oil-inspired-by-black-opium-alcohol-free-concentrated-oil",
+   "status": "ACTIVE",
+   "flag": "true"
+  },
+  {
+   "id": "gid://shopify/Product/7600679518321",
+   "handle": "fragrance-secrets-perfume-oil-inspired-by-afnan-9-pm-rebel-100g-250g-500g-1kg",
+   "status": "ACTIVE",
+   "flag": "true"
+  }
+ ],
+ "hudson_seo_before": {
+  "id": "gid://shopify/Product/7478575071345",
+  "seo": {
+   "title": "The Fragrance Secrets Perfume Oil - Inspired by Hudson Valley Oil ",
+   "description": "Shop now with free delivery | The Fragrance Secrets Perfume Oil - Inspired by Hudson Valley Perfume Oil "
+  }
+ }
+}
