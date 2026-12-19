@@ -1,7 +1,7 @@
 # TFS Same-Day Cutoff
 
 One Shopify Function that hides the same-day shipping rate once the store's
-local clock passes 17:00.
+local clock passes 09:30 (17:00 until 19 Dec 2026).
 
 ## Why this exists rather than a scheduled job
 
@@ -19,9 +19,9 @@ first in any paid app that claims to do this.
 
 ## What it does
 
-Target `cart.delivery-options.transform.run`. After 17:00 store time, any
-delivery option whose title contains "same-day" is hidden. Before 17:00,
-nothing is touched.
+Target `cart.delivery-options.transform.run`. After 09:30 store time, any
+delivery option whose title contains "same-day" is hidden. Before 09:30,
+nothing is touched. The store clock is Asia/Yerevan (UTC+4, the same as Dubai).
 
 Two deliberate refusals to act:
 
@@ -56,12 +56,25 @@ activated there — deploying alone has no effect on checkout.
 The time lives in `src/run.graphql`:
 
 ```graphql
-timeAfter(time: "17:00:00")
+timeAfter(time: "09:30:00")
 ```
 
 It has to be a literal. An input query is static, so it cannot read the time
-from a metafield and pass it in. Changing 17:00 to another hour means editing that
-line and running `shopify app deploy` again.
+from a metafield and pass it in. Changing the cutoff means editing that
+line and running `shopify app deploy` again. Also update the extension `name`
+in `shopify.extension.toml`, the "(Order before …)" text in the rate's name
+(`scripts/set-same-day-cutoff.py`) and the FAQ answer in `sections/page-faqs.liquid`.
+
+**Do not switch the checkout rule off.** The store is on the Shopify plan, not
+Plus, and Shopify only lets Plus stores activate functions from a custom app.
+The rule that is already on keeps running (a deploy updates it in place), but
+`deliveryCustomizationUpdate` refuses any save that has `enabled: true`, with "Shop
+must be on a Shopify Plus plan to activate functions from a custom app". The
+same refusal means a rule switched off could not be switched back on. That is
+why the rule's title still says "hide after 10:00": renaming it was refused on
+19 Dec 2026. That save also sent `enabled: true`; a title-only save was not
+tried, so as not to risk the rule's state for a label that has no effect on what
+the function does.
 
 This is the one place a paid app is genuinely better: Shipy and similar let a
 merchant change the cutoff in a settings screen. Worth knowing before choosing
@@ -79,7 +92,7 @@ title, "Same-day delivery — order before 10 AM", matches.
 
 ## What this does not do
 
-Hiding the rate after 17:00 is the whole scope. Restricting same-day to paid
+Hiding the rate after the cutoff is the whole scope. Restricting same-day to paid
 orders only is a separate concern and belongs to Payflow, which is already
 installed: hide COD when the delivery method is the same-day rate. Payment
 methods are chosen after shipping at checkout, so that rule can see which rate
