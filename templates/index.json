@@ -321,6 +321,22 @@
             "answer": "Yes. The Fragrance Secrets delivers perfumes across the UAE and also offers international shipping to the USA and Canada. Customers can shop designer, Arabic and luxury perfumes online with reliable delivery and a seamless shopping experience. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
           }
         },
+        "brand_assaf": {
+          "type": "brand",
+          "settings": {
+            "handle": "assaf",
+            "eyebrow": "Shop the House",
+            "heading": "Assaf <em>Perfumes</em>",
+            "sub": "The Assaf range, from Frankel and Wild Colt to Glitch and Miss Gris.",
+            "count": 4,
+            "products": [
+              "assaf-glitch-eau-de-parfum-150ml-assaf-fragrance-secrets",
+              "assaf-wild-colt-eau-de-parfum-200ml-assaf-fragrance-secrets",
+              "assaf-miss-gris-eau-de-parfum-100ml-for-women",
+              "assaf-frankel-ascot-edp-200ml-unisex"
+            ]
+          }
+        },
         "brand_alezz_oud": {
           "type": "brand",
           "settings": {
@@ -450,6 +466,7 @@
       },
       "block_order": [
         "featured_product",
+        "brand_assaf",
         "brand_alezz_oud",
         "brand_ahmed_al_maghribi",
         "brand_ibrahim_al_qurashi",

@@ -1,0 +1,15 @@
+{
+ "rates": [
+  {
+   "profile": "gid://shopify/DeliveryProfile/85454913649",
+   "pname": "General profile",
+   "group": "gid://shopify/DeliveryLocationGroup/86529835121",
+   "zone": "gid://shopify/DeliveryZone/320982220913",
+   "zname": "Dubai",
+   "method": "gid://shopify/DeliveryMethodDefinition/929259749489",
+   "name": "Same-day delivery (Order before 5 PM)",
+   "active": true,
+   "price": "30.0"
+  }
+ ]
+}
