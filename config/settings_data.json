@@ -20,7 +20,7 @@
     "shipping_flat_rate": "12",
     "returns_window_days": "2",
     "delivery_zones": "",
-    "welcome_offer_enabled": true,
+    "welcome_offer_enabled": false,
     "welcome_offer_code": "WELCOME10",
     "welcome_offer_kind": "amount",
     "welcome_offer_percent": "5",
