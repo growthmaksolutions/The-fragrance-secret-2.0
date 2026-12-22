@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "hero_eyebrow": "By Brand",
+        "hero_heading": "Fairydale <em>Perfumes</em>",
+        "hero_image_alt": "Fairydale perfumes at The Fragrance Secrets UAE",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands",
+        "hero_bg_image": "fairydale-hero.webp",
+        "hero_bg_image_sm": "fairydale-hero-sm.webp",
+        "show_hero_description": false,
+        "show_trust_band": false,
+        "show_reviews": false,
+        "show_why_rotator": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
