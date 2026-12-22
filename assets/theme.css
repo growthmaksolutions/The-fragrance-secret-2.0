@@ -1414,6 +1414,23 @@
       .hub-children { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
     }
 
+    /* "Tiles per row: 3" in the hub hero (the four Shop by hubs): three
+       across from desktop down to tablet, so each tile is about 400px and the
+       artwork reads, then the usual two on phones. The label grows with the
+       tile so it doesn't look stranded in the corner. */
+    .hub-children.three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+    .hub-children.three-up .moment-tile span { font-size: 1.2rem; padding: 0 18px 16px }
+
+    @media (max-width: 900px) {
+      .hub-children.three-up { gap: 12px }
+      .hub-children.three-up .moment-tile span { font-size: 1rem; padding: 0 12px 11px }
+    }
+
+    @media (max-width: 600px) {
+      .hub-children.three-up { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+      .hub-children.three-up .moment-tile span { font-size: .95rem }
+    }
+
     /* No collection carries an image yet, so tiles fall back to the first
        product photo and, failing that, to this gradient — imageless tiles
        still read as deliberate rather than broken. */

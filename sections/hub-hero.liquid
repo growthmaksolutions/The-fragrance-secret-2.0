@@ -75,7 +75,16 @@
       .moment-tile's gradient, which is the same fallback the home page relies
       on — the tile still reads as deliberate rather than broken.
     {%- endcomment -%}
-    <div class="hub-children fade-up">
+    {%- liquid
+      assign three_up = false
+      if section.settings.tiles_per_row == '3'
+        assign three_up = true
+        assign tile_sizes = '(max-width: 600px) 46vw, 30vw'
+      else
+        assign tile_sizes = '(max-width: 600px) 46vw, (max-width: 1200px) 30vw, 18vw'
+      endif
+    -%}
+    <div class="hub-children{% if three_up %} three-up{% endif %} fade-up">
       {%- for block in child_blocks -%}
         {%- liquid
           assign child_coll = nil
@@ -90,13 +99,13 @@
             <img src="{{ block.settings.image_asset | asset_url }}"
                  {%- if block.settings.image_asset_sm != blank %}
                  srcset="{{ block.settings.image_asset_sm | asset_url }} 400w, {{ block.settings.image_asset | asset_url }} 800w"
-                 sizes="(max-width: 600px) 46vw, (max-width: 1200px) 30vw, 18vw"
+                 sizes="{{ tile_sizes }}"
                  {%- endif %}
                  alt="{{ block.settings.label | escape }}" loading="lazy" width="800" height="800">
           {%- elsif child_img -%}
             <img src="{{ child_img | image_url: width: 800 }}"
                  srcset="{{ child_img | image_url: width: 400 }} 400w, {{ child_img | image_url: width: 800 }} 800w"
-                 sizes="(max-width: 600px) 46vw, (max-width: 1200px) 30vw, 18vw"
+                 sizes="{{ tile_sizes }}"
                  alt="{{ block.settings.label | escape }}" loading="lazy">
           {%- endif -%}
           <span>{{ block.settings.label }}</span>
@@ -182,6 +191,17 @@
       "type": "textarea",
       "id": "children_sub",
       "label": "Intro paragraph"
+    },
+    {
+      "type": "select",
+      "id": "tiles_per_row",
+      "label": "Tiles per row on desktop",
+      "options": [
+        { "value": "3", "label": "3 (larger tiles)" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "5",
+      "info": "Phones always show 2 per row."
     }
   ],
   "blocks": [
