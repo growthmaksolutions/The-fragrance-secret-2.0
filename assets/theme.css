@@ -1944,6 +1944,26 @@
       padding: 16px 2px 4px
     }
 
+    /* Prices on one line across a row. Titles run to two or three lines and
+       the price used to sit wherever the title ended. The grid already makes
+       every card in a row the same height; the card is a column, the info
+       block takes the height left under the image, and the price takes the
+       spare space above itself, so it always lands at the bottom. */
+    .prod-card {
+      display: flex;
+      flex-direction: column
+    }
+
+    .prod-card>.prod-info {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column
+    }
+
+    .prod-card .prod-price {
+      margin-top: auto
+    }
+
     .prod-brand {
       font-size: .66rem;
       letter-spacing: .12em;
