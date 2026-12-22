@@ -306,6 +306,13 @@
       },
       {
         "type": "checkbox",
+        "id": "welcome_offer_product_line",
+        "label": "Show the offer on product pages",
+        "default": true,
+        "info": "The \"Claim … Off\" line among the trust points under Add to cart. Untick to keep the offer to the membership band, sign-up and the account."
+      },
+      {
+        "type": "checkbox",
         "id": "welcome_offer_excludes_shipping",
         "label": "Welcome discount replaces free delivery",
         "default": false,

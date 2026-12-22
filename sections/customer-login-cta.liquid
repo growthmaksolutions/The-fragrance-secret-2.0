@@ -12,6 +12,13 @@
 
 {%- liquid
   assign hide = false
+
+  # Off for a whole period, e.g. a sale the welcome discount cannot be used
+  # with. Hides both faces of the band, the offer one and the plain join one.
+  if section.settings.show_band == false
+    assign hide = true
+  endif
+
   if section.settings.hide_on_paths != blank
     assign hide_paths = section.settings.hide_on_paths | split: ','
     # The page itself and anything under it. An offer page's discount chips
@@ -35,11 +42,24 @@
   {% render 'member-band' %}
 {%- endunless -%}
 
+{%- comment -%}
+  While the band is switched off, its place above the footer carries the
+  "Why Choose The Fragrance Secrets" cards instead. The home page and the
+  product pages already show those cards further up, so not twice there.
+{%- endcomment -%}
+{%- if section.settings.show_band == false -%}
+  {%- unless template.name == 'index' or template.name == 'product' -%}
+    {% render 'why-choose' %}
+  {%- endunless -%}
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Membership band",
   "settings": [
     { "type": "paragraph", "content": "Shows the welcome-discount band above the footer. It follows the offer: guests are asked to join, members who have not ordered get the button that puts the code on their bag, and it disappears once the discount has been used. The code, the percentage and the on/off switch live in Theme settings › Welcome offer; the copy lives in snippets/member-band.liquid so every page stays identical." },
+    { "type": "checkbox", "id": "show_band", "label": "Show the membership band", "default": true,
+      "info": "Untick to hide the band on every page, e.g. during an offer the welcome discount can't be used with. While it is off, the Why Choose The Fragrance Secrets cards show in its place (not on the home page or product pages, which already have them)." },
     { "type": "textarea", "id": "hide_on_paths", "label": "Hide on these paths",
       "info": "Comma separated, e.g. /collections/christmas-perfume-offers. Also hides it on pages under that path, such as its discount-chip views. Use where the welcome code cannot be combined with the page's prices." }
   ],

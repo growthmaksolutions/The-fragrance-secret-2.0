@@ -453,7 +453,7 @@
               # false for a logged-out visitor when this was written into the
               # membership band, and showed them the signed-in control.
               assign wo_show = false
-              if settings.welcome_offer_enabled and settings.welcome_offer_code != blank
+              if settings.welcome_offer_enabled and settings.welcome_offer_product_line and settings.welcome_offer_code != blank
                 if customer
                   if customer.orders_count == 0
                     assign wo_show = true

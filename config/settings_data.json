@@ -25,7 +25,8 @@
     "welcome_offer_kind": "amount",
     "welcome_offer_percent": "5",
     "welcome_offer_amount": "10",
-    "welcome_popup_enabled": true,
+    "welcome_popup_enabled": false,
+    "welcome_offer_product_line": false,
     "welcome_offer_excludes_shipping": true,
     "welcome_offer_min": "150",
     "promos_enabled": true,
@@ -39,6 +40,7 @@
       "customer-login-cta": {
         "type": "customer-login-cta",
         "settings": {
+          "show_band": false,
           "hide_on_paths": "/collections/uae-national-day-offer, /collections/christmas-perfume-offers"
         }
       },
