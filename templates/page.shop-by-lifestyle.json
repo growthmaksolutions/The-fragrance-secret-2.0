@@ -32,7 +32,8 @@
             "label": "Everyday Perfumes",
             "url": "/collections/everyday-perfumes",
             "image_asset": "everyday-signature-hero.webp",
-            "image_asset_sm": "everyday-signature-hero-sm.webp"
+            "image_asset_sm": "everyday-signature-hero-sm.webp",
+            "tile_image": "everyday-signature-square.webp"
           }
         },
         "child3": {
@@ -50,7 +51,8 @@
             "label": "Party Wear Perfumes",
             "url": "/collections/party-wear-perfumes",
             "image_asset": "party-clubbing-hero.webp",
-            "image_asset_sm": "party-clubbing-hero-sm.webp"
+            "image_asset_sm": "party-clubbing-hero-sm.webp",
+            "tile_image": "party-clubbing-square.webp"
           }
         },
         "child5": {
@@ -95,7 +97,8 @@
             "label": "Beach Perfumes",
             "url": "/collections/beach-perfumes",
             "image_asset": "beach-vacation-hero.webp",
-            "image_asset_sm": "beach-vacation-hero-sm.webp"
+            "image_asset_sm": "beach-vacation-hero-sm.webp",
+            "tile_image": "beach-vacation-square.webp"
           }
         },
         "child10": {
@@ -104,7 +107,8 @@
             "label": "Vacation Perfumes",
             "url": "/collections/vacation-perfumes",
             "image_asset": "vacation-beach-hero.webp",
-            "image_asset_sm": "vacation-beach-hero-sm.webp"
+            "image_asset_sm": "vacation-beach-hero-sm.webp",
+            "tile_image": "vacation-beach-square.webp"
           }
         },
         "child11": {
@@ -113,7 +117,8 @@
             "label": "Formal Event Perfumes",
             "url": "/collections/formal-event-perfumes",
             "image_asset": "wedding-formal-hero.webp",
-            "image_asset_sm": "wedding-formal-hero-sm.webp"
+            "image_asset_sm": "wedding-formal-hero-sm.webp",
+            "tile_image": "wedding-formal-square.webp"
           }
         }
       },

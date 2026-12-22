@@ -41,7 +41,8 @@
             "label": "Spring Wear",
             "url": "/collections/spring-wear-perfumes",
             "image_asset": "spring-bloom-hero.webp",
-            "image_asset_sm": "spring-bloom-hero-sm.webp"
+            "image_asset_sm": "spring-bloom-hero-sm.webp",
+            "tile_image": "spring-bloom-square.webp"
           }
         },
         "child4": {
@@ -86,7 +87,8 @@
             "label": "Hot Weather",
             "url": "/collections/hot-weather-perfumes",
             "image_asset": "hot-weather-hero.webp",
-            "image_asset_sm": "hot-weather-hero-sm.webp"
+            "image_asset_sm": "hot-weather-hero-sm.webp",
+            "tile_image": "hot-weather-square.webp"
           }
         },
         "child9": {
@@ -95,7 +97,8 @@
             "label": "Cold Weather",
             "url": "/collections/cold-weather-perfumes",
             "image_asset": "cold-weather-hero.webp",
-            "image_asset_sm": "cold-weather-hero-sm.webp"
+            "image_asset_sm": "cold-weather-hero-sm.webp",
+            "tile_image": "cold-weather-square.webp"
           }
         },
         "child10": {
@@ -104,7 +107,8 @@
             "label": "Dry Weather",
             "url": "/collections/dry-weather-perfumes",
             "image_asset": "dry-weather-hero.webp",
-            "image_asset_sm": "dry-weather-hero-sm.webp"
+            "image_asset_sm": "dry-weather-hero-sm.webp",
+            "tile_image": "dry-weather-square.webp"
           }
         }
       },

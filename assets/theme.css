@@ -1455,6 +1455,12 @@
       object-fit: cover
     }
 
+    .moment-tile picture {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
+
     /* The scrim exists to keep the white label readable, and it was paying for
        that over the whole tile: a tint from 40% down, ramping to .82. On the
        lifestyle images — an office at dusk, candlelit tables, a grey gym — the

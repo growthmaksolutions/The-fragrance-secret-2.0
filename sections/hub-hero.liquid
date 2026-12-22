@@ -96,12 +96,23 @@
         -%}
         <a class="moment-tile" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
           {%- if block.settings.image_asset != blank -%}
-            <img src="{{ block.settings.image_asset | asset_url }}"
-                 {%- if block.settings.image_asset_sm != blank %}
-                 srcset="{{ block.settings.image_asset_sm | asset_url }} 400w, {{ block.settings.image_asset | asset_url }} 800w"
-                 sizes="{{ tile_sizes }}"
-                 {%- endif %}
-                 alt="{{ block.settings.label | escape }}" loading="lazy" width="800" height="800">
+            {%- comment -%}
+              Above 600px the tile is square. A wide 2880x1000 collection banner
+              cropped to a square loses the bottles at its sides, so a square
+              version, when given, takes over there. Phones keep the images
+              above, which suit their wide strip tiles.
+            {%- endcomment -%}
+            <picture>
+              {%- if block.settings.tile_image != blank -%}
+                <source media="(min-width: 601px)" srcset="{{ block.settings.tile_image | asset_url }}">
+              {%- endif -%}
+              <img src="{{ block.settings.image_asset | asset_url }}"
+                   {%- if block.settings.image_asset_sm != blank %}
+                   srcset="{{ block.settings.image_asset_sm | asset_url }} 400w, {{ block.settings.image_asset | asset_url }} 800w"
+                   sizes="{{ tile_sizes }}"
+                   {%- endif %}
+                   alt="{{ block.settings.label | escape }}" loading="lazy" width="800" height="800">
+            </picture>
           {%- elsif child_img -%}
             <img src="{{ child_img | image_url: width: 800 }}"
                  srcset="{{ child_img | image_url: width: 400 }} 400w, {{ child_img | image_url: width: 800 }} 800w"
@@ -230,6 +241,12 @@
           "id": "image_asset_sm",
           "label": "Tile image, small (theme asset filename)",
           "info": "Optional smaller variant served to phones."
+        },
+        {
+          "type": "text",
+          "id": "tile_image",
+          "label": "Square tile image, tablet and desktop (theme asset filename)",
+          "info": "Optional, e.g. womens-square.webp (800 x 800). Use it when the tile image is a wide banner, so the square tile doesn't crop the bottles. Phones keep the images above."
         }
       ]
     }
