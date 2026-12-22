@@ -266,14 +266,24 @@
           {%- comment -%}
             Full-bleed banner. A narrower variant is served to phones when one is
             named, so a handset does not download the 2880px desktop file.
+
+            Above 900px the desktop file is forced with a media source. srcset
+            alone picks by pixel count, so a 901-1200px window on a standard
+            (non-retina) screen got the square phone artwork, and the desktop
+            banner area, 2880:1000 (pages.css), cut that down to a strip.
           {%- endcomment -%}
-          <img src="{{ hero_bg | asset_url }}"
-               {%- if hero_bg_sm != blank %}
-               srcset="{{ hero_bg_sm | asset_url }} 1200w,
-                       {{ hero_bg | asset_url }} 2880w"
-               sizes="100vw"
-               {%- endif %}
-               alt="" width="2880" height="1000" loading="eager" fetchpriority="high" decoding="async">
+          <picture>
+            {%- if hero_bg_sm != blank -%}
+              <source media="(min-width: 901px)" srcset="{{ hero_bg | asset_url }}">
+            {%- endif -%}
+            <img src="{{ hero_bg | asset_url }}"
+                 {%- if hero_bg_sm != blank %}
+                 srcset="{{ hero_bg_sm | asset_url }} 1200w,
+                         {{ hero_bg | asset_url }} 2880w"
+                 sizes="100vw"
+                 {%- endif %}
+                 alt="" width="2880" height="1000" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
         </div>
       {%- endif -%}
       <div class="container">

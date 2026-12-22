@@ -457,6 +457,33 @@ header.light .hdr-search-close { color: var(--warm); }
   }
 }
 .page-hero .container { position: relative; z-index: 2; }
+.page-hero .ph-bg picture { display: block; width: 100%; height: 100%; }
+
+/* Collection banners on desktop: the banner area itself is 2880:1000, the
+   shape the artwork is drawn at. The navbar is not part of it: the header is
+   sticky and sits above the hero. The hero used to take its height from its
+   padding and text, about 447px at every width, so the wider the screen the
+   more of the artwork's top and bottom was cut away (a third of it at
+   1920px). The heading is centred in the banner instead of padded down.
+   Phones keep the padded hero and their square artwork.
+
+   overflow: clip, not hidden. A box with an aspect ratio still grows to fit
+   content taller than the ratio allows (a narrow window, the two-line
+   Christmas heading), but only if it is not a scroll container, and hidden
+   makes it one. Browsers without clip keep hidden from .page-hero. */
+@media (min-width: 901px) {
+  [data-collection-native] .page-hero.has-bg {
+    aspect-ratio: 2880 / 1000;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0;
+  }
+  /* A flex item with auto side margins shrinks to its text and centres;
+     the container has to stay full width so the copy stays on the left. */
+  [data-collection-native] .page-hero.has-bg > .container { width: 100%; }
+}
 .ph-eyebrow { color: var(--gold); font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; margin-bottom: 16px; display: block; }
 .ph-title { font-family: var(--fd); font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 400; line-height: 1.08; letter-spacing: -.01em; }
 .ph-title em { font-style: italic; color: var(--gold-lt); }
