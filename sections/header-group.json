@@ -85,11 +85,31 @@
             "starts_at": "2026-12-01T00:00:00+04:00",
             "ends_at": "2026-12-07T00:00:00+04:00"
           }
+        },
+        "ny1": {
+          "type": "message",
+          "settings": {
+            "text": "NEW YEAR SALE IS LIVE! ✨",
+            "link": "/collections/new-year-perfume-offers",
+            "starts_at": "2026-12-26T00:00:00+04:00",
+            "ends_at": "2027-01-11T00:00:00+04:00"
+          }
+        },
+        "ny2": {
+          "type": "message",
+          "settings": {
+            "text": "ENJOY UP TO 60% OFF! 🎆",
+            "link": "/collections/new-year-perfume-offers",
+            "starts_at": "2026-12-26T00:00:00+04:00",
+            "ends_at": "2027-01-11T00:00:00+04:00"
+          }
         }
       },
       "block_order": [
         "xmas1",
         "xmas2",
+        "ny1",
+        "ny2",
         "a1",
         "a2",
         "a3",
@@ -107,7 +127,12 @@
         "menu": "header-nav",
         "promo_url": "/collections/christmas-perfume-offers",
         "promo_starts_at": "",
-        "promo_ends_at": "2026-12-26T00:00:00+04:00"
+        "promo_ends_at": "2026-12-26T00:00:00+04:00",
+        "promo_style": "christmas",
+        "promo2_url": "/collections/new-year-perfume-offers",
+        "promo2_starts_at": "2026-12-26T00:00:00+04:00",
+        "promo2_ends_at": "2027-01-11T00:00:00+04:00",
+        "promo2_style": "new-year"
       }
     }
   },

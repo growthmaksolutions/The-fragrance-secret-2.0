@@ -5,6 +5,32 @@
   .shop-filters / .shop-results markup so the existing CSS applies unchanged.
 {%- endcomment -%}
 
+{%- comment -%}
+  A campaign page replaced by the next one (Christmas into New Year). From
+  the time in "When the campaign ends" (page|time), visitors go on to the
+  next campaign's page, discount tier included (/disc-30 stays /disc-30). It
+  bridges the gap until the old collection is unpublished: a Shopify URL
+  redirect only fires once the old address 404s. Checked in the browser, not
+  in Liquid, so a cached copy of the page still moves on time. One setting,
+  not two, because the section is at the 40-setting limit.
+{%- endcomment -%}
+{%- liquid
+  assign moved_parts = section.settings.moved_to | default: '' | split: '|'
+  assign moved_url = moved_parts[0] | strip
+  assign moved_at = moved_parts[1] | strip
+-%}
+{%- if moved_url != blank and moved_at != blank -%}
+  {%- assign moved_ms = moved_at | date: '%s' | times: 1000 -%}
+  <script>
+    (function () {
+      if (Date.now() < {{ moved_ms }}) return;
+      var base = {{ collection.url | json }}, path = location.pathname;
+      var tail = path.indexOf(base) === 0 ? path.slice(base.length) : '';
+      location.replace({{ moved_url | json }} + tail + location.search + location.hash);
+    })();
+  </script>
+{%- endif -%}
+
 {%- liquid
   assign hero_image = collection.image | default: collection.metafields.custom.hero_image.value
   assign paginate_by = section.settings.products_per_page | default: 24
@@ -1078,6 +1104,16 @@
       "label": "Show 'Why choose us' rotator beside the intro",
       "default": false,
       "info": "Ignored when an intro image is set."
+    },
+    {
+      "type": "header",
+      "content": "When the campaign ends"
+    },
+    {
+      "type": "text",
+      "id": "moved_to",
+      "label": "Send visitors on to | from",
+      "info": "Page, a bar, then the time with its offset: /collections/new-year-perfume-offers|2026-12-26T00:00:00+04:00. The discount tier in the address carries over. Use until the old collection is unpublished and a URL redirect takes over."
     }
   ],
   "presets": [

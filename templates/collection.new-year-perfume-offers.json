@@ -1,0 +1,193 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "hero_eyebrow": "26 December to 10 January",
+        "hero_heading": "New Year Special Offers",
+        "h1_on_hero": true,
+        "hero_image_alt": "New Year Special Offers at The Fragrance Secrets",
+        "show_hero_description": false,
+        "crumb_top_level": true,
+        "show_trust_band": false,
+        "show_reviews": false,
+        "results_heading": "Shop the New Year Perfume Sale",
+        "discount_chips": "20% off and above|disc-20\n30% off and above|disc-30\n50% off and above|disc-50",
+        "intro_eyebrow": "",
+        "intro_heading": "Start the New Year with Your Favourite Fragrance at Up to 60% Off",
+        "intro_text": "<p>Welcome the New Year with special perfume offers at The Fragrance Secrets and get up to 60% off selected perfumes from 26 December to 10 January. Explore authentic Arabic perfumes, luxurious oud fragrances and designer-inspired scents for men, women and unisex lovers. Offer prices apply automatically with no promo code required, plus free UAE-wide delivery on orders above AED 300 and convenient card or cash-on-delivery payment options. Find your signature scent for the year ahead, or a gift for someone special.</p>",
+        "intro_position": "below_reviews",
+        "show_why_rotator": true,
+        "hero_facts": "percent|Up to 60% Off\nverified_user|100% Authentic\nlocal_shipping|Fast Shipping\nlock|Secure Checkout",
+        "hero_bg_image": "new-year-offer-hero.webp",
+        "hero_bg_image_sm": "new-year-offer-hero-sm.webp",
+        "hero_text_max": "560px",
+        "hero_banner_position": "none"
+      }
+    },
+    "terms": {
+      "type": "offer-terms-faq",
+      "blocks": {
+        "term1": {
+          "type": "term",
+          "settings": {
+            "icon": "calendar_month",
+            "title": "",
+            "text": "New Year Special Offers run from 26 December at 12:00 AM to 10 January at 11:59 PM, UAE time."
+          }
+        },
+        "term2": {
+          "type": "term",
+          "settings": {
+            "icon": "percent",
+            "title": "",
+            "text": "Discounts of up to 60% apply to selected products only. Offer prices are shown on each product page."
+          }
+        },
+        "term3": {
+          "type": "term",
+          "settings": {
+            "icon": "sell",
+            "title": "",
+            "text": "No discount code is needed."
+          }
+        },
+        "term4": {
+          "type": "term",
+          "settings": {
+            "icon": "redeem",
+            "title": "",
+            "text": "The WELCOME10 welcome discount can’t be combined with offer prices."
+          }
+        },
+        "term5": {
+          "type": "term",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "",
+            "text": "Free delivery applies to orders above AED 300. A delivery fee of AED 12 applies below that."
+          }
+        },
+        "term6": {
+          "type": "term",
+          "settings": {
+            "icon": "inventory_2",
+            "title": "",
+            "text": "Offers are available while stock lasts."
+          }
+        },
+        "term7": {
+          "type": "term",
+          "settings": {
+            "icon": "autorenew",
+            "title": "",
+            "text": "Our standard return policy applies."
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "When do the New Year Special Offers start and end?",
+            "answer": "The New Year Special Offers start on 26 December at 12:00 AM and end on 10 January at 11:59 PM, UAE time, so 10 January is the last day to shop the offer."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much can I save in the New Year perfume sale?",
+            "answer": "You can save up to 60% on selected perfumes. The exact discount depends on the product and is shown on each product page."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need a discount code?",
+            "answer": "No. Offer prices are already applied to the products, so you’ll see the discounted price straight away with no code to enter."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use WELCOME10 with the New Year Special Offers?",
+            "answer": "No. The WELCOME10 welcome discount can’t be combined with New Year offer prices."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Is delivery free during the New Year offer?",
+            "answer": "Yes, on orders above AED 300. Orders below AED 300 have a delivery fee of AED 12. We deliver across the UAE, including Dubai, Abu Dhabi and Sharjah, and orders usually arrive within 1 to 4 business days."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Will my order arrive before New Year’s Eve?",
+            "answer": "UAE orders usually arrive within 1 to 4 business days. Orders placed after 6:00 PM UAE time are processed the next business day. To receive your perfume before 31 December, we recommend ordering by 27 December."
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I send a perfume as a New Year gift to someone else?",
+            "answer": "Yes. Simply enter the recipient’s UAE delivery address at checkout, and we’ll deliver the order to them."
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery?",
+            "answer": "Yes. Cash on Delivery is available across the UAE, and you can also pay securely by credit or debit card."
+          }
+        },
+        "faq9": {
+          "type": "faq",
+          "settings": {
+            "question": "Are the offer perfumes authentic?",
+            "answer": "Yes. Every perfume at The Fragrance Secrets, including all offer items, is 100% authentic, sourced from trusted suppliers, and sealed and checked before dispatch."
+          }
+        },
+        "faq10": {
+          "type": "faq",
+          "settings": {
+            "question": "Will the offer items sell out?",
+            "answer": "Offer stock is limited and available while it lasts, so we recommend ordering your favourites and gifts early."
+          }
+        }
+      },
+      "block_order": [
+        "term1",
+        "term2",
+        "term3",
+        "term4",
+        "term5",
+        "term6",
+        "term7",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6",
+        "faq7",
+        "faq8",
+        "faq9",
+        "faq10"
+      ],
+      "settings": {
+        "terms_heading": "Offer Terms",
+        "faq_eyebrow": "",
+        "faq_heading": "New Year Special Offers FAQs",
+        "show_reviews": true,
+        "emit_schema": true,
+        "crumb_name": "New Year Special Offers",
+        "page_path": "/collections/new-year-perfume-offers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "terms"
+  ]
+}

@@ -1994,6 +1994,43 @@ header .nav-links a.nav-toplink.nav-promo::after {
   header .nav-links a.nav-toplink.nav-promo::after { right: -10px; top: -13px; width: 40px; height: 38px; }
 }
 
+/* ── New Year look for the campaign link and the festive header ─────────
+   The same button and bar as above, re-dressed: a gold button with ink
+   text, gold sparkles where the snow was, and a small firework burst where
+   the holly was. Only colours and background art change here, so the
+   sizes, positions and drawer rules above still apply. Picked per campaign
+   slot in Theme settings > Header > Look (header.liquid adds promo-new-year
+   to the link and fest-new-year to the bar). */
+header .nav-links a.nav-toplink.nav-promo.promo-new-year {
+  border-color: #f6e3a6;
+  color: #1a1207 !important; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23fff%22 fill-opacity=%22.85%22/%3E%3C/svg%3E") no-repeat left 6px top 4px / 9px 9px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23fff%22 fill-opacity=%22.7%22/%3E%3C/svg%3E") no-repeat right 8px bottom 4px / 8px 8px,
+    linear-gradient(180deg, #f5dc90 0%, #dcb65c 48%, #b98b2f 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 4px 16px rgba(224,184,82,.42), inset 0 1px 0 rgba(255,255,255,.5);
+}
+header .nav-links a.nav-toplink.nav-promo.promo-new-year:hover { color: #1a1207 !important; }
+.nav-toplink.nav-promo.promo-new-year .nav-promo-ic { color: #4a3510; }
+header .nav-links a.nav-toplink.nav-promo.promo-new-year::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 18%22%3E%3Cpath d=%22M9 1C9.7 6.5 11.5 8.3 17 9C11.5 9.7 9.7 11.5 9 17C8.3 11.5 6.5 9.7 1 9C6.5 8.3 8.3 6.5 9 1Z%22 fill=%22%23ffe9a8%22/%3E%3Cpath d=%22M24 4C24.4 7.3 25.7 8.6 29 9C25.7 9.4 24.4 10.7 24 14C23.6 10.7 22.3 9.4 19 9C22.3 8.6 23.6 7.3 24 4Z%22 fill=%22%23fff6df%22 fill-opacity=%22.9%22/%3E%3Ccircle cx=%2236%22 cy=%227%22 r=%221.6%22 fill=%22%23ffe9a8%22/%3E%3Ccircle cx=%2244%22 cy=%2211%22 r=%221.1%22 fill=%22%23fff6df%22 fill-opacity=%22.8%22/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+}
+header .nav-links a.nav-toplink.nav-promo.promo-new-year::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 52%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cg stroke=%22%23ffe9a8%22 stroke-width=%222.2%22%3E%3Cpath d=%22M32 4V12M32 32V40M14 22H22M42 22H50M19.3 9.3L24.9 14.9M39.1 29.1L44.7 34.7M19.3 34.7L24.9 29.1M39.1 14.9L44.7 9.3%22/%3E%3C/g%3E%3Cg fill=%22%23f5dc90%22%3E%3Ccircle cx=%2232%22 cy=%221.5%22 r=%221.5%22/%3E%3Ccircle cx=%2252.5%22 cy=%2222%22 r=%221.5%22/%3E%3Ccircle cx=%2246.5%22 cy=%227.5%22 r=%221.3%22/%3E%3Ccircle cx=%2246.5%22 cy=%2236.5%22 r=%221.3%22/%3E%3Ccircle cx=%2217.5%22 cy=%227.5%22 r=%221.3%22/%3E%3C/g%3E%3Ccircle cx=%2232%22 cy=%2222%22 r=%223.2%22 fill=%22%23fff6df%22/%3E%3Cpath d=%22M48 40C48.4 43.3 49.7 44.6 53 45C49.7 45.4 48.4 46.7 48 50C47.6 46.7 46.3 45.4 43 45C46.3 44.6 47.6 43.3 48 40Z%22 fill=%22%23ffe9a8%22/%3E%3C/svg%3E") no-repeat center / contain;
+}
+#hdr.is-festive.fest-new-year::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23ecd27d%22 fill-opacity=%22.75%22/%3E%3C/svg%3E") no-repeat left 26px center / 26px 26px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23ecd27d%22 fill-opacity=%22.5%22/%3E%3C/svg%3E") no-repeat left 62px top 14px / 12px 12px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23ecd27d%22 fill-opacity=%22.55%22/%3E%3C/svg%3E") no-repeat left 52px bottom 14px / 5px 5px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23ecd27d%22 fill-opacity=%22.75%22/%3E%3C/svg%3E") no-repeat right 26px center / 26px 26px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23ecd27d%22 fill-opacity=%22.5%22/%3E%3C/svg%3E") no-repeat right 62px bottom 14px / 12px 12px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23ecd27d%22 fill-opacity=%22.55%22/%3E%3C/svg%3E") no-repeat right 52px top 14px / 5px 5px;
+}
+@media (max-width: 1280px) and (min-width: 1025px) {
+  #hdr.is-festive.fest-new-year::before { background-size: 20px 20px, 0 0, 0 0, 20px 20px, 0 0, 0 0; background-position: left 12px center, 0 0, 0 0, right 12px center, 0 0, 0 0; }
+}
+
 /* ── Hero with no scrim ─────────────────────────────────────────────────
    For a banner drawn for the page rather than cropped from product
    photography: it brings its own dark ground and its own empty space for the

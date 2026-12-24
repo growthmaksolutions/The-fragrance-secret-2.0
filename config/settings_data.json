@@ -41,7 +41,7 @@
         "type": "customer-login-cta",
         "settings": {
           "show_band": false,
-          "hide_on_paths": "/collections/uae-national-day-offer, /collections/christmas-perfume-offers"
+          "hide_on_paths": "/collections/uae-national-day-offer, /collections/christmas-perfume-offers, /collections/new-year-perfume-offers"
         }
       },
       "cart-drawer": {
@@ -96,7 +96,7 @@
     "festive_fx_starts": "",
     "festive_fx_ends": "2026-12-26T00:00:00+04:00",
     "welcome_offer_exclude_tag": "christmas-offer",
-    "welcome_offer_exclude_label": "Christmas offer items"
+    "welcome_offer_exclude_label": "offer items"
   },
   "presets": {}
 }

@@ -50,31 +50,64 @@
 -%}
 
 {%- comment -%}
-  Festive dressing for the bar, on exactly the dates the campaign link is
+  Festive dressing for the bar, on exactly the dates a campaign link is
   live (same Theme settings, same rule as the link below), so the two come
   and go together. See "Festive header" in pages.css.
+
+  Two campaign slots, so the next offer can be queued to start the moment
+  the current one ends (Christmas into New Year) without anyone editing the
+  header at midnight. Each slot has its own dates and its own look. If both
+  are live at once, the first slot dresses the bar.
 {%- endcomment -%}
 {%- liquid
-  assign is_festive = false
+  assign fest_now = 'now' | date: '%s' | plus: 0
+
+  assign promo1_live = false
   if section.settings.promo_url != blank
-    assign is_festive = true
-    assign fest_now = 'now' | date: '%s' | plus: 0
+    assign promo1_live = true
     if section.settings.promo_starts_at != blank
       assign fest_from = section.settings.promo_starts_at | date: '%s' | plus: 0
       if fest_now < fest_from
-        assign is_festive = false
+        assign promo1_live = false
       endif
     endif
     if section.settings.promo_ends_at != blank
       assign fest_to = section.settings.promo_ends_at | date: '%s' | plus: 0
       if fest_now >= fest_to
-        assign is_festive = false
+        assign promo1_live = false
       endif
     endif
   endif
+
+  assign promo2_live = false
+  if section.settings.promo2_url != blank
+    assign promo2_live = true
+    if section.settings.promo2_starts_at != blank
+      assign fest_from = section.settings.promo2_starts_at | date: '%s' | plus: 0
+      if fest_now < fest_from
+        assign promo2_live = false
+      endif
+    endif
+    if section.settings.promo2_ends_at != blank
+      assign fest_to = section.settings.promo2_ends_at | date: '%s' | plus: 0
+      if fest_now >= fest_to
+        assign promo2_live = false
+      endif
+    endif
+  endif
+
+  assign is_festive = false
+  assign fest_style = ''
+  if promo1_live
+    assign is_festive = true
+    assign fest_style = section.settings.promo_style | default: 'christmas'
+  elsif promo2_live
+    assign is_festive = true
+    assign fest_style = section.settings.promo2_style | default: 'new-year'
+  endif
 -%}
 
-<header id="hdr" class="{{ header_theme }}{% if is_festive %} is-festive{% endif %}">
+<header id="hdr" class="{{ header_theme }}{% if is_festive %} is-festive fest-{{ fest_style }}{% endif %}">
   <div class="nav-wrap">
     <a href="{{ routes.root_url }}" class="nav-logo" aria-label="{{ shop.name }} — Home">
       {%- if section.settings.logo != blank -%}
@@ -163,31 +196,30 @@
           # accent and the dates, so the item disappears when the offer ends
           # rather than waiting for someone to remember to delete it. Epoch
           # comparison is timezone-independent, so a date written with the UAE
-          # offset switches at UAE midnight for every shopper.
+          # offset switches at UAE midnight for every shopper. The live/hidden
+          # decision for each slot is made once, above the header.
           assign is_promo = false
           assign promo_hidden = false
+          assign promo_style = ''
           if section.settings.promo_url != blank and link.url contains section.settings.promo_url
             assign is_promo = true
-            assign now_ts = 'now' | date: '%s' | plus: 0
-            if section.settings.promo_starts_at != blank
-              assign promo_start = section.settings.promo_starts_at | date: '%s' | plus: 0
-              if now_ts < promo_start
-                assign promo_hidden = true
-              endif
-            endif
-            if section.settings.promo_ends_at != blank
-              assign promo_end = section.settings.promo_ends_at | date: '%s' | plus: 0
-              if now_ts >= promo_end
-                assign promo_hidden = true
-              endif
-            endif
+            assign promo_style = section.settings.promo_style | default: 'christmas'
+            unless promo1_live
+              assign promo_hidden = true
+            endunless
+          elsif section.settings.promo2_url != blank and link.url contains section.settings.promo2_url
+            assign is_promo = true
+            assign promo_style = section.settings.promo2_style | default: 'new-year'
+            unless promo2_live
+              assign promo_hidden = true
+            endunless
           endif
         -%}
 
         {%- if promo_hidden -%}
           {%- continue -%}
         {%- elsif is_promo -%}
-          <a href="{{ link.url }}" class="nav-toplink nav-promo{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %}><span class="mi mi-f nav-promo-ic" aria-hidden="true">redeem</span>{{ link.title }}</a>
+          <a href="{{ link.url }}" class="nav-toplink nav-promo promo-{{ promo_style }}{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %}><span class="mi mi-f nav-promo-ic" aria-hidden="true">redeem</span>{{ link.title }}</a>
         {%- elsif link.links.size > 0 -%}
           <div class="nav-item has-mega">
             <a href="{{ link.url }}" class="nav-toplink{% if is_act %} nav-active{% endif %}"{% if is_act %} aria-current="page"{% endif %} onclick="toggleShopGroup(this, event)">{{ link.title }}<span class="mi nav-caret" aria-hidden="true">expand_more</span></a>
@@ -358,6 +390,64 @@
       "id": "promo_ends_at",
       "label": "Hide from",
       "info": "Exclusive. 2026-12-07T00:00:00+04:00 removes it at UAE midnight."
+    },
+    {
+      "type": "select",
+      "id": "promo_style",
+      "label": "Look",
+      "options": [
+        {
+          "value": "christmas",
+          "label": "Christmas (red, snow and holly)"
+        },
+        {
+          "value": "new-year",
+          "label": "New Year (gold and sparkles)"
+        }
+      ],
+      "default": "christmas"
+    },
+    {
+      "type": "header",
+      "content": "Next campaign link"
+    },
+    {
+      "type": "paragraph",
+      "content": "Queue the next offer here so it starts the moment the one above ends. Set its Show from to the Hide from above."
+    },
+    {
+      "type": "text",
+      "id": "promo2_url",
+      "label": "Highlight the menu item whose URL contains",
+      "info": "e.g. /collections/new-year-perfume-offers. The item itself is added in Shopify › Navigation."
+    },
+    {
+      "type": "text",
+      "id": "promo2_starts_at",
+      "label": "Show from",
+      "info": "ISO with offset, e.g. 2026-12-26T00:00:00+04:00. Blank = always."
+    },
+    {
+      "type": "text",
+      "id": "promo2_ends_at",
+      "label": "Hide from",
+      "info": "Exclusive. 2027-01-11T00:00:00+04:00 removes it at UAE midnight."
+    },
+    {
+      "type": "select",
+      "id": "promo2_style",
+      "label": "Look",
+      "options": [
+        {
+          "value": "christmas",
+          "label": "Christmas (red, snow and holly)"
+        },
+        {
+          "value": "new-year",
+          "label": "New Year (gold and sparkles)"
+        }
+      ],
+      "default": "new-year"
     }
   ]
 }
