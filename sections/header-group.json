@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -118,13 +127,14 @@
         "a6",
         "a7",
         "a8"
-      ]
+      ],
+      "settings": {}
     },
     "header": {
       "type": "header",
       "settings": {
-        "theme": "dark",
         "menu": "header-nav",
+        "theme": "dark",
         "promo_url": "/collections/christmas-perfume-offers",
         "promo_starts_at": "",
         "promo_ends_at": "2026-12-26T00:00:00+04:00",
