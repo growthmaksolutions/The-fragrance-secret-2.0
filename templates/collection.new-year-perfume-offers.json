@@ -23,7 +23,12 @@
         "hero_bg_image": "new-year-offer-hero.webp",
         "hero_bg_image_sm": "new-year-offer-hero-sm.webp",
         "hero_text_max": "560px",
-        "hero_banner_position": "none"
+        "hero_banner_position": "before_reviews",
+        "hero_banner_image": "new-year-offer-promo.webp",
+        "hero_banner_image_sm": "new-year-offer-promo-sm.webp",
+        "hero_banner_alt": "The New Year Sale is now live! Up to 60% off. Explore festive offers.",
+        "hero_banner_link": "#grid",
+        "hero_banner_ends_at": "2027-01-11T00:00:00+04:00"
       }
     },
     "terms": {
