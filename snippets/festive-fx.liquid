@@ -1,35 +1,46 @@
 {%- comment -%}
-  Christmas effects: Santa's sleigh flies across the screen once per visit, and
-  light snow falls inside the dark banners at the top of the home page and the
-  collection pages. Switched on and dated in Theme settings > Christmas effects.
+  Festive effects, in two looks picked in Theme settings > Festive effects:
+
+  - Christmas: Santa's sleigh flies across the screen once per visit, and
+    light snow falls inside the dark banners at the top of the home page and
+    the collection pages.
+  - New Year: a short show of gold fireworks once per visit in place of the
+    sleigh, and gold glitter with twinkling stars in place of the snow.
 
   Built so it cannot cost a sale:
   - Nothing here can be clicked or tapped. Every layer is pointer-events:none,
     so it never sits between a shopper and a button.
-  - Nothing moves the layout. The sleigh is position:fixed and the snow is
-    absolute inside a banner that already clips, so there is no layout shift.
+  - Nothing moves the layout. The sleigh and the fireworks are position:fixed
+    and the snow/glitter is absolute inside a banner that already clips, so
+    there is no layout shift.
   - It never runs on the buying path: not on product, cart, checkout or account
-    pages. The sleigh also waits for a later page if the visit starts there.
-  - The sleigh flies once per visit, starts four seconds after the page has
-    finished loading, and only when the tab is visible and no drawer or dialog
-    is open. It is never part of the first paint.
-  - Snow stays inside the banner, behind the headline and buttons, and pauses
-    while the banner is scrolled out of view.
+    pages. The once-per-visit part also waits for a later page if the visit
+    starts there.
+  - The sleigh or the fireworks run once per visit, start four seconds after
+    the page has finished loading, and only when the tab is visible and no
+    drawer or dialog is open. They are never part of the first paint.
+  - Snow and glitter stay inside the banner, behind the headline and buttons,
+    and pause while the banner is scrolled out of view.
+  - Everything animates transform and opacity only, so the browser moves it
+    on the GPU without recalculating the page.
   - Shoppers who ask their device for reduced motion, or for data saving, see
     none of it.
-  - The SVG sits in a <template>, which the browser does not lay out or draw
-    until the script clones it.
+  - The sleigh SVG sits in a <template>, which the browser does not lay out or
+    draw until the script clones it, and it is only sent for the Christmas look.
 
   The dates are read by the script rather than Liquid, for the same reason the
   offer popup does it: a cached page would otherwise keep the decision.
 {%- endcomment -%}
 {%- if settings.festive_fx_enabled -%}
+  {%- assign fx_style = settings.festive_fx_style | default: 'christmas' -%}
   <div id="tfsFx" hidden
+       data-style="{{ fx_style }}"
        data-starts="{{ settings.festive_fx_starts | escape }}"
        data-ends="{{ settings.festive_fx_ends | escape }}"
        data-santa="{{ settings.festive_fx_santa }}"
        data-snow="{{ settings.festive_fx_snow }}"></div>
 
+  {%- if fx_style == 'christmas' -%}
   <template id="tfsFxSanta">
     <div class="fx-santa" aria-hidden="true"><div class="fx-santa-bob">
       <svg class="fx-santa-svg" viewBox="-150 0 450 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -122,6 +133,7 @@
       </svg>
     </div></div>
   </template>
+  {%- endif -%}
 
   <script>
     (function () {
@@ -141,6 +153,8 @@
       var conn = navigator.connection;
       if (conn && conn.saveData) return;
 
+      var newYear = d.style === 'new-year';
+
       if (d.snow === 'true') snow();
       if (d.santa === 'true') santa();
 
@@ -154,7 +168,7 @@
           : null;
         for (var i = 0; i < heroes.length && i < 2; i++) {
           var s = document.createElement('div');
-          s.className = 'fx-snow';
+          s.className = newYear ? 'fx-snow fx-snow--gold' : 'fx-snow';
           s.setAttribute('aria-hidden', 'true');
           s.innerHTML = '<i></i><i></i>';
           heroes[i].appendChild(s);
@@ -162,13 +176,45 @@
         }
       }
 
+      /* The New Year show: a handful of gold bursts across the top of the
+         screen, each a rising streak, a flash and two rings of sparks. Built
+         here rather than sent in the HTML, since it is a few lines of
+         repeated markup. Fewer and smaller bursts on a phone. */
+      function fireworks() {
+        var root = document.createElement('div');
+        root.className = 'fx-fw';
+        root.setAttribute('aria-hidden', 'true');
+        var phone = window.innerWidth <= 700;
+        /* left %, top %, start (s) */
+        var shots = phone
+          ? [[26, 18, 0], [72, 13, .55], [50, 30, 1.2], [20, 36, 1.9]]
+          : [[20, 26, 0], [70, 16, .45], [46, 12, 1.0], [84, 34, 1.6], [12, 40, 2.1], [58, 30, 2.6]];
+        var cols = ['#f5dc90', '#ffd27a', '#e0b852', '#fff1c9', '#f3c9a0', '#ecd27d'];
+        var outer = phone ? 16 : 22, inner = phone ? 10 : 12;
+        for (var n = 0; n < shots.length; n++) {
+          var b = document.createElement('div');
+          b.className = 'fx-fw-b';
+          b.style.cssText = 'left:' + shots[n][0] + '%;top:' + shots[n][1] + '%;--d:' + shots[n][2] + 's;--c:' + cols[n % cols.length] +
+            ';--r:' + ((phone ? 82 : 130) + (n % 3) * (phone ? 12 : 22)) + 'px';
+          /* Each spark flies a slightly different distance, so the burst is
+             ragged at the edge like a real one rather than a perfect circle. */
+          var html = '<b class="fx-fw-rk"></b><b class="fx-fw-fl"></b>';
+          for (var i = 0; i < outer; i++) html += '<i style="--a:' + (i * 360 / outer) + 'deg;--k:' + (.86 + Math.random() * .2).toFixed(2) + '"></i>';
+          for (var j = 0; j < inner; j++) html += '<i class="fx-fw-in" style="--a:' + (j * 360 / inner + 180 / inner) + 'deg;--k:' + (.48 + Math.random() * .14).toFixed(2) + '"></i>';
+          b.innerHTML = html;
+          root.appendChild(b);
+        }
+        return root;
+      }
+
       function santa() {
-        var KEY = 'tfs:fxSanta:v1';
-        /* If the visit cannot be remembered, do not fly at all: a sleigh on
-           every page view is the one way this could become a nuisance. */
+        var KEY = newYear ? 'tfs:fxFireworks:v1' : 'tfs:fxSanta:v1';
+        /* If the visit cannot be remembered, do not run at all: a sleigh or a
+           fireworks show on every page view is the one way this could become
+           a nuisance. */
         try { if (sessionStorage.getItem(KEY)) return; } catch (e) { return; }
         var tpl = document.getElementById('tfsFxSanta');
-        if (!tpl || !tpl.content) return;
+        if (!newYear && (!tpl || !tpl.content)) return;
 
         function fly() {
           if (document.visibilityState !== 'visible') {
@@ -183,7 +229,7 @@
           if (document.body.style.overflow === 'hidden') { setTimeout(fly, 4000); return; }
 
           try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-          var node = tpl.content.firstElementChild.cloneNode(true);
+          var node = newYear ? fireworks() : tpl.content.firstElementChild.cloneNode(true);
           document.body.appendChild(node);
           node.addEventListener('animationend', function (e) {
             if (e.target === node && node.parentNode) node.parentNode.removeChild(node);

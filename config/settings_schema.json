@@ -520,28 +520,38 @@
     ]
   },
   {
-    "name": "Christmas effects",
+    "name": "Festive effects",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Santa's sleigh flies across the screen once per visit, and light snow falls in the dark banners at the top of the home page and collection pages. Neither can be clicked, neither moves the page, and neither runs on product, cart, checkout or account pages. Shoppers whose device asks for reduced motion or data saving see none of it."
+        "content": "Christmas: Santa's sleigh flies across the screen once per visit, and light snow falls in the dark banners at the top of the home page and collection pages. New Year: a short show of gold fireworks once per visit, and gold glitter with twinkling stars in the banners. None of it can be clicked, none of it moves the page, and none of it runs on product, cart, checkout or account pages. Shoppers whose device asks for reduced motion or data saving see none of it."
       },
       {
         "type": "checkbox",
         "id": "festive_fx_enabled",
-        "label": "Show Christmas effects",
+        "label": "Show festive effects",
         "default": false
+      },
+      {
+        "type": "select",
+        "id": "festive_fx_style",
+        "label": "Look",
+        "options": [
+          { "value": "christmas", "label": "Christmas" },
+          { "value": "new-year", "label": "New Year" }
+        ],
+        "default": "christmas"
       },
       {
         "type": "checkbox",
         "id": "festive_fx_santa",
-        "label": "Santa's sleigh (once per visit)",
+        "label": "Sleigh / fireworks (once per visit)",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "festive_fx_snow",
-        "label": "Snow in the top banners",
+        "label": "Snow / gold glitter in the top banners",
         "default": true
       },
       {
@@ -558,7 +568,7 @@
         "type": "text",
         "id": "festive_fx_ends",
         "label": "Ends",
-        "info": "Exclusive. 2026-12-26T00:00:00+04:00 means it stops at midnight going into 26 December."
+        "info": "Exclusive. 2027-01-11T00:00:00+04:00 means it stops at midnight going into 11 January."
       }
     ]
   }

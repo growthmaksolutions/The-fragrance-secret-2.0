@@ -2439,11 +2439,99 @@ body:has(.sticky-atc.is-visible) .op-tab { bottom: calc(88px + env(safe-area-ins
 @keyframes fxSway  { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
 .fx-snow.fx-paused, .fx-snow.fx-paused i { animation-play-state: paused; }
 
+/* ── New Year effects ───────────────────────────────────────────────────
+   The New Year look of the same snippet (Theme settings > Festive effects).
+
+   Gold glitter in place of the snow: the same two falling layers, re-coloured
+   to gold and champagne dust, and the slower layer drawn as small four-point
+   stars that twinkle as they fall. Tile sizes and travel are unchanged, so
+   the loop still has no visible jump. */
+.fx-snow--gold i {
+  animation-duration: 28s; opacity: .9;
+  background-image:
+    radial-gradient(circle at 22px 30px, rgba(245,220,144,.95) 1.8px, transparent 2.4px),
+    radial-gradient(circle at 120px 12px, rgba(255,246,223,.9) 1.4px, transparent 2px),
+    radial-gradient(circle at 200px 70px, rgba(224,184,82,.95) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 70px 110px, rgba(255,246,223,.85) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 160px 150px, rgba(245,220,144,.95) 1.8px, transparent 2.4px),
+    radial-gradient(circle at 236px 190px, rgba(224,184,82,.85) 1.4px, transparent 2px),
+    radial-gradient(circle at 40px 200px, rgba(255,246,223,.95) 2px, transparent 2.6px),
+    radial-gradient(circle at 110px 236px, rgba(245,220,144,.85) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 190px 244px, rgba(224,184,82,.9) 1.6px, transparent 2.2px);
+}
+.fx-snow--gold i + i {
+  opacity: .8;
+  animation: fxFall2 40s linear infinite, fxTw 2.4s ease-in-out infinite alternate;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22%3E%3Cg fill=%22%23f5dc90%22%3E%3Cpath d=%22M30 14C30.6 19.4 32.6 21.4 38 22C32.6 22.6 30.6 24.6 30 30C29.4 24.6 27.4 22.6 22 22C27.4 21.4 29.4 19.4 30 14Z%22/%3E%3Cpath d=%22M128 70C128.5 74 130 75.5 134 76C130 76.5 128.5 78 128 82C127.5 78 126 76.5 122 76C126 75.5 127.5 74 128 70Z%22/%3E%3Cpath d=%22M64 128C64.4 131.4 65.6 132.6 69 133C65.6 133.4 64.4 134.6 64 138C63.6 134.6 62.4 133.4 59 133C62.4 132.6 63.6 131.4 64 128Z%22/%3E%3C/g%3E%3Cg fill=%22%23fff6df%22%3E%3Cpath d=%22M158 136C158.5 140 160 141.5 164 142C160 142.5 158.5 144 158 148C157.5 144 156 142.5 152 142C156 141.5 157.5 140 158 136Z%22/%3E%3Ccircle cx=%2294%22 cy=%2228%22 r=%221.4%22/%3E%3Ccircle cx=%2214%22 cy=%2296%22 r=%221.2%22/%3E%3Ccircle cx=%22110%22 cy=%22166%22 r=%221.3%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Fireworks, once per visit in place of the sleigh. Each burst is a rising
+   streak, a flash, and two rings of sparks that fly out and fade while the
+   whole burst sinks a little, like gravity. The bursts are built by the
+   snippet's script with their position, start time, colour and size as
+   custom properties; the last one has faded by about five seconds, and the
+   layer then removes itself. */
+/* The sleigh's layer: under the sticky header (1000), so a burst that rises
+   high passes behind the menu bar, and under the offer button, WhatsApp and
+   every drawer; above the page content. */
+.fx-fw {
+  position: fixed; inset: 0; z-index: 880; pointer-events: none; overflow: hidden;
+  animation: fxFwLife 6s linear forwards;
+}
+@keyframes fxFwLife { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.fx-fw-b {
+  position: absolute; width: 0; height: 0;
+  animation: fxFwDrop 2.2s ease-in calc(var(--d) + .7s) both;
+}
+@keyframes fxFwDrop { from { transform: translateY(0); } to { transform: translateY(26px); } }
+.fx-fw-b > * { position: absolute; display: block; }
+.fx-fw-rk {
+  left: -1px; top: -9px; width: 2px; height: 18px; border-radius: 2px;
+  background: linear-gradient(to top, transparent, var(--c));
+  animation: fxFwRise .7s cubic-bezier(.2,.6,.35,1) var(--d) both;
+}
+@keyframes fxFwRise {
+  0%   { transform: translateY(42vh); opacity: 0; }
+  15%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.fx-fw-fl {
+  left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,250,235,.95) 0%, rgba(245,220,144,.6) 30%, transparent 70%);
+  animation: fxFwFlash .7s ease-out calc(var(--d) + .7s) both;
+}
+@keyframes fxFwFlash {
+  0%   { transform: scale(.2); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+/* A spark is a streak with a bright tip, centred on the burst and pushed out
+   along its own angle. It stretches to full length as it flies and shrinks
+   back as it fades, which is what reads as a firework rather than a ring of
+   dots. */
+.fx-fw-b i {
+  left: -1.5px; top: -17px; width: 3px; height: 34px; border-radius: 3px;
+  background: linear-gradient(to top, transparent 0%, var(--c) 72%, #fffaf0 100%);
+  animation: fxFwSpark 1.6s cubic-bezier(.15,.75,.35,1) calc(var(--d) + .7s) both;
+}
+.fx-fw-b i.fx-fw-in {
+  top: -11px; height: 22px; width: 2.5px; left: -1.25px;
+  background: linear-gradient(to top, transparent 0%, #fff6df 75%, #fff 100%);
+}
+@keyframes fxFwSpark {
+  0%   { transform: rotate(var(--a)) translateY(0) scaleY(.2); opacity: 0; }
+  6%   { opacity: 1; }
+  50%  { transform: rotate(var(--a)) translateY(calc(var(--r) * var(--k) * -.82)) scaleY(1); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--r) * var(--k) * -1)) scaleY(.3); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fx-santa, .fx-snow { display: none !important; }
+  .fx-santa, .fx-snow, .fx-fw { display: none !important; }
 }
 @media print {
-  .fx-santa, .fx-snow { display: none !important; }
+  .fx-santa, .fx-snow, .fx-fw { display: none !important; }
 }
 
 /* The intro picture when it links somewhere. The figure already clips and
