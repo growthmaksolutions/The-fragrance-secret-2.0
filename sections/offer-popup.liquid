@@ -69,8 +69,12 @@
 {%- endcomment -%}
 {%- assign op_mode = section.settings.display_mode | default: 'tab' -%}
 
+{%- comment -%}
+  The button's look follows the campaign: red for Christmas, gold for New
+  Year -- the same pair as the festive nav button, so the two read as one.
+{%- endcomment -%}
 {%- if op_mode == 'tab' and section.settings.link != blank and op_hide == false -%}
-  <div class="op-tab" id="offerTab" hidden
+  <div class="op-tab op-tab--{{ section.settings.tab_style | default: 'christmas' }}" id="offerTab" hidden
        data-starts="{{ section.settings.starts_at | escape }}"
        data-ends="{{ section.settings.ends_at | escape }}">
     <a class="op-tab-go" href="{{ section.settings.link }}" id="offerTabLink"
@@ -104,8 +108,9 @@
 
       /* Hidden for the rest of the visit once closed -- sessionStorage, so a
          new tab or a later visit shows it again. If storage is blocked the
-         button simply shows on every page, which is harmless. */
-      var KEY = 'tfs:offerTab:v1';
+         button simply shows on every page, which is harmless. Keyed by the
+         link, so closing one campaign's button does not hide the next one. */
+      var KEY = 'tfs:offerTab:v1:' + {{ section.settings.link | json }};
       try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
 
       var root = document.documentElement;
@@ -325,6 +330,17 @@
       ],
       "default": "tab",
       "info": "The button never covers the page. Either way it is never shown on the cart, checkout or account pages."
+    },
+    {
+      "type": "select",
+      "id": "tab_style",
+      "label": "Button look",
+      "options": [
+        { "value": "christmas", "label": "Christmas (red)" },
+        { "value": "new-year", "label": "New Year (gold)" }
+      ],
+      "default": "christmas",
+      "info": "Corner button only. Matches the festive menu button."
     },
     {
       "type": "text",

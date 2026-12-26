@@ -2302,6 +2302,40 @@ header .nav-links a.nav-toplink.nav-promo.promo-new-year::after {
 .op-tab-go:focus-visible,
 .op-tab-x:focus-visible { outline: 2px solid #fff6df; outline-offset: -3px; }
 
+/* New Year look: the gold of the New Year nav button, ink text, two small
+   sparkles, and a slow sheen across it every few seconds so the corner is
+   noticed without anything popping up. Picked with "Button look" in the
+   section settings (offer-popup.liquid adds op-tab--new-year). */
+.op-tab--new-year {
+  overflow: hidden;
+  border-color: #f6e3a6;
+  color: #1a1207;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23fff%22 fill-opacity=%22.9%22/%3E%3C/svg%3E") no-repeat left 9px top 6px / 9px 9px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z%22 fill=%22%23fff%22 fill-opacity=%22.75%22/%3E%3C/svg%3E") no-repeat right 47px bottom 6px / 8px 8px,
+    linear-gradient(180deg, #f5dc90 0%, #dcb65c 48%, #b98b2f 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.3), 0 8px 22px -6px rgba(150,110,30,.6), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.op-tab--new-year::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 46px;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
+  transform: translateX(-60px) skewX(-18deg);
+  animation: opSheen 4.5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes opSheen {
+  0%   { transform: translateX(-60px) skewX(-18deg); }
+  28%, 100% { transform: translateX(260px) skewX(-18deg); }
+}
+.op-tab--new-year .op-tab-go { text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.op-tab--new-year .op-tab-go:hover { color: #000; filter: brightness(1.05); }
+.op-tab--new-year .op-tab-ic { color: #4a3510; }
+.op-tab--new-year .op-tab-x { color: rgba(26, 18, 7, .7); }
+.op-tab--new-year .op-tab-x::before { background: rgba(26, 18, 7, .22); }
+.op-tab--new-year .op-tab-x:hover { color: #1a1207; }
+.op-tab--new-year .op-tab-go:focus-visible,
+.op-tab--new-year .op-tab-x:focus-visible { outline-color: #1a1207; }
+
 /* The welcome and review cards share this corner. Beside a phone there is no
    room, so they sit above the button; on a phone they already sit at 86px and
    the button is under them, so they only need to clear a home-indicator inset. */
@@ -2325,6 +2359,7 @@ body:has(.sticky-atc.is-visible) .op-tab { bottom: calc(88px + env(safe-area-ins
 
 @media (prefers-reduced-motion: reduce) {
   .op-tab { transition: none; transform: none; }
+  .op-tab--new-year::after { animation: none; display: none; }
 }
 
 /* ── Christmas effects ──────────────────────────────────────────────────

@@ -10,18 +10,19 @@
       "type": "offer-popup",
       "settings": {
         "display_mode": "tab",
+        "tab_style": "new-year",
         "tab_label": "Up to 60% Off",
-        "image": "christmas-offer-popup.webp",
-        "image_sm": "christmas-offer-popup-sm.webp",
-        "alt": "Make this Christmas a fragrance celebration. Up to 60% off. Shop Christmas offers.",
-        "link": "/collections/christmas-perfume-offers",
+        "image": "",
+        "image_sm": "",
+        "alt": "The New Year Sale is now live! Up to 60% off. Shop New Year offers.",
+        "link": "/collections/new-year-perfume-offers",
         "open_after": 2,
         "close_delay": 3,
         "repeat_hours": 24,
         "starts_at": "",
-        "ends_at": "2026-12-26T00:00:00+04:00",
+        "ends_at": "2027-01-11T00:00:00+04:00",
         "reshow_minutes": 1,
-        "hide_on_paths": "/collections/christmas-perfume-offers"
+        "hide_on_paths": "/collections/new-year-perfume-offers, /collections/christmas-perfume-offers"
       }
     }
   },
