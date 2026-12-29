@@ -1,0 +1,208 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "hero_eyebrow": "For Your Home",
+        "hero_heading": "Oud <em>Bakhoor</em>",
+        "hero_image_alt": "Maison El Nabil bakhoor at The Fragrance Secrets UAE",
+        "show_hero_description": false,
+        "crumb_parent_label": "Shop",
+        "crumb_parent_url": "/collections/all",
+        "show_trust_band": false,
+        "show_reviews": false,
+        "intro_eyebrow": "For Your Home",
+        "intro_heading": "Bakhoor UAE",
+        "intro_text": "<p>Bakhoor brings the warm scent of Arabian hospitality into your home. The word bakhoor means incense in Arabic and it is loved in homes across Dubai and the UAE. At The Fragrance Secrets you can buy bakhoor online from Maison El Nabil. Every blend is built around oud with notes like saffron and rose or amber and vanilla. Choose a deep oud bakhoor to welcome guests in the majlis. Pick a fresh and airy one for everyday calm. Warm it in a bakhoor burner and let the fragrance fill the room.</p>",
+        "show_why_rotator": true,
+        "hero_bg_image": "bakhoor-hero.webp",
+        "hero_bg_image_sm": "bakhoor-hero-sm.webp"
+      }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "Find Your Match",
+        "cards_heading": "Find the Right Bakhoor <em>for Your Space</em>",
+        "cards_sub": "The best bakhoor is the one that suits your mood and your space. Pick a scent family below and the choice becomes easy.",
+        "show_numbers": true,
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Collections</em>",
+        "explore_sub": "Keep exploring by scent family and brand. You may find a perfume that matches your favourite bakhoor.",
+        "explore_all_label": "See All Categories",
+        "explore_all_url": "/pages/shop-by-category",
+        "current_hub": "none",
+        "show_reviews": true,
+        "crumb_name": "Bakhoor",
+        "crumb_parent_label": "Shop",
+        "crumb_parent_url": "/collections/all",
+        "schema_name": "Bakhoor UAE",
+        "schema_description": "Authentic Maison El Nabil oud bakhoor at The Fragrance Secrets. Choose saffron and rose or amber and vanilla or deep earthy and fresh airy bakhoor for your home."
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Saffron & Rose",
+            "body": "The classic scent. Precious saffron and soft rose meet rich oud for a warm and elegant aroma. Oud Zafran adds amber and creamy vanilla. Oud Leil goes deeper with leather and patchouli.",
+            "tag_label": "Best For",
+            "tags": "Majlis, Guests, Special Occasions",
+            "link_label": "Explore Oud Zafran",
+            "link_url": "/products/maison-el-nabil-oud-zafran-bakhoor-100g"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Amber & Vanilla",
+            "body": "The welcoming scent. Warm amber and creamy vanilla wrap around oud for a sweet and woody aroma. Oud Ambar adds sandalwood and almond with a soft musky finish. It is a lovely choice for family evenings.",
+            "tag_label": "Best For",
+            "tags": "Living Room, Family Time, Evenings",
+            "link_label": "Explore Oud Ambar",
+            "link_url": "/products/maison-el-nabil-oud-ambar-bakhoor-100g"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Deep & Earthy",
+            "body": "The rich scent. Oud Patchouli blends saffron and earthy patchouli with cedarwood and amber. Oud Aswad means black oud in Arabic. It pairs rose and jasmine with sandalwood and oud for a deep finish.",
+            "tag_label": "Best For",
+            "tags": "Majlis, Gatherings, Cooler Evenings",
+            "link_label": "Explore Oud Aswad",
+            "link_url": "/products/maison-el-nabil-oud-aswad-bakhoor-100g"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Fresh & Airy",
+            "body": "The calm scent. Oud Silver pairs fresh airy notes and white flowers with oud. White musk and light woods keep it clean and gentle. It suits anyone who wants a bakhoor that feels light.",
+            "tag_label": "Best For",
+            "tags": "Bedroom, Daytime, Everyday",
+            "link_label": "Explore Oud Silver",
+            "link_url": "/products/maison-el-nabil-oud-silver-bakhoor-100g"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "air",
+            "label": "Air Fresheners",
+            "sub": "Room sprays by Maison El Nabil",
+            "url": "/collections/air-fresheners",
+            "hub": "none"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "forest",
+            "label": "Oud & Woody",
+            "sub": "Oud and amber perfumes",
+            "url": "/collections/oud-woody-perfumes",
+            "hub": "none"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Arabic Perfumes",
+            "sub": "Authentic oud and oriental",
+            "url": "/collections/arabic-perfumes",
+            "hub": "none"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Maison El Nabil",
+            "sub": "The house behind our bakhoor",
+            "url": "/collections/el-nabil",
+            "hub": "none"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is bakhoor?",
+            "answer": "Bakhoor is a traditional Arabic incense and the word means incense in Arabic. It is a fragrant blend made to be warmed slowly. As it heats it releases a rich scented smoke. In the UAE it is used to perfume homes and clothes and to welcome guests."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I use bakhoor?",
+            "answer": "Place a small piece of bakhoor on a lit charcoal disc inside a bakhoor burner. You can also use an electric bakhoor burner. Let the smoke rise and fill the room. A little goes a long way. Never leave burning bakhoor unattended and keep it away from children."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use bakhoor on clothes and hair?",
+            "answer": "Yes. Many people let the smoke drift through their clothes and hair before going out. Hold the fabric or hair above the burner at a safe distance. Never let it touch the heat. Keep delicate fabrics well away from the burner."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Which bakhoor is best for home?",
+            "answer": "It depends on the mood you want. For a warm and welcoming majlis choose Oud Zafran or Oud Ambar. For a deep and rich scent try Oud Aswad or Oud Patchouli. For a light and calm feel pick Oud Silver."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the difference between oud and bakhoor?",
+            "answer": "Oud is a precious fragrant wood and a much loved perfume note. Bakhoor is a scented blend made to be burned. Many bakhoor blends are built around oud. Every Maison El Nabil bakhoor we sell features oud."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Oud Aswad bakhoor smell like?",
+            "answer": "Oud Aswad is a rich oriental woody bakhoor. Its name means black oud in Arabic. It opens with citrus and soft spices. Rose and jasmine follow. It settles into sandalwood and oud with amber and musk."
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "Is your bakhoor original?",
+            "answer": "Yes. Every bakhoor we sell is a genuine Maison El Nabil product. Each one is checked before it reaches you so you can buy with confidence."
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "What size does your bakhoor come in?",
+            "answer": "Each Maison El Nabil bakhoor comes in a 100g pack. You only need a small piece each time so one pack lasts for many uses."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6",
+        "faq7",
+        "faq8"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "editorial"
+  ]
+}

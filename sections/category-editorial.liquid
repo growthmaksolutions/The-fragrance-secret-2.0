@@ -265,6 +265,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": {{ coll_url | append: '#faq' | json }},
   "mainEntity": [
     {%- for block in faq_blocks -%}
     {
@@ -355,7 +356,9 @@
             { "value": "wb_sunny", "label": "Sun (climate)" },
             { "value": "spa", "label": "Petal (scent family)" },
             { "value": "storefront", "label": "Storefront (brand)" },
-            { "value": "redeem", "label": "Gift" }
+            { "value": "redeem", "label": "Gift" },
+            { "value": "air", "label": "Air (room fragrance)" },
+            { "value": "forest", "label": "Forest (woody)" }
           ]
         },
         { "type": "text", "id": "label", "label": "Label" },

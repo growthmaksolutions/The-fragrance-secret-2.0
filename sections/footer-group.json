@@ -39,7 +39,7 @@
           "type": "column",
           "settings": {
             "heading": "Customer Care",
-            "links": "About Us | /pages/about\nCopyright Notice | /pages/copyright-notice\nDo Not Sell My Personal Information | /pages/data-sharing-opt-out\nFAQs | /pages/faqs\nPayment Policy | /pages/payment-policy\nTrack Order | /account"
+            "links": "About Us | /pages/about\nCopyright Notice | /pages/copyright-notice\nDo Not Sell My Personal Information | /pages/data-sharing-opt-out\nFAQs | /pages/faqs\nPayment Policy | /pages/payment-policy\nMy Account | /account\nTrack Order | /account"
           }
         }
       },
