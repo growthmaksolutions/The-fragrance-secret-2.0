@@ -73,6 +73,11 @@
     assign hero_image_alt = section.settings.hero_image_alt | default: collection.title
     assign crumb_parent_label = section.settings.crumb_parent_label | default: 'Shop'
     assign crumb_parent_url = section.settings.crumb_parent_url | default: '/collections/all'
+    # The last crumb normally repeats the hero heading. A page whose hero
+    # carries a keyword ("Oud Bakhoor") while its BreadcrumbList names the
+    # collection ("Bakhoor") sets crumb_label, so the trail on screen matches
+    # the structured data.
+    assign crumb_label = section.settings.crumb_label | default: hero_heading | strip_html
     assign hero_bg = section.settings.hero_bg_image
     assign hero_bg_sm = section.settings.hero_bg_image_sm
   else
@@ -81,6 +86,7 @@
     assign hero_image_alt = collection.title
     assign crumb_parent_label = 'Shop'
     assign crumb_parent_url = '/collections/all'
+    assign crumb_label = collection.title
     assign hero_bg = ''
     assign hero_bg_sm = ''
   endif
@@ -198,7 +204,7 @@
         <a href="{{ crumb_parent_url }}">{{ crumb_parent_label }}</a>
         <span class="mi" aria-hidden="true">chevron_right</span>
       {%- endif -%}
-      <span>{{ hero_heading | strip_html }}</span>
+      <span>{{ crumb_label }}</span>
     </div>
   {%- endcapture -%}
 
@@ -822,6 +828,12 @@
   })();
 </script>
 
+{%- comment -%}
+  41 settings, one over theme-check's advisory 40 (a lint guideline, not a
+  Shopify limit). None can go: each is used by a template or, like
+  defer_hersh, works through its default on every collection.
+{%- endcomment -%}
+{% # theme-check-disable ExcessiveSettingsCount %}
 {% schema %}
 {
   "name": "Collection page",
@@ -1006,6 +1018,12 @@
       "default": "/collections/all"
     },
     {
+      "type": "text",
+      "id": "crumb_label",
+      "label": "Breadcrumb name",
+      "info": "The last item in the breadcrumb. Leave blank to use the hero heading."
+    },
+    {
       "type": "checkbox",
       "id": "crumb_top_level",
       "label": "Breadcrumb sits directly under Home",
@@ -1123,3 +1141,4 @@
   ]
 }
 {% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
