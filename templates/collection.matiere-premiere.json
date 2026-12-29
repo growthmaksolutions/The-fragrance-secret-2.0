@@ -3,17 +3,228 @@
     "main": {
       "type": "main-collection",
       "settings": {
-        "hero_image_alt": "Matiere Premiere perfumes at The Fragrance Secrets UAE",
-        "hero_bg_image": "matiere-premiere-hero.webp",
-        "hero_bg_image_sm": "matiere-premiere-hero-sm.webp",
+        "hero_eyebrow": "By Brand",
+        "hero_heading": "Matière Première <em>Perfumes</em>",
+        "hero_image_alt": "Matière Première niche perfumes collection",
         "show_hero_description": false,
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
-        "show_why_rotator": true
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Matière Première Perfumes UAE",
+        "intro_text": "<p>Matière Première is a niche fragrance house built around exceptional natural raw materials, such as oud oil, saffron oil and vanilla absolute. The Fragrance Secrets brings together authentic Matière Première perfumes, led by the smoky Falcon Leather and the radiant Crystal Saffron, alongside Parisian Musc, Neroli Oranger and Vanilla Powder. Every creation is signed by perfumer Aurélien Guichard and ranges from leather and oud to clean musk, bright citrus florals and soft gourmand vanilla. If you love niche perfumes with clear, ingredient-led character, Matière Première is a house to explore.</p>",
+        "show_why_rotator": true,
+        "hero_bg_image": "matiere-premiere-hero.webp",
+        "hero_bg_image_sm": "matiere-premiere-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Matière Première <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Matière Première? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Matière Première Perfumes",
+        "schema_name": "Shop Matière Première Perfumes UAE",
+        "schema_description": "Matière Première is a niche fragrance house built around exceptional natural raw materials, such as oud oil, saffron oil and vanilla absolute. The Fragrance Secrets brings together authentic Matière Première perfumes, led by the smoky Falcon Leather and the radiant Crystal Saffron, alongside Parisian Musc, Neroli Oranger and Vanilla Powder.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Ingredient-Led Perfumery",
+            "body": "Matière Première builds each fragrance around standout natural materials, from Assam oud oil in Falcon Leather to Greek saffron oil in Crystal Saffron and Madagascar vanilla absolute in Vanilla Powder.",
+            "tag_label": "The House",
+            "tags": "Matière Première, Aurélien Guichard, Niche"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Falcon Leather",
+            "body": "Falcon Leather is the house's boldest scent, a smoky leather built on cistus oil, oud oil and benzoin with touches of saffron and birch tar, available as an Extrait de Parfum and an Eau de Parfum.",
+            "tag_label": "Known For",
+            "tags": "Falcon Leather, Crystal Saffron, Vanilla Powder"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Crystal Saffron",
+            "body": "Crystal Saffron is an Extrait de Parfum that wraps saffron oil in clean musk, ambroxan and incense with a touch of myrrh, for a warm, radiant and slightly smoky trail.",
+            "tag_label": "Explore",
+            "tags": "Saffron, Musky, Amber"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Clean, Bright and Soft",
+            "body": "For lighter moments, Parisian Musc blends fig leaf and ambrette with cedarwood, Neroli Oranger pairs bergamot and neroli with orange blossom and ylang-ylang, and Vanilla Powder mixes coconut powder and vanilla with palo santo wood.",
+            "tag_label": "Best For",
+            "tags": "Everyday, Office, Evening"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Essential Parfums",
+            "url": "/collections/essential-parfums"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Amouage",
+            "url": "/collections/amouage"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Matière Première a good perfume brand?",
+            "answer": "Yes. Matière Première is a respected niche house known for perfumes built around high-quality natural raw materials. Falcon Leather and Crystal Saffron are its best-known scents."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Matière Première known for?",
+            "answer": "Matière Première is best known for Falcon Leather and Crystal Saffron. The Fragrance Secrets also stocks Parisian Musc, Neroli Oranger and Vanilla Powder, and Falcon Leather comes as both an Extrait de Parfum and an Eau de Parfum."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Matière Première Falcon Leather smell like?",
+            "answer": "Falcon Leather is a smoky leather woody fragrance for men and women. It is built on cistus oil, oud oil and benzoin, with saffron and birch tar adding a warm, resinous and smoky depth."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Who creates Matière Première perfumes?",
+            "answer": "The Matière Première perfumes at The Fragrance Secrets are created by perfumer Aurélien Guichard, who builds each scent around high-quality natural raw materials such as oud oil, saffron oil, neroli oil and vanilla absolute."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Matière Première perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Matière Première perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Matière Première perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Matière Première perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

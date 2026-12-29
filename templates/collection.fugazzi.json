@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Fugazzi <em>Perfumes</em>",
-        "hero_image_alt": "Fugazzi perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Fugazzi niche perfumes collection",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Fugazzi Perfumes UAE",
+        "intro_text": "<p>Fugazzi is a niche fragrance house known for bold, playful Extrait de Parfums with a cheeky attitude. The Fragrance Secrets brings you authentic Fugazzi Thirsty, a fresh fruity green scent of apple, galbanum and bamboo with a heart of fig, jasmine, rose and neroli on a base of cedarwood, amber and musk. Unisex, vibrant and full of character, Thirsty is made for warm days and long nights alike. If you love niche perfumes that feel fun, fresh and different, Fugazzi is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "fugazzi-hero.webp",
         "hero_bg_image_sm": "fugazzi-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Fugazzi <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Fugazzi? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Fugazzi Perfumes",
+        "schema_name": "Shop Fugazzi Perfumes UAE",
+        "schema_description": "Fugazzi is a niche fragrance house known for bold, playful Extrait de Parfums with a cheeky attitude. The Fragrance Secrets brings you authentic Fugazzi Thirsty, a fresh fruity green scent of apple, galbanum and bamboo with a heart of fig, jasmine, rose and neroli on a base of cedarwood, amber and musk.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Bold Extraits with Attitude",
+            "body": "Fugazzi creates its fragrances as Extrait de Parfums, the richest concentration, and gives them playful, provocative names that match their confident character.",
+            "tag_label": "The House",
+            "tags": "Fugazzi, Extrait de Parfum, Niche"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Fugazzi Thirsty",
+            "body": "Thirsty is a crisp fruity green extrait that opens with apple, galbanum and bamboo, blooms into fig, jasmine, rose and neroli, and settles into cedarwood, amber and musk.",
+            "tag_label": "Known For",
+            "tags": "Thirsty, Extrait de Parfum, 100ml"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Fresh, Green and Fruity",
+            "body": "With its juicy apple and leafy fig, Thirsty feels cool and refreshing, while the cedarwood, amber and musk base gives it a warm, lingering trail.",
+            "tag_label": "Explore",
+            "tags": "Fruity, Green, Floral, Musky"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Made for Everyone",
+            "body": "Thirsty is a unisex fragrance that suits men and women alike, and its fresh character makes it an easy pick for warm weather, daytime and nights out.",
+            "tag_label": "Best For",
+            "tags": "Unisex, Warm Weather, Night Out"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Borntostandout",
+            "url": "/collections/borntostandout"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Ex Nihilo",
+            "url": "/collections/ex-nihilo"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Fugazzi a good perfume brand?",
+            "answer": "Yes. Fugazzi is a niche house known for bold, playful Extrait de Parfums. Thirsty is one of its signature scents, loved for its fresh, fruity green character."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Fugazzi Thirsty smell like?",
+            "answer": "Fugazzi Thirsty is a fresh fruity green fragrance. It opens with apple, galbanum and bamboo, moves into fig, jasmine, rose and neroli, and settles into cedarwood, amber and musk."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Fugazzi Thirsty unisex?",
+            "answer": "Yes. Fugazzi Thirsty is a unisex Extrait de Parfum that men and women can both wear. Its fresh green character suits warm weather, daytime and nights out."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Fugazzi Thirsty long lasting?",
+            "answer": "Thirsty is an Extrait de Parfum, the richest perfume concentration, so it is made for long wear. A light spray on the pulse points is all you need."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Fugazzi perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Fugazzi perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Fugazzi perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Fugazzi perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

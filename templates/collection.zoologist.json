@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Zoologist <em>Perfumes</em>",
-        "hero_image_alt": "Zoologist perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Zoologist niche perfumes collection",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Zoologist Perfumes UAE",
+        "intro_text": "<p>Zoologist is a niche fragrance house where every scent is inspired by an animal and created with a guest perfumer, so each bottle tells its own story. The Fragrance Secrets brings you Zoologist Hummingbird, an Extrait de Parfum by perfumer Shelley Waddington that captures a world of flowers through a hummingbird's eyes. It opens with apple, cherry, plum and rose, blooms into honey, honeysuckle, lilac and mimosa, and settles into amber, cream, sandalwood and musk. If you love joyful floral perfumes with real personality, Zoologist is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "zoologist-hero.webp",
         "hero_bg_image_sm": "zoologist-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Zoologist <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Zoologist? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Zoologist Perfumes",
+        "schema_name": "Shop Zoologist Perfumes UAE",
+        "schema_description": "Zoologist is a niche fragrance house where every scent is inspired by an animal and created with a guest perfumer, so each bottle tells its own story. The Fragrance Secrets brings you Zoologist Hummingbird, an Extrait de Parfum by perfumer Shelley Waddington that captures a world of flowers through a hummingbird's eyes.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Every Scent, an Animal",
+            "body": "Zoologist builds each perfume around an animal muse and works with a different guest perfumer each time, giving every fragrance its own character and a detailed illustrated label.",
+            "tag_label": "The House",
+            "tags": "Zoologist, Extrait de Parfum, Niche"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Zoologist Hummingbird",
+            "body": "Hummingbird is a bright floral fruity extrait that opens with apple, cherry, citrus, plum and rose, then moves into honey, honeysuckle, lilac, mimosa, peony and tulip.",
+            "tag_label": "Known For",
+            "tags": "Hummingbird, Extrait de Parfum, 60ml"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "A Soft, Creamy Finish",
+            "body": "As it settles, Hummingbird turns warm and smooth with amber, coumarin, cream, moss, sandalwood and white woods, finished with soft musks for a sweet, comforting trail.",
+            "tag_label": "Explore",
+            "tags": "Floral, Fruity, Creamy"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Made for Bright Days",
+            "body": "Hummingbird is unisex and feels joyful and uplifting, making it a lovely choice for daytime, spring and summer, and for anyone who loves sweet florals.",
+            "tag_label": "Best For",
+            "tags": "Unisex, Daytime, Spring"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Sospiro",
+            "url": "/collections/sospiro"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Essential Parfums",
+            "url": "/collections/essential-parfums"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Zoologist a good perfume brand?",
+            "answer": "Yes. Zoologist is a respected niche house known for creative perfumes, each inspired by an animal and made with a guest perfumer. Hummingbird is a much-loved floral fruity extrait."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Zoologist Hummingbird smell like?",
+            "answer": "Zoologist Hummingbird is a sweet floral fruity fragrance. It opens with apple, cherry, plum and rose, blooms into honey, honeysuckle, lilac and mimosa, and settles into amber, cream, sandalwood and soft musks."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Who created Zoologist Hummingbird?",
+            "answer": "Hummingbird was created by perfumer Shelley Waddington. Like every Zoologist fragrance, it is built around an animal muse, here the hummingbird and the flowers it visits."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Does Zoologist Hummingbird contain animal products?",
+            "answer": "No. Zoologist Hummingbird does not use animal products, and its musk notes are synthetic."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Zoologist perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Zoologist perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Zoologist perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Zoologist perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

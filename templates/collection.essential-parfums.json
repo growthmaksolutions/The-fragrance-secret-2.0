@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Essential <em>Parfums</em>",
-        "hero_image_alt": "Essential Parfums perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Essential Parfums Bois Impérial Eau de Parfum",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Essential Parfums UAE",
+        "intro_text": "<p>Essential Parfums is a fragrance house that puts the perfumer at the centre of every scent, bringing fine perfumery to modern, refined creations. The Fragrance Secrets brings you its signature Bois Impérial, an Eau de Parfum created by perfumer Quentin Bisch around Akigalawood. It opens with Thai basil, grapefruit and timut pepper, moves into vetiver and Georgywood, and settles into Akigalawood, patchouli and Ambrofix for a fresh, spicy woody trail with impressive lasting power. If you love clean, modern woody scents that work for anyone, Essential Parfums is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "essential-parfums-hero.webp",
         "hero_bg_image_sm": "essential-parfums-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Essential <em>Parfums</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Essential Parfums? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Essential Parfums",
+        "schema_name": "Shop Essential Parfums UAE",
+        "schema_description": "Essential Parfums is a fragrance house that puts the perfumer at the centre of every scent, bringing fine perfumery to modern, refined creations. The Fragrance Secrets brings you its signature Bois Impérial, an Eau de Parfum created by perfumer Quentin Bisch around Akigalawood.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Perfumer-Led Perfumery",
+            "body": "Essential Parfums credits the perfumer behind every creation, as with Bois Impérial by Quentin Bisch, and focuses on modern, high-quality fragrances that are easy to wear.",
+            "tag_label": "The House",
+            "tags": "Essential Parfums, Quentin Bisch, Eau de Parfum"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Bois Impérial",
+            "body": "Bois Impérial is the house's signature, a modern woody scent that opens with Thai basil, grapefruit and timut pepper, then reveals vetiver, Georgywood and Akigalawood over patchouli and Ambrofix.",
+            "tag_label": "Known For",
+            "tags": "Bois Impérial, 100ml, Unisex"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Fresh Spice Meets Warm Wood",
+            "body": "Bois Impérial plays fresh against warm, with aromatic basil and zesty grapefruit lifting a deep base of patchouli and ambery woods for a trail that is both crisp and magnetic.",
+            "tag_label": "Explore",
+            "tags": "Woody, Spicy, Aromatic"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "A Woody Scent for Everyone",
+            "body": "Bois Impérial is unisex and easy to wear from day to night, making it a smart signature for the office, evenings out and anyone who loves clean, modern woods.",
+            "tag_label": "Best For",
+            "tags": "Unisex, Office, Evening"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Matière Première",
+            "url": "/collections/matiere-premiere"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Ex Nihilo",
+            "url": "/collections/ex-nihilo"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Essential Parfums a good perfume brand?",
+            "answer": "Yes. Essential Parfums is a respected fragrance house known for modern, perfumer-led scents. Its signature Bois Impérial is one of the most popular woody fragrances for men and women."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Essential Parfums Bois Impérial smell like?",
+            "answer": "Bois Impérial is a fresh, spicy woody fragrance. It opens with Thai basil, grapefruit and timut pepper, moves into vetiver and Georgywood, and settles into Akigalawood, patchouli and Ambrofix."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Who created Bois Impérial?",
+            "answer": "Bois Impérial was created by perfumer Quentin Bisch. He built it around Akigalawood, a woody note made from patchouli, and paired it with Thai basil, grapefruit and timut pepper."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Bois Impérial unisex and long lasting?",
+            "answer": "Yes. Bois Impérial is a unisex Eau de Parfum that men and women can both wear, and its Ambrofix and patchouli base gives it a long-lasting, magnetic trail."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Essential Parfums fragrances authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Essential Parfums perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Essential Parfums fragrances internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Essential Parfums perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

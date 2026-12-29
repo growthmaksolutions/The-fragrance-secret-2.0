@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Maison Crivelli <em>Perfumes</em>",
-        "hero_image_alt": "Maison Crivelli perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Maison Crivelli Extrait de Parfum collection",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Maison Crivelli Perfumes UAE",
+        "intro_text": "<p>Maison Crivelli is a niche fragrance house whose scents are inspired by unexpected sensory experiences, each one built around a striking contrast. The Fragrance Secrets brings together authentic Maison Crivelli Extrait de Parfums, led by the celebrated Oud Maracujá and the fruity floral Hibiscus Mahajad, alongside Safran Secret, Tobacco Carnaval and Cuir InfraRouge. Spanning fruity oud, spicy saffron, boozy tobacco and modern leather, every Crivelli extrait is rich, long lasting and full of character. If you love bold niche perfumes that feel truly original, Maison Crivelli is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "maison-crivelli-hero.webp",
         "hero_bg_image_sm": "maison-crivelli-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Maison Crivelli <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Crivelli? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Maison Crivelli Perfumes",
+        "schema_name": "Shop Maison Crivelli Perfumes UAE",
+        "schema_description": "Maison Crivelli is a niche fragrance house whose scents are inspired by unexpected sensory experiences, each one built around a striking contrast. The Fragrance Secrets brings together authentic Maison Crivelli Extrait de Parfums, led by the celebrated Oud Maracujá and the fruity floral Hibiscus Mahajad, alongside Safran Secret, Tobacco Carnaval and Cuir InfraRouge.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Inspired by Unexpected Moments",
+            "body": "Each Maison Crivelli fragrance starts from a vivid experience, such as a carnival night or a saffron field lost in fog, and turns it into an extrait built on contrast, from fruit against oud to saffron against warm woods.",
+            "tag_label": "The House",
+            "tags": "Maison Crivelli, Extrait de Parfum, Niche"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Oud Maracujá",
+            "body": "Oud Maracujá is the house's best-known scent, a fruity oud that opens with passionfruit, saffron and Turkish rose, deepens with oud, benzoin and patchouli, and dries down to leather, amber and vanilla.",
+            "tag_label": "Known For",
+            "tags": "Oud Maracujá, Hibiscus Mahajad, Safran Secret"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Hibiscus Mahajad",
+            "body": "Hibiscus Mahajad opens with juicy blackcurrant and hibiscus with a cool touch of mint, blooms into rose, cinnamon and pomegranate, then settles into warm leather, vanilla and amber.",
+            "tag_label": "Explore",
+            "tags": "Fruity, Floral, Leather"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Saffron, Tobacco and Leather",
+            "body": "Safran Secret sets soft saffron against warm woods, Tobacco Carnaval wraps tobacco leaf in rum-like warmth and spice, and Cuir InfraRouge lights up supple leather with raspberry, cinnamon and oud.",
+            "tag_label": "Best For",
+            "tags": "Evening, Cool Weather, Special Occasions"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Matière Première",
+            "url": "/collections/matiere-premiere"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Amouage",
+            "url": "/collections/amouage"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Ex Nihilo",
+            "url": "/collections/ex-nihilo"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Maison Crivelli a good perfume brand?",
+            "answer": "Yes. Maison Crivelli is a celebrated niche house known for original extraits built on bold contrasts. Oud Maracujá and Hibiscus Mahajad are two of its most loved scents, and every fragrance is rich and long lasting."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Maison Crivelli known for?",
+            "answer": "Maison Crivelli is best known for Oud Maracujá and Hibiscus Mahajad. The Fragrance Secrets also stocks Safran Secret, Tobacco Carnaval and Cuir InfraRouge, all as Extrait de Parfum."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Maison Crivelli Oud Maracujá smell like?",
+            "answer": "Oud Maracujá is a fruity oud fragrance for men and women. It opens with passionfruit, saffron and Turkish rose, moves into oud, benzoin and patchouli, and dries down to leather, amber and vanilla."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Maison Crivelli perfumes long lasting?",
+            "answer": "Yes. The Maison Crivelli perfumes at The Fragrance Secrets are Extrait de Parfums, the richest concentration, so they are made for long wear. Oud Maracujá in particular has strong projection and carries from morning into the evening."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Maison Crivelli perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Maison Crivelli perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Maison Crivelli perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Maison Crivelli perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

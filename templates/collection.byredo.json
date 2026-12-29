@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Byredo <em>Perfumes</em>",
-        "hero_image_alt": "Byredo perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Byredo luxury perfumes collection",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Byredo Perfumes UAE",
+        "intro_text": "<p>Byredo is a modern luxury fragrance house known for refined, story-led scents in its signature clear glass bottles. The Fragrance Secrets brings together authentic Byredo Eau de Parfums, led by the iconic Gypsy Water, alongside the vibrant Bal d'Afrique and the springtime floral La Tulipe. Spanning woody aromatic, citrus woody and fresh floral styles, each Byredo scent is polished, easy to wear and unmistakably modern. If you love luxury perfumes with a quiet, effortless elegance, Byredo is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "byredo-hero.webp",
         "hero_bg_image_sm": "byredo-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Byredo <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Byredo? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Byredo Perfumes",
+        "schema_name": "Shop Byredo Perfumes UAE",
+        "schema_description": "Byredo is a modern luxury fragrance house known for refined, story-led scents in its signature clear glass bottles. The Fragrance Secrets brings together authentic Byredo Eau de Parfums, led by the iconic Gypsy Water, alongside the vibrant Bal d'Afrique and the springtime floral La Tulipe.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Modern Luxury, Story-Led Scents",
+            "body": "Every Byredo fragrance is built around a story, from the free-spirited wanderlust behind Gypsy Water to the first tulips of spring that inspired La Tulipe, all presented in the house's signature clear glass bottle.",
+            "tag_label": "The House",
+            "tags": "Byredo, Eau de Parfum, Luxury"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Gypsy Water",
+            "body": "Gypsy Water is Byredo's best-known scent, a woody aromatic that opens with bergamot, lemon, juniper berries and pepper, moves into incense, orris and pine needle, and settles into amber, sandalwood and vanilla.",
+            "tag_label": "Known For",
+            "tags": "Gypsy Water, Bal d'Afrique, La Tulipe"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Bal d'Afrique",
+            "body": "Bal d'Afrique is a vibrant, warm scent that opens with lemon, bergamot and African marigold over a woody base of vetiver, cedarwood, musk and amber, balancing bright citrus with soft warmth.",
+            "tag_label": "Explore",
+            "tags": "Citrus, Woody, Musky"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "La Tulipe",
+            "body": "La Tulipe captures the freshness of early spring, with rhubarb, cyclamen and freesia leading into a tulip heart and a clean base of blonde woods and vetiver.",
+            "tag_label": "Best For",
+            "tags": "Daytime, Office, Spring and Summer"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Essential Parfums",
+            "url": "/collections/essential-parfums"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Matière Première",
+            "url": "/collections/matiere-premiere"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Ex Nihilo",
+            "url": "/collections/ex-nihilo"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Byredo a good perfume brand?",
+            "answer": "Yes. Byredo is a respected modern luxury house known for refined, easy-to-wear scents. Gypsy Water is one of its most loved fragrances, and Bal d'Afrique and La Tulipe are popular fresh choices."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Byredo known for?",
+            "answer": "Byredo is best known for Gypsy Water. The Fragrance Secrets stocks Byredo Gypsy Water, Bal d'Afrique and La Tulipe, all as 100ml Eau de Parfum."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Byredo Gypsy Water smell like?",
+            "answer": "Gypsy Water is a woody aromatic fragrance. It opens with bergamot, lemon, juniper berries and pepper, moves into incense, orris and pine needle, and settles into a soft base of amber, sandalwood and vanilla."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Byredo perfumes unisex?",
+            "answer": "Byredo fragrances are made to be worn by anyone. Gypsy Water and Bal d'Afrique are listed as unisex at The Fragrance Secrets, and La Tulipe is a fresh spring floral that suits anyone who loves clean florals."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Byredo perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Byredo perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Byredo perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Byredo perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

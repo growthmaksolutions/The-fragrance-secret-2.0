@@ -3,17 +3,228 @@
     "main": {
       "type": "main-collection",
       "settings": {
-        "hero_image_alt": "Faan perfumes at The Fragrance Secrets UAE",
-        "hero_bg_image": "faan-hero.webp",
-        "hero_bg_image_sm": "faan-hero-sm.webp",
+        "hero_eyebrow": "By Brand",
+        "hero_heading": "FAAN <em>Perfumes</em>",
+        "hero_image_alt": "FAAN Qasida perfumes collection",
         "show_hero_description": false,
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
-        "show_why_rotator": true
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop FAAN Perfumes UAE",
+        "intro_text": "<p>FAAN is a fragrance house known for rich, generous 200ml Eau de Parfums that blend Arabian warmth with fresh, modern accords. The Fragrance Secrets brings together authentic FAAN perfumes, led by the Qasida collection with Qasida Bakhur, Qasida Signature, Qasida Al Badr, Qasida Sahm and Qasida Senses, alongside the bright Amjad Coral Extrait de Parfum and the soft floral Laguna Pour Femme. Spanning incense, spicy, fruity and fresh floral styles for men, women and unisex wear, every FAAN scent is made to leave an impression. If you love rich perfumes in big bottles, FAAN is a house to explore.</p>",
+        "show_why_rotator": true,
+        "hero_bg_image": "faan-hero.webp",
+        "hero_bg_image_sm": "faan-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose FAAN <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love FAAN? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "FAAN Perfumes",
+        "schema_name": "Shop FAAN Perfumes UAE",
+        "schema_description": "FAAN is a fragrance house known for rich, generous 200ml Eau de Parfums that blend Arabian warmth with fresh, modern accords. The Fragrance Secrets brings together authentic FAAN perfumes, led by the Qasida collection with Qasida Bakhur, Qasida Signature, Qasida Al Badr, Qasida Sahm and Qasida Senses, alongside the bright Amjad Coral Extrait de Parfum and the soft floral Laguna Pour Femme.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "The Qasida Collection",
+            "body": "FAAN's Qasida collection brings five distinct 200ml Eau de Parfums together, from the incense-rich Qasida Bakhur to the fresh, fruity Qasida Sahm for men and the floral Qasida Senses for women.",
+            "tag_label": "The House",
+            "tags": "Qasida, 200ml, Eau de Parfum"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Qasida Bakhur",
+            "body": "Qasida Bakhur opens with saffron, clove and blackcurrant, moves into rose, violet, incense and tonka, then settles into sandalwood, leather and vanilla for a warm, smoky finish.",
+            "tag_label": "Known For",
+            "tags": "Qasida Bakhur, Qasida Signature, Amjad Coral"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "A Scent for Every Mood",
+            "body": "Qasida Signature pairs cinnamon and almond with coconut, praline and vanilla, Qasida Al Badr blends nutmeg, cardamom and iris over vetiver and tonka, and Amjad Coral opens bright with pear, bergamot and ginger.",
+            "tag_label": "Explore",
+            "tags": "Spicy, Sweet, Fresh, Woody"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "For Him, for Her, for Both",
+            "body": "FAAN covers every style, with Qasida Sahm for men, Qasida Senses and Laguna Pour Femme for women, and unisex favourites such as Qasida Bakhur, Qasida Signature, Qasida Al Badr and Amjad Coral.",
+            "tag_label": "Best For",
+            "tags": "Men, Women, Unisex"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Rayhaan",
+            "url": "/collections/rayhaan"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Ahmed Al Maghribi",
+            "url": "/collections/ahmed-al-maghribi"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Lattafa",
+            "url": "/collections/lattafa"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Arabiyat Prestige",
+            "url": "/collections/arabiyat-prestige"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is FAAN a good perfume brand?",
+            "answer": "Yes. FAAN is popular for rich Eau de Parfums in generous 200ml bottles that pair Arabian warmth with modern freshness. The Qasida collection, especially Qasida Bakhur and Qasida Signature, is a favourite."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is FAAN known for?",
+            "answer": "FAAN is best known for its Qasida collection, which includes Qasida Bakhur, Qasida Signature, Qasida Al Badr, Qasida Sahm and Qasida Senses. The house also makes Amjad Coral Extrait de Parfum and Laguna Pour Femme."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What does FAAN Qasida Bakhur smell like?",
+            "answer": "Qasida Bakhur is a warm, smoky unisex fragrance. It opens with saffron, clove and blackcurrant, moves into rose, violet, incense and tonka, and settles into sandalwood, leather and vanilla."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Which FAAN Qasida perfume should I choose?",
+            "answer": "Choose Qasida Bakhur for warm incense, Qasida Signature for sweet spice, Qasida Al Badr for aromatic woods, Qasida Sahm for a fresh fruity scent for men, or Qasida Senses for a soft floral scent for women."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are FAAN perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every FAAN perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship FAAN perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers FAAN perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }

@@ -5,19 +5,226 @@
       "settings": {
         "hero_eyebrow": "By Brand",
         "hero_heading": "Sospiro <em>Perfumes</em>",
-        "hero_image_alt": "Sospiro perfumes at The Fragrance Secrets UAE",
+        "hero_image_alt": "Sospiro niche perfumes collection",
         "show_hero_description": false,
         "crumb_parent_label": "Brands",
         "crumb_parent_url": "/pages/brands",
         "show_trust_band": false,
         "show_reviews": false,
+        "intro_eyebrow": "By Brand",
+        "intro_heading": "Shop Sospiro Perfumes UAE",
+        "intro_text": "<p>Sospiro is a niche fragrance house inspired by classical music, with each scent named and composed like a piece of music. The Fragrance Secrets brings together authentic Sospiro perfumes, led by the much-loved Vibrato, alongside Basso, Il Padrino, Farsa and Vibranna. Spanning bright citrus musk, aromatic woody spice, boozy amber and powdery floral styles, every Sospiro Eau de Parfum is unisex and made to stand out. If you love refined niche perfumes with real presence, Sospiro is a house to explore.</p>",
         "show_why_rotator": true,
         "hero_bg_image": "sospiro-hero.webp",
         "hero_bg_image_sm": "sospiro-hero-sm.webp"
       }
+    },
+    "editorial": {
+      "type": "category-editorial",
+      "settings": {
+        "cards_eyebrow": "The House",
+        "cards_heading": "Why Choose Sospiro <em>Perfumes</em>",
+        "cards_sub": "",
+        "show_numbers": false,
+        "sibling_eyebrow": "Similar Houses",
+        "sibling_heading": "Explore Other <em>Brands</em>",
+        "sibling_sub": "Love Sospiro? Explore more fragrance houses with a similar style and discover your next favourite scent.",
+        "sibling_all_label": "See All Brands",
+        "sibling_all_url": "/pages/brands",
+        "explore_eyebrow": "Keep Looking",
+        "explore_heading": "Explore More <em>Fragrance Collections</em>",
+        "explore_sub": "Browse fragrances by category, lifestyle, climate, scent family, or brand to find the perfect fragrance for every preference and occasion.",
+        "current_hub": "brand",
+        "show_reviews": true,
+        "crumb_name": "Sospiro Perfumes",
+        "schema_name": "Shop Sospiro Perfumes UAE",
+        "schema_description": "Sospiro is a niche fragrance house inspired by classical music, with each scent named and composed like a piece of music. The Fragrance Secrets brings together authentic Sospiro perfumes, led by the much-loved Vibrato, alongside Basso, Il Padrino, Farsa and Vibranna.",
+        "crumb_parent_label": "Brands",
+        "crumb_parent_url": "/pages/brands"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Fragrance Inspired by Music",
+            "body": "Sospiro draws on the world of classical music, giving its perfumes names such as Vibrato and Basso and composing each one to feel like a distinct voice, from bright and airy to deep and resonant.",
+            "tag_label": "The House",
+            "tags": "Sospiro, Eau de Parfum, Unisex"
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Sospiro Vibrato",
+            "body": "Vibrato is the house's best-known scent, a bright citrus musk that opens with grapefruit and bergamot lifted by jasmine and magnolia, adds ginger in the heart and settles into musk, cedar and amber.",
+            "tag_label": "Known For",
+            "tags": "Vibrato, Basso, Il Padrino"
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Warm and Boozy Evenings",
+            "body": "Il Padrino pairs blackcurrant, rum and almond with amber, patchouli and sandalwood over vanilla, while Farsa blends saffron, rum and pink pepper with amber, cocoa, oud and musk.",
+            "tag_label": "Explore",
+            "tags": "Amber, Woody, Boozy"
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Woody Spice and Powdery Florals",
+            "body": "Basso is an aromatic woody spice with grapefruit, carnation and labdanum over vetiver, sandalwood and pepper, and Vibranna is a powdery floral that pairs bergamot and orris with lily of the valley, moss and musk.",
+            "tag_label": "Best For",
+            "tags": "Office, Evening, Everyday"
+          }
+        },
+        "sibling1": {
+          "type": "sibling",
+          "settings": {
+            "label": "Maison Crivelli",
+            "url": "/collections/maison-crivelli"
+          }
+        },
+        "sibling2": {
+          "type": "sibling",
+          "settings": {
+            "label": "Byredo",
+            "url": "/collections/byredo"
+          }
+        },
+        "sibling3": {
+          "type": "sibling",
+          "settings": {
+            "label": "Amouage",
+            "url": "/collections/amouage"
+          }
+        },
+        "sibling4": {
+          "type": "sibling",
+          "settings": {
+            "label": "Mancera",
+            "url": "/collections/mancera"
+          }
+        },
+        "explore1": {
+          "type": "explore",
+          "settings": {
+            "icon": "grid_view",
+            "label": "Shop by Category",
+            "sub": "Every way to shop, in one place",
+            "url": "/pages/shop-by-category",
+            "hub": "category"
+          }
+        },
+        "explore2": {
+          "type": "explore",
+          "settings": {
+            "icon": "auto_awesome",
+            "label": "Shop by Lifestyle",
+            "sub": "Office, date night, everyday",
+            "url": "/pages/shop-by-lifestyle",
+            "hub": "lifestyle"
+          }
+        },
+        "explore3": {
+          "type": "explore",
+          "settings": {
+            "icon": "wb_sunny",
+            "label": "Shop by Climate",
+            "sub": "Summer, humid, cooler days",
+            "url": "/pages/shop-by-climate",
+            "hub": "climate"
+          }
+        },
+        "explore4": {
+          "type": "explore",
+          "settings": {
+            "icon": "spa",
+            "label": "Shop by Scent Family",
+            "sub": "Fresh, oud, spicy, sweet",
+            "url": "/pages/shop-by-scent-family",
+            "hub": "scent"
+          }
+        },
+        "explore5": {
+          "type": "explore",
+          "settings": {
+            "icon": "storefront",
+            "label": "Shop by Brand",
+            "sub": "Every house we carry",
+            "url": "/pages/brands",
+            "hub": "brand"
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Sospiro a good perfume brand?",
+            "answer": "Yes. Sospiro is a respected niche house known for elegant unisex Eau de Parfums. Vibrato is its best-known scent, while Basso and Il Padrino are popular choices for evenings."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Sospiro known for?",
+            "answer": "Sospiro is best known for Vibrato. The Fragrance Secrets also stocks Basso, Il Padrino, Farsa and Vibranna, all unisex Eau de Parfums inspired by classical music."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Sospiro Vibrato smell like?",
+            "answer": "Sospiro Vibrato is a bright citrus musk fragrance. It opens with grapefruit and bergamot lifted by jasmine and magnolia, adds ginger and a smooth powdery feel in the heart, and settles into musk, cedar and amber."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Sospiro perfumes unisex?",
+            "answer": "Yes. Every Sospiro perfume at The Fragrance Secrets, including Vibrato, Basso, Il Padrino, Farsa and Vibranna, is a unisex Eau de Parfum that men and women can both wear."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Sospiro perfumes authentic at The Fragrance Secrets?",
+            "answer": "Yes. Every Sospiro perfume at The Fragrance Secrets is 100% authentic and sourced through trusted suppliers, sealed and quality-checked, so you can shop with complete confidence."
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship Sospiro perfumes internationally?",
+            "answer": "Yes. The Fragrance Secrets delivers Sospiro perfumes across the UAE and also ships to customers in the USA, Canada and Saudi Arabia. Shipping options and delivery estimates are available during checkout. International orders include up to 3 bottles at the standard shipping rate, with AED 85 added for each additional bottle."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "sibling1",
+        "sibling2",
+        "sibling3",
+        "sibling4",
+        "explore1",
+        "explore2",
+        "explore3",
+        "explore4",
+        "explore5",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "editorial"
   ]
 }
