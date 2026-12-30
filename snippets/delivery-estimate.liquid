@@ -14,7 +14,8 @@
   ── The dates are real ───────────────────────────────────────────────────
 
   Worked out from theme settings — the dispatch cutoff, the fastest and
-  slowest delivery in business days, and which days are not worked — against
+  slowest delivery in business days, which days are not worked, and any
+  public holidays with no deliveries — against
   the store's own Shipping policy. Order after the cutoff and the clock
   starts the next business day, exactly as that policy says. Nothing here is
   a countdown or an invented promise; change the settings and this line
@@ -84,6 +85,11 @@
   endcase
   assign rest_key = ',' | append: rest_days | append: ','
 
+  # Public holidays as YYYY-MM-DD, comma-delimited the same way. A holiday
+  # can fall on any weekday, so it is matched by date, not by %w.
+  assign holidays = settings.delivery_holidays | default: '' | remove: ' '
+  assign holiday_key = ',' | append: holidays | append: ','
+
   # Past the cutoff, nothing is picked today — the clock starts tomorrow.
   assign lead = 0
   if now_hour >= cutoff
@@ -101,6 +107,11 @@
     assign dow = now_dow | plus: cursor | modulo: 7
     assign dow_key = ',' | append: dow | append: ','
     if rest_key contains dow_key
+      continue
+    endif
+    assign day_ymd = cursor | times: 86400 | plus: now_ts | date: '%Y-%m-%d'
+    assign day_key = ',' | append: day_ymd | append: ','
+    if holiday_key contains day_key
       continue
     endif
     assign counted = counted | plus: 1
@@ -125,6 +136,7 @@
       data-days-min="{{ days_min }}"
       data-days-max="{{ days_max }}"
       data-rest-days="{{ rest_days }}"
+      data-holidays="{{ holidays | escape }}"
       data-zone-key="tfs:delivery-zone">
   {%- unless compact -%}<span class="mi" aria-hidden="true">event_available</span>{%- endunless -%}
   {%- comment -%}

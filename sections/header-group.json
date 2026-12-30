@@ -14,6 +14,15 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "hol1": {
+          "type": "message",
+          "settings": {
+            "text": "No Deliveries on 1 January – New Year Holiday",
+            "link": "",
+            "starts_at": "",
+            "ends_at": "2027-01-02T00:00:00+04:00"
+          }
+        },
         "xmas1": {
           "type": "message",
           "settings": {
@@ -115,6 +124,7 @@
         }
       },
       "block_order": [
+        "hol1",
         "xmas1",
         "xmas2",
         "ny1",

@@ -1618,6 +1618,15 @@ function initDeliveryEstimate() {
       .map(function (d) { return parseInt(d, 10); })
       .filter(function (d) { return !isNaN(d); });
 
+    /* Public holidays, YYYY-MM-DD, matched against the shopper's local date. */
+    var holidays = (node.getAttribute('data-holidays') || '')
+      .split(',')
+      .map(function (d) { return d.trim(); })
+      .filter(Boolean);
+    function ymd(d) {
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+
     var select = node.querySelector('[data-delivery-zone]');
     var storeKey = node.getAttribute('data-zone-key') || 'tfs:delivery-zone';
 
@@ -1651,6 +1660,7 @@ function initDeliveryEstimate() {
       while (counted < wantMax && guard++ < 120) {
         cursor.setDate(cursor.getDate() + 1);
         if (restDays.indexOf(cursor.getDay()) !== -1) continue;
+        if (holidays.length && holidays.indexOf(ymd(cursor)) !== -1) continue;
         counted++;
         if (counted === wantMin && !minDate) minDate = new Date(cursor);
         if (counted === wantMax) maxDate = new Date(cursor);

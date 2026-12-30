@@ -187,6 +187,12 @@
         "info": "Business days after dispatch. Shown as the \"by\" date, so this is the promise — keep it the one the courier actually meets."
       },
       {
+        "type": "text",
+        "id": "delivery_holidays",
+        "label": "Public holidays with no deliveries",
+        "info": "Dates the arrival estimate skips, written YYYY-MM-DD and separated by commas, e.g. 2027-01-01, 2027-03-20. Past dates do nothing, so they can be left in. Pair it with a Delivery delay notice below so the cart says why."
+      },
+      {
         "type": "paragraph",
         "content": "Where it goes changes when it lands. The UAE has no postal codes, so the usual pincode box cannot exist here — the destination is an emirate, and this is the list the shopper picks from. Their choice is remembered across the site.\n\nOne line per destination, written \"Emirate: extra working days\". Zero means it arrives in the window above; 2 means two working days later. The figures must be the courier's real ones — every line here is a delivery promise, and an invented one is worse than no picker at all. Leave the box empty to show no picker and quote one window for the whole country."
       },
